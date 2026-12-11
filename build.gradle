@@ -128,7 +128,7 @@ tasks.register('releaseSourceZip', Zip) {
     from(files('.gitattributes', '.gitignore'))
     from(projectDir) {
         include 'src/**', 'tools/wiki/**', 'gradle/**', 'legal/**', 'examples/**', '.github/**'
-        include 'docs/CONFIGURATION.md', 'docs/KNOWN-LIMITATIONS.md', 'docs/MIGRATION.md', 'docs/development/BUILD.md'
+        include 'docs/development/BUILD.md'
         include 'build.gradle', 'settings.gradle', 'gradle.properties', 'gradlew', 'gradlew.bat'
         include 'README.md', 'CHANGELOG.md', 'CONTRIBUTING.md', 'LICENSE', 'NOTICE'
         exclude '**/*.log', '**/.DS_Store', '**/node_modules/**'

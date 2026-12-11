@@ -1,5 +1,5 @@
 # Settings default to true except colonyMapTeleport. Edit while the world/server is stopped.
-# For live stock changes use /polishedminecolonies stockconfig; see docs/CONFIGURATION.md.
+# For live stock changes use /polishedminecolonies stockconfig; see https://github.com/atomyxx/polished-minecolonies/wiki/Configuration.
 [blocks]
 # Server service gates; existing recipe order and training are preserved when disabled.
 recipeReorder = true

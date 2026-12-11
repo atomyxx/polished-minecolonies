@@ -1,4 +1,4 @@
-# Client-side menu improvements. See docs/CONFIGURATION.md for server requirements.
+# Client-side menu improvements. See https://github.com/atomyxx/polished-minecolonies/wiki/Configuration for server requirements.
 # Top-level personal display data must precede the TOML sections.
 minimumStockDisplayOrder = []
 

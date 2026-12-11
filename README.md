@@ -32,7 +32,7 @@ Optional integrations:
 - **JEI 15.56.0.205** for recipe autofill.
 - **Simple Storage Network 1.13.2**, with its own dependencies, for Warehouse inventory access.
 
-MineColonies Compatibility and Tweaks are not required. See [installation](https://github.com/atomyxx/polished-minecolonies/wiki/Installation), [compatibility](https://github.com/atomyxx/polished-minecolonies/wiki/Compatibility) and [known limitations](docs/KNOWN-LIMITATIONS.md).
+MineColonies Compatibility and Tweaks are not required. See [installation](https://github.com/atomyxx/polished-minecolonies/wiki/Installation), [compatibility](https://github.com/atomyxx/polished-minecolonies/wiki/Compatibility) and [known limitations](https://github.com/atomyxx/polished-minecolonies/wiki/Known-Issues).
 
 ## Configuration
 
@@ -40,7 +40,7 @@ Open **Mods → Polished MineColonies → Config** to turn individual features o
 
 Colony Map 2 is off by default. Turning it off converts upgraded maps to ordinary Colony Maps. Turning it back on does not restore them.
 
-See the [configuration guide](docs/CONFIGURATION.md) and [update instructions](docs/MIGRATION.md).
+See the [configuration guide](https://github.com/atomyxx/polished-minecolonies/wiki/Configuration) and [update instructions](https://github.com/atomyxx/polished-minecolonies/wiki/Installation#updating).
 
 ## Build
 
