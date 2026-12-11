@@ -1,25 +1,29 @@
 # Polished MineColonies
 
-An unofficial MineColonies addon that improves everyday menus and adds optional colony-management tools while keeping the familiar parchment interface.
+**THIS PROJECT IS NOT AFFILIATED WITH OR ENDORSED BY THE MINECOLONIES TEAM.**
+
+Polished MineColonies is an unofficial addon for MineColonies. It makes colony menus easier to read and adds new ways to manage citizens, buildings and supplies.
 
 ## Features
 
-- Citizen skill and profession tooltips, plus a History tab.
-- Searchable Resource Scroll with a pinned side panel and courier information.
-- Recipe autofill with JEI, potion-chain teaching, and drag-to-reorder recipes.
-- Editable minimum-stock quantities with total item counts.
-- A single-screen research browser and Buildings Info in the Build Tool.
-- Tavern guest lists and student management with skill progress.
-- Warehouse inventory access through Simple Storage Network.
-- Composter and Crusher stock controls, Town Hall job/home optimization, and optional Colony Map 2 teleportation.
+- Select a citizen's skills to find suitable jobs. Open History to see where they have lived and worked.
+- Pin the Resource Scroll to the side of the screen, search for materials and see what couriers are bringing.
+- Drag an item from JEI to fill a recipe. The Alchemist can learn missing brewing steps in one go.
+- Drag recipes to change their order. Edit Minimum Stock in stacks and see the total number of items.
+- Search all research branches from one screen. Use the Build Tool to check building recipes and construction materials.
+- Recruit guests from the Tavern and track each student's progress at training buildings.
+- Browse Warehouse racks with Simple Storage Network.
+- Set how much stock the Composter and Crusher should leave in the Warehouse.
+- Use the Town Hall to match citizens to jobs or move them closer to work.
+- Enable Colony Map 2 to teleport to buildings and citizens where server rules allow it.
 
-Features can be enabled individually in **Mods → Polished MineColonies → Config**. Server-backed features follow the server configuration. See the [feature guide](docs/wiki/Features.md) and [configuration reference](docs/CONFIGURATION.md).
+See the [feature guide](https://github.com/atomyxx/polished-minecolonies/wiki/Features) for details.
 
 ## Installation
 
-Use Minecraft **1.20.1** with Forge **47.4.0 or newer**. The recommended MineColonies version is **1.20.1-1.1.1318**, with Structurize **1.20.1-1.0.825-snapshot or newer** and MineColonies' required companion mods. Forge **47.4.10** and Structurize **1.0.826** have also been tested together with MineColonies 1.1.1318.
+**Minecraft 1.20.1** — Use Forge **47.4.0 or newer**. We recommend MineColonies **1.20.1-1.1.1318**, Structurize **1.0.826** and the other mods required by MineColonies. Forge accepts MineColonies versions from **1.20.1-1.1.1318** through **1.20.1-1.1.1330-snapshot** for this addon.
 
-The accepted MineColonies range ends at **1.20.1-1.1.1330-snapshot**. Stable and beta endpoints were checked; every intermediate snapshot has not been tested individually. This file does not support Minecraft 1.20 or 1.21.1.
+**Minecraft 1.21.1** — A separate port is planned. Installation instructions will follow once its dependencies have been tested.
 
 Put one addon JAR in `mods/`. For the full feature set, install matching versions on the server and clients. Replace the previous JAR rather than keeping two versions installed. Back up your world before updating.
 
@@ -28,23 +32,15 @@ Optional integrations:
 - **JEI 15.56.0.205** for recipe autofill.
 - **Simple Storage Network 1.13.2**, with its own dependencies, for Warehouse inventory access.
 
-MineColonies Compatibility and Tweaks are not required. See [installation](docs/wiki/Installation.md), [compatibility](docs/wiki/Compatibility.md) and [known limitations](docs/KNOWN-LIMITATIONS.md).
+MineColonies Compatibility and Tweaks are not required. See [installation](https://github.com/atomyxx/polished-minecolonies/wiki/Installation), [compatibility](https://github.com/atomyxx/polished-minecolonies/wiki/Compatibility) and [known limitations](docs/KNOWN-LIMITATIONS.md).
 
 ## Configuration
 
-Client preferences are in `config/polishedminecolonies-client.toml`. Server settings are stored in the world's `serverconfig/polishedminecolonies-server.toml`. For manual edits, stop the world/server first.
+Open **Mods → Polished MineColonies → Config** to turn individual features on or off. Hover over a setting to see what it does. In multiplayer, the server controls shared settings.
 
-Operators can change the two stock settings while the server is running:
+Colony Map 2 is off by default. Turning it off converts upgraded maps to ordinary Colony Maps. Turning it back on does not restore them.
 
-```text
-/polishedminecolonies stockconfig
-/polishedminecolonies stockconfig composterStock false
-/polishedminecolonies stockconfig crusherProcessing false
-```
-
-Use `true` to re-enable them and reopen the affected menu. Disabling a feature does not undo completed actions. Colony Map 2 is off by default; disabling it converts upgraded maps to ordinary Colony Maps and re-enabling does not reverse that conversion.
-
-See [migration instructions](docs/MIGRATION.md) when upgrading older development versions or moving from the old `minecoloniesbeauty` Mod ID.
+See the [configuration guide](docs/CONFIGURATION.md) and [update instructions](docs/MIGRATION.md).
 
 ## Build
 
@@ -60,5 +56,3 @@ The source archive contains code, resources, tests, build scripts and required l
 ## License
 
 **GPL-3.0-only**. See [LICENSE](LICENSE) and [NOTICE](NOTICE). Third-party material retains its existing licenses and attribution. Buildings Info includes adapted MineColonies Wiki text with its source and license; native artwork comes from installed game/mod resources.
-
-This project is not affiliated with or endorsed by the MineColonies team.

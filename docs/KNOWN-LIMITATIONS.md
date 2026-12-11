@@ -6,7 +6,6 @@
 - History cannot reconstruct events that were never recorded or safely separate older ambiguous entries.
 - Brewing chains may be partly accepted if recipe capacity runs out or another player edits recipes concurrently. Reopen the learned recipes before retrying.
 - Full dedicated-server SSN gameplay, two-player interactions and long-running populated-colony scenarios have not all been tested.
-- Minecraft 1.20 and 1.21.1 are not supported by this file.
 
 Single-player functionality was checked on Minecraft 1.20.1, Forge 47.4.10, MineColonies 1.1.1318 and Structurize 1.0.826. Automated tests and dedicated-server fixtures also cover the pinned baseline and MineColonies 1.1.1330-snapshot. These checks do not guarantee compatibility with every modpack.
 
