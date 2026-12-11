@@ -1,0 +1,18 @@
+<window size="190 244">
+    <image source="minecolonies:textures/gui/builderhut/builder_paper.png" size="190 244"/>
+    <text pos="13 10" size="164 12" color="black" textalign="MIDDLE" label="Automatic processing"/>
+    <view id="generalRow" pos="13 31" size="164 22">
+        <text pos="2 5" size="111 14" color="black" textscale="0.8" label="Min warehouse stock"/>
+        <input id="general" pos="115 1" size="36 16" maxlength="7"/>
+    </view>
+    <list id="recipes" pos="13 62" size="164 153">
+        <box size="100% 25" linewidth="1">
+            <itemicon id="inputIcon" pos="2 4" size="16 16"/>
+            <text pos="22 6" size="12 12" color="black" label="→"/>
+            <itemicon id="outputIcon" pos="37 4" size="16 16"/>
+            <button id="toggle" pos="79 4" size="29 16" label="Off" source="minecolonies:textures/gui/builderhut/builder_button_very_small.png" color="black" textscale="0.75"/>
+            <input id="reserve" pos="115 4" size="36 16" maxlength="7"/>
+        </box>
+    </list>
+    <text id="status" pos="13 219" size="164 17" color="black" textscale="0.65" wrap="true" label="Loading..."/>
+</window>

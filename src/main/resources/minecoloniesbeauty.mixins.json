@@ -1,0 +1,22 @@
+{
+  "required": true,
+  "minVersion": "0.8",
+  "package": "dev.afana.minecoloniesbeauty.mixin",
+  "compatibilityLevel": "JAVA_17",
+  "mixins": ["ServerConfigMigrationMixin", "ComposterBuildingMixin", "ComposterAiMixin", "SafeStockRequestMixin", "CrusherBuildingMixin", "CrusherAiMixin", "SsnInventoryMixin", "WorkerResearchAccessor", "CitizenHistoryMixin", "StudentWorkplaceDataMixin", "StudentWorkplaceCaptureMixin", "CitizenHistoryLifecycleMixin", "CitizenDiseaseHistoryMixin", "HistoryEventsAccessor", "CitizenDeathLocationMixin", "DeathEventLocationMixin", "VisitorSyncMixin", "WarehouseSortEquipmentMixin", "MineGuardFireResistanceMixin", "HerderFenceCollisionMixin", "HerderFenceToggleMixin"],
+  "client": ["BrewingGhostMixin", "BrewingDoneMixin", "ComposterWindowMixin", "ComposterSettingsMixin", "CrusherWindowMixin", "CrusherCraftingTabMixin", "ResearchTreeMixin", "ResearchWindowMixin", "SearchHintMixin", "MinimumStockWindowMixin", "WarehouseTabsMixin", "StudentsWorkerWindowMixin", "WarehouseDefaultTabMixin", "ColonyVisitorsAccessor", "TownHallCitizensMixin", "RecipeListProviderAccessor", "DiningRecipeListMixin", "DiningTooltipMixin", "ListTooltipLifecycleMixin", "GuestWindowParentAccessor", "GuestInteractionMixin", "CitizenNavigationMixin", "WarehouseFrameMixin", "GraveyardLocationMixin", "ColonyMapAccessor", "BuildToolContextAccessor"],
+  "injectors": {"defaultRequire": 1}
+}
+
+
+
+
+
+
+
+
+
+
+
+
+

@@ -1,0 +1,10 @@
+<window size="342 244">
+    <image source="minecolonies:textures/gui/builderhut/builder_paper_wide.png" imageoffset="13 0" imagesize="374 244" size="342 244"/>
+    <text pos="32 15" size="278 14" color="black" textalign="MIDDLE" label="Students"/>
+    <list id="students" pos="18 34" size="306 143"><view size="100% 42"/></list>
+    <text id="status" pos="32 179" size="278 10" color="black" textscale="0.7" label="Loading student progress..."/>
+    <text pos="32 195" size="130 12" color="black" textscale="0.8" label="Building Hiring Mode:"/>
+    <button source="minecolonies:textures/gui/builderhut/builder_button_medium.png" id="mode" pos="166 190" size="144 18" color="black"/>
+    <text pos="32 217" size="130 12" color="black" textscale="0.8" label="Show employed?"/>
+    <button source="minecolonies:textures/gui/builderhut/builder_button_medium.png" id="employed" pos="166 212" size="144 18" color="black" label="No"/>
+</window>

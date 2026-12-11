@@ -1,0 +1,10 @@
+pluginManagement {
+    repositories {
+        gradlePluginPortal()
+        maven { url = 'https://maven.minecraftforge.net/' }
+    }
+}
+rootProject.name = 'polished-minecolonies'
+// Include repository text policy in corresponding-source archives; retain all other default exclusions.
+org.apache.tools.ant.DirectoryScanner.removeDefaultExclude('**/.gitattributes')
+org.apache.tools.ant.DirectoryScanner.removeDefaultExclude('**/.gitignore')

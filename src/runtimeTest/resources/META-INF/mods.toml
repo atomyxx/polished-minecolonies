@@ -1,0 +1,8 @@
+modLoader="javafml"
+loaderVersion="[47,)"
+license="All Rights Reserved"
+[[mods]]
+modId="beautytests"
+version="1"
+displayName="Local runtime probes"
+description="Development-only server and client assertions. Not included in the addon JAR."

@@ -1,0 +1,13 @@
+<window size="300 220">
+    <image source="minecolonies:textures/gui/builderhut/builder_paper_wide.png" size="300 220"/>
+    <text pos="30 17" size="240 12" color="black" textalign="MIDDLE" label="Move recipe"/>
+    <text id="dish" pos="30 33" size="240 24" color="black" wrap="true" textalign="MIDDLE"/>
+    <text id="range" pos="30 61" size="240 12" color="black" textalign="MIDDLE"/>
+    <button id="top" pos="35 80" size="110 20" label="Move to top"/>
+    <button id="bottom" pos="155 80" size="110 20" label="Move to bottom"/>
+    <text pos="35 112" size="75 18" color="black" label="Position:"/>
+    <input id="position" pos="110 112" size="55 18"/>
+    <button id="apply" pos="175 111" size="90 20" label="Move"/>
+    <text id="status" pos="35 142" size="230 30" color="black" wrap="true" textalign="MIDDLE"/>
+    <button id="cancel" pos="95 181" size="110 20" label="Back"/>
+</window>

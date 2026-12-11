@@ -1,0 +1,165 @@
+plugins {
+    id 'java'
+    id 'net.minecraftforge.gradle' version '6.0.54'
+}
+version = '0.1.0'
+group = 'dev.afana.minecoloniesbeauty'
+base { archivesName = 'polished-minecolonies' }
+java.toolchain.languageVersion = JavaLanguageVersion.of(17)
+sourceSets {
+    loginProbe {
+        compileClasspath = sourceSets.main.compileClasspath
+        runtimeClasspath = output + (sourceSets.main.runtimeClasspath - sourceSets.main.output)
+    }
+    runtimeTest {
+        compileClasspath = sourceSets.main.output + sourceSets.main.compileClasspath
+        runtimeClasspath = output + sourceSets.main.output + sourceSets.main.runtimeClasspath
+    }
+}
+minecraft {
+    mappings channel: 'official', version: '1.20.1'
+    runs {
+        server {
+            workingDirectory project.file('run/server-smoke')
+            args '--nogui', '--mixin.config', 'minecoloniesbeauty.mixins.json'
+            mods { polishedminecolonies { source sourceSets.main } }
+            if (project.hasProperty('runtimeTests')) {
+                mods { beautytests { source sourceSets.runtimeTest } }
+            }
+        }
+        client {
+            workingDirectory project.file(project.hasProperty('bareClient') ? 'run/bare-client-smoke' : project.hasProperty('testServerPort') ? 'run/client-smoke' : 'run')
+            if (!project.hasProperty('bareClient')) args '--mixin.config', 'minecoloniesbeauty.mixins.json'
+            if (project.hasProperty('testServerPort')) {
+                def port = project.property('testServerPort').toString().toInteger()
+                if (port < 1 || port > 65535) throw new GradleException('Invalid local test server port')
+                if (project.hasProperty('deferredTestConnection')) {
+                    if (!project.hasProperty('runtimeTests')) throw new GradleException('Deferred connection requires runtimeTests')
+                    property 'beautytest.connectPort', port.toString()
+                } else args '--quickPlayMultiplayer', '127.0.0.1:' + port
+            }
+            if (project.hasProperty('bareClient')) {
+                if (project.hasProperty('runtimeTests') || project.hasProperty('testServerPort'))
+                    throw new GradleException('bareClient must run without runtimeTests/testServerPort')
+                mods { beautyloginprobe { source sourceSets.loginProbe } }
+                property 'beautytest.connectPort', '25577'
+            } else mods { polishedminecolonies { source sourceSets.main } }
+            if (project.hasProperty('runtimeTests')) {
+                mods { beautytests { source sourceSets.runtimeTest } }
+                if (project.hasProperty('serviceExpectation'))
+                    property 'beautytest.services', project.property('serviceExpectation').toString()
+                if (project.hasProperty('brewingProbe')) property 'beautytest.brewing', 'true'
+            }
+        }
+    }
+}
+repositories {
+    maven { url = 'https://ldtteam.jfrog.io/artifactory/modding/'; content { includeGroup 'com.ldtteam' } }
+    maven { url = 'https://maven.blamejared.com'; content { includeGroup 'mezz.jei' } }
+    maven { url = 'https://api.modrinth.com/maven'; content { includeGroup 'maven.modrinth' } }
+    maven { url = 'https://www.cursemaven.com'; content { includeGroup 'curse.maven' } }
+}
+dependencies {
+    minecraft 'net.minecraftforge:forge:1.20.1-47.4.0'
+    testImplementation 'org.junit.jupiter:junit-jupiter:5.10.2'
+}
+
+def baselineMods = new groovy.json.JsonSlurper().parse(file('gradle/baseline-mods.json'))
+// Explicit, checksum-pinned compatibility profile. Normal release builds use the stable baseline.
+if (project.hasProperty('compatibilityProfile')) {
+    if (project.property('compatibilityProfile') != 'beta') throw new GradleException('Unknown compatibility profile')
+    baselineMods.putAll(new groovy.json.JsonSlurper().parse(file('gradle/compatibility-beta.json')))
+    layout.buildDirectory = file('build/compatibility-beta')
+}
+baselineMods.each { id, spec ->
+    configurations.create("baseline_" + id) { transitive = false; canBeConsumed = false }
+    dependencies.add("baseline_" + id, spec.coordinate)
+    def scope = id == 'multipiston' ? 'runtimeOnly' : 'implementation'
+    if (project.hasProperty('withoutOptionalMods') && id in ['jei', 'ssn']) scope = 'compileOnly'
+    if (project.hasProperty('withoutSsn') && id == 'ssn') scope = 'compileOnly'
+    dependencies.add(scope, fg.deobf(spec.coordinate)) { transitive = false }
+}
+tasks.register('verifyBaselineMods') {
+    inputs.file('gradle/baseline-mods.json')
+    if (project.hasProperty('compatibilityProfile')) inputs.file('gradle/compatibility-beta.json')
+    baselineMods.each { id, spec -> inputs.files(configurations.getByName('baseline_' + id)) }
+    doLast {
+        baselineMods.each { id, spec ->
+            def artifact = configurations.getByName('baseline_' + id).singleFile
+            def digest = java.security.MessageDigest.getInstance('SHA-256')
+            artifact.withInputStream { stream ->
+                byte[] buffer = new byte[65536]
+                int count
+                while ((count = stream.read(buffer)) != -1) digest.update(buffer, 0, count)
+            }
+            if (digest.digest().encodeHex().toString() != spec.sha256)
+                throw new GradleException("Baseline artifact checksum mismatch: " + id + ". Do not silently update the pinned hash.")
+        }
+    }
+}
+tasks.named('compileJava') { dependsOn 'verifyBaselineMods' }
+
+tasks.withType(JavaCompile).configureEach {
+    options.encoding = 'UTF-8'
+    // Mod ID constants in subscriber annotations must not survive an incremental identity change.
+    options.incremental = false
+}
+test {
+    useJUnitPlatform()
+    dependsOn 'reobfJar', 'verifyBaselineMods', 'releaseSourceZip'
+    doFirst { baselineMods.each { id, spec -> systemProperty id + 'Jar', configurations.getByName('baseline_' + id).singleFile.absolutePath } }
+    doFirst { systemProperty 'addonJar', tasks.jar.archiveFile.get().asFile.absolutePath }
+    systemProperty 'addonVersion', project.version.toString()
+    doFirst { systemProperty 'releaseSourceZip', tasks.named('releaseSourceZip').get().archiveFile.get().asFile.absolutePath }
+}
+jar {
+    archiveClassifier = 'mc1.20.1-forge'
+    from('LICENSE', 'NOTICE')
+    manifest { attributes 'MixinConfigs': 'minecoloniesbeauty.mixins.json' }
+    finalizedBy 'reobfJar'
+}
+
+// An explicit source allowlist avoids exporting worlds, caches and local mod JARs.
+tasks.register('releaseSourceZip', Zip) {
+    archiveBaseName = base.archivesName.get()
+    archiveClassifier = 'mc1.20.1-forge-source'
+    destinationDirectory = layout.buildDirectory.dir('distributions')
+    // settings.gradle allows these two normally excluded repository policy files.
+    from(files('.gitattributes', '.gitignore'))
+    from(projectDir) {
+        include 'src/**', 'tools/wiki/**', 'gradle/**', 'legal/**', 'examples/**', '.github/**'
+        include 'docs/wiki/**', 'docs/CONFIGURATION.md', 'docs/KNOWN-LIMITATIONS.md', 'docs/MIGRATION.md', 'docs/development/BUILD.md'
+        include 'build.gradle', 'settings.gradle', 'gradle.properties', 'gradlew', 'gradlew.bat'
+        include 'README.md', 'CHANGELOG.md', 'CONTRIBUTING.md', 'LICENSE', 'NOTICE'
+        exclude '**/*.log', '**/.DS_Store', '**/node_modules/**'
+    }
+}
+tasks.named('assemble') { dependsOn 'releaseSourceZip' }
+
+// Export only the reviewed source archive, without the private development Git history.
+tasks.register('preparePublicRepository', Copy) {
+    dependsOn 'releaseSourceZip'
+    from { zipTree(tasks.named('releaseSourceZip').get().archiveFile.get().asFile) }
+    into layout.buildDirectory.dir('public-repository')
+}
+
+processResources {
+    inputs.property 'modVersion', project.version
+    filesMatching('META-INF/mods.toml') { expand modVersion: project.version }
+}
+tasks.withType(AbstractArchiveTask).configureEach {
+    preserveFileTimestamps = false
+    reproducibleFileOrder = true
+}
+
+// Separate local runtime fixture; never included in the public artifact or normal build.
+if (project.hasProperty('migrationProbe')) {
+    tasks.register('migrationProbeJar', Jar) {
+        dependsOn tasks.named('runtimeTestClasses')
+        archiveBaseName = 'local-migration-probe'
+        destinationDirectory = layout.buildDirectory.dir('runtime-probes')
+        from sourceSets.runtimeTest.output
+    }
+    reobf { migrationProbeJar {} }
+    tasks.named('migrationProbeJar') { finalizedBy 'reobfMigrationProbeJar' }
+}

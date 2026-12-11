@@ -1,0 +1,22 @@
+# Settings default to true except colonyMapTeleport. Edit while the world/server is stopped.
+# For live stock changes use /polishedminecolonies stockconfig; see docs/CONFIGURATION.md.
+[blocks]
+# Server service gates; existing recipe order and training are preserved when disabled.
+recipeReorder = true
+studentProgress = true
+# studentProgress also controls recording previous workplaces and returning students to work.
+# Enable per-item composter reserves for new warehouse requests.
+composterStock = true
+# Replace automatic crusher processing only; colony orders keep original rules.
+crusherProcessing = true
+
+# Server-side visitor synchronization; the client guest UI has its own setting.
+tavernGuestSync = true
+warehouseInventory = true
+townHallOptimizer = true
+citizenHistory = true
+deathLocations = true
+# Disabled maps become ordinary Colony Maps for everyone; conversion is not reversed.
+colonyMapTeleport = false
+mineGuardFireResistance = true
+herderGatePassage = true

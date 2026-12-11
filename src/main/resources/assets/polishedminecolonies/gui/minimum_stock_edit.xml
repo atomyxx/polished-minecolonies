@@ -1,0 +1,11 @@
+<window size="190 180">
+    <image source="minecolonies:textures/gui/builderhut/builder_paper.png" size="190 180"/>
+    <text pos="25 15" size="140 12" color="black" textalign="MIDDLE" label="Edit minimum stock"/>
+    <itemicon id="item" pos="23 36" size="20 20"/>
+    <text id="name" pos="47 39" size="118 22" color="black" wrap="true" textscale="0.8"/>
+    <text pos="25 68" size="70 12" color="black" label="Stacks"/>
+    <input id="amount" pos="91 65" size="73 18" maxlength="10"/>
+    <text id="total" pos="25 91" size="140 35" color="black" wrap="true" textscale="0.8"/>
+    <button color="black" source="minecolonies:textures/gui/builderhut/builder_button_medium.png" id="save" pos="25 141" size="65 19" label="Save"/>
+    <button color="black" source="minecolonies:textures/gui/builderhut/builder_button_medium.png" id="cancel" pos="100 141" size="65 19" label="Cancel"/>
+</window>

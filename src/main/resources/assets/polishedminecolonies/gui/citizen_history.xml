@@ -1,0 +1,10 @@
+<window size="210 244">
+    <layout source="minecolonies:gui/citizen/nav.xml"/>
+    <text id="heading" pos="33 15" size="164 14" color="black" textalign="MIDDLE" label="Citizen history"/>
+    <text id="notice" pos="33 33" size="164 23" color="#C6A000" wrap="true" textscale="0.7" label="Loading history..."/>
+    <list id="history" pos="33 58" size="164 135" childspacing="0"><view size="100% 24"/></list>
+    <button id="previous" pos="33 199" size="25 18" color="black" label="&lt;"/>
+    <text id="page" pos="60 203" size="109 12" color="black" textalign="MIDDLE" textscale="0.8"/>
+    <button id="next" pos="172 199" size="25 18" color="black" label="&gt;"/>
+    <text id="status" pos="33 222" size="164 12" color="black" textscale="0.7"/>
+</window>

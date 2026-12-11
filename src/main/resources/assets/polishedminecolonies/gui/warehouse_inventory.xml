@@ -1,0 +1,6 @@
+<window size="190 244">
+    <!-- The native 192x240 texture has a stray opaque white pixel at (191,239).
+         Exclude its bottom padding row without changing the window or SSN dimensions. -->
+    <image source="minecolonies:textures/gui/builderhut/builder_paper.png" imagesize="192 239" size="190 243"/>
+    <text id="status" pos="20 60" size="150 150" color="black" textscale="0.85" wrap="true" label="Connecting to the warehouse..."/>
+</window>

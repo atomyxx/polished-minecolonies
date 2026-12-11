@@ -1,0 +1,59 @@
+Polished MineColonies
+
+Original contributions to this project are licensed under the GNU General
+Public License, version 3 only (GPL-3.0-only). See LICENSE. The project is
+provided without warranty. Existing third-party notices and grants remain
+applicable to their respective material; this notice does not claim ownership
+of upstream code, text, artwork or trademarks.
+
+MineColonies integration
+-----------------------
+This is an unofficial addon, not endorsed by the MineColonies team. Its menus,
+BlockUI layouts and integration code adapt or extend MineColonies behavior.
+MineColonies and its contributors retain rights in upstream material.
+MineColonies: https://github.com/ldtteam/minecolonies (GPL v3)
+BlockUI: https://github.com/ldtteam/BlockUI (GPL v3)
+Structurize: https://github.com/ldtteam/Structurize (GPL v3)
+Native paper, tab, button and item artwork is referenced from installed mods,
+not bundled as image files. Building images are rendered from installed models.
+
+MineColonies Wiki
+----------------
+Building introductions are adapted from the official website's source:
+https://github.com/ldtteam/MinecoloniesWiki
+Copyright MineColonies Wiki contributors. GPL-3.0.
+Snapshot retrieved 2026-11-18 from main; the exact commit was not recorded.
+Markdoc macros are expanded and version sections filtered for Minecraft 1.20.1.
+Original sources, license and attribution are retained in
+assets/polishedminecolonies/wiki/{source/,LICENSE.txt,NOTICE.txt} in the JAR,
+under src/main/resources/ in the source archive. The converter and its lookup
+source data are in tools/wiki/. Lookup data also derives from MineColonies
+worker labels and translations. These materials are not relicensed as newly
+authored addon content.
+
+External dependencies
+---------------------
+Minecraft, Forge, MineColonies, BlockUI, Structurize, Domum Ornamentum,
+MultiPiston, JEI and Simple Storage Network are separate dependencies, not
+redistributed inside this addon JAR. Each retains its own license. Pinned
+coordinates and checksums are in gradle/baseline-mods.json. The exact wiki
+snapshot commit and per-line origins of older adaptations were not recorded.
+MineColonies Compatibility and Tweaks are not used
+as dependencies or bundled here.
+
+Build tooling (source archive only)
+----------------------------------
+The Gradle Wrapper and launcher scripts retain their upstream Apache-2.0
+licensing and copyright notices. Gradle 8.13 distribution license/notice
+copies are in legal/GRADLE-LICENSE.txt and legal/GRADLE-NOTICE.txt. These copies
+also describe components of the downloaded Gradle distribution; they do not
+mean that all such components are included in this source archive.
+
+Corresponding source
+--------------------
+Distribute the matching version's source ZIP alongside the addon JAR with
+equivalent download access. It contains code, resources, wiki source,
+conversion tools, tests, pinned dependency information and build scripts.
+Build with Java 17 and ./gradlew build (Windows: gradlew.bat build).
+See docs/development/BUILD.md. A Git history link alone is not a substitute
+for identifying the source corresponding to a particular distributed JAR.

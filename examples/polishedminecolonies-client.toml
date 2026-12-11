@@ -1,0 +1,36 @@
+# Client-side menu improvements. See docs/CONFIGURATION.md for server requirements.
+# Top-level personal display data must precede the TOML sections.
+minimumStockDisplayOrder = []
+
+[blocks]
+# Profession/role before the name and profession tooltips for skills.
+citizenMenu = true
+# Searchable resource scroll and pinned resource panel.
+resourceScroll = true
+# Drag JEI outputs into teaching result slots (requires JEI).
+recipeTeaching = true
+# Drag learned recipes independently of autofill (requires the server addon).
+recipeReorder = true
+# UI only. Actual composter reserve rules are controlled by the server.
+composterMenu = true
+# UI only. Automatic crusher processing is controlled by the server.
+crusherMenu = true
+# Full-screen university research workspace, client only.
+researchMenu = true
+warehouseInventory = true
+townHallOptimizer = true
+diningMenu = true
+tavernGuests = true
+students = true
+citizenHistory = true
+deathLocations = true
+# Legacy key, ignored. Use the world/server setting instead.
+colonyMapTeleport = false
+buildingScroll = true
+minimumStock = true
+
+[warehouseInventoryPreferences]
+sort = "NAME"
+downwards = false
+syncJeiSearch = false
+autoFocusSearch = true

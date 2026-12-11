@@ -1,0 +1,11 @@
+<window size="300 240">
+    <image source="minecolonies:textures/gui/builderhut/builder_paper_wide.png" size="300 240"/>
+    <text pos="30 18" size="240 14" color="black" textalign="MIDDLE" label="Guests"/>
+    <list id="guests" pos="35 42" size="230 158">
+        <view size="100% 25">
+            <button id="guest" pos="0 2" size="184 20"/>
+            <itemicon id="cost" pos="193 3" size="18 18"/>
+        </view>
+    </list>
+    <text id="status" pos="35 210" size="230 14" color="black" textalign="MIDDLE"/>
+</window>

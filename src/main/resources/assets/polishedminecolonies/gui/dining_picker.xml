@@ -1,0 +1,13 @@
+<window size="360 240">
+    <image source="minecolonies:textures/gui/builderhut/builder_paper_wide.png" size="360 240"/>
+    <text pos="35 18" size="290 14" color="black" textalign="MIDDLE" label="Dining Hall menus"/>
+    <text id="dish" pos="35 35" size="290 18" color="black" textalign="MIDDLE"/>
+    <list id="halls" pos="35 60" size="290 122">
+        <view size="100% 36">
+            <text id="name" pos="0 0" size="200 34" color="black" wrap="true"/>
+            <button id="action" pos="207 6" size="65 20" label="Add"/>
+        </view>
+    </list>
+    <text id="status" pos="35 185" size="290 15" color="black" textalign="MIDDLE"/>
+    <button id="back" pos="125 205" size="110 20" label="Back"/>
+</window>

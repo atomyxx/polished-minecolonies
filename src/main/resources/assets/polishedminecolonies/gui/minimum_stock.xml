@@ -1,0 +1,15 @@
+<window size="190 244">
+    <image source="minecolonies:textures/gui/builderhut/builder_paper.png" size="190 244"/>
+    <text pos="25 14" size="140 12" color="black" textalign="MIDDLE" label="Minimum Stock"/>
+    <button color="black" id="addStock" pos="50 31" size="86 17" label="Add item" source="minecolonies:textures/gui/builderhut/builder_button_medium.png"/>
+    <list id="resourcesstock" pos="18 53" size="154 175" emptytext="No minimum stock configured." emptycolor="black">
+        <view size="100% 38">
+            <button id="moveStock" pos="0 11" size="13 20" label="="/>
+            <itemicon id="resourceIcon" pos="16 0" size="17 17"/>
+            <text id="resourceName" pos="35 2" size="89 12" color="black" textscale="0.75"/>
+            <button id="removeStock" pos="127 1" size="17 15" label="X"/>
+            <button id="editStock" pos="16 19" size="66 16" textscale="0.7"/>
+            <text id="itemTotal" pos="85 22" size="59 12" color="#494331" textscale="0.65"/>
+        </view>
+    </list>
+</window>

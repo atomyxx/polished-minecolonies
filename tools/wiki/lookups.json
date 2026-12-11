@@ -1,0 +1,200 @@
+{
+  "workers": {
+    "alchemist": {
+      "name": "Alchemist",
+      "plural": "Alchemists"
+    },
+    "archer": {
+      "name": "Archer",
+      "plural": "Archers"
+    },
+    "baker": {
+      "name": "Baker",
+      "plural": "Bakers"
+    },
+    "beekeeper": {
+      "name": "Beekeeper",
+      "plural": "Beekeepers"
+    },
+    "blacksmith": {
+      "name": "Blacksmith",
+      "plural": "Blacksmiths"
+    },
+    "builder": {
+      "name": "Builder",
+      "plural": "Builders"
+    },
+    "carpenter": {
+      "name": "Carpenter",
+      "plural": "Carpenters"
+    },
+    "cavalry": {
+      "name": "Cavalry",
+      "plural": "Cavalry"
+    },
+    "chef": {
+      "name": "Chef",
+      "plural": "Chefs"
+    },
+    "chickenherder": {
+      "name": "Chicken Farmer",
+      "plural": "Chicken Farmers"
+    },
+    "composter": {
+      "name": "Composter",
+      "plural": "Composters"
+    },
+    "concretemixer": {
+      "name": "Concrete Mixer",
+      "plural": "Concrete Mixers"
+    },
+    "cook": {
+      "name": "Cook",
+      "plural": "Cooks"
+    },
+    "courier": {
+      "name": "Courier",
+      "plural": "Couriers"
+    },
+    "cowboy": {
+      "name": "Cowhand",
+      "plural": "Cowhands"
+    },
+    "crusher": {
+      "name": "Crusher",
+      "plural": "Crushers"
+    },
+    "druid": {
+      "name": "Druid",
+      "plural": "Druids"
+    },
+    "dyer": {
+      "name": "Dyer",
+      "plural": "Dyers"
+    },
+    "enchanter": {
+      "name": "Enchanter",
+      "plural": "Enchanters"
+    },
+    "farmer": {
+      "name": "Farmer",
+      "plural": "Farmers"
+    },
+    "fisher": {
+      "name": "Fisher",
+      "plural": "Fishers"
+    },
+    "fletcher": {
+      "name": "Fletcher",
+      "plural": "Fletchers"
+    },
+    "florist": {
+      "name": "Florist",
+      "plural": "Florists"
+    },
+    "forester": {
+      "name": "Forester",
+      "plural": "Foresters"
+    },
+    "glassblower": {
+      "name": "Glassblower",
+      "plural": "Glassblowers"
+    },
+    "healer": {
+      "name": "Doctor",
+      "plural": "Doctors"
+    },
+    "knight": {
+      "name": "Knight",
+      "plural": "Knights"
+    },
+    "librarystudent": {
+      "name": "Library Student",
+      "plural": "Library Students"
+    },
+    "mechanic": {
+      "name": "Mechanic",
+      "plural": "Mechanics"
+    },
+    "miner": {
+      "name": "Miner",
+      "plural": "Miners"
+    },
+    "netherminer": {
+      "name": "Nether Miner",
+      "plural": "Nether Miners"
+    },
+    "planter": {
+      "name": "Planter",
+      "plural": "Planters"
+    },
+    "pupil": {
+      "name": "Pupil",
+      "plural": "Pupils"
+    },
+    "quarrier": {
+      "name": "Quarrier",
+      "plural": "Quarriers"
+    },
+    "rabbitherder": {
+      "name": "Rabbit Herder",
+      "plural": "Rabbit Herders"
+    },
+    "researcher": {
+      "name": "Researcher",
+      "plural": "Researchers"
+    },
+    "shepherd": {
+      "name": "Shepherd",
+      "plural": "Shepherds"
+    },
+    "sifter": {
+      "name": "Sifter",
+      "plural": "Sifters"
+    },
+    "smelter": {
+      "name": "Smelter",
+      "plural": "Smelters"
+    },
+    "stablemaster": {
+      "name": "Stablemaster",
+      "plural": "Stablemasters"
+    },
+    "stonemason": {
+      "name": "Stonemason",
+      "plural": "Stonemasons"
+    },
+    "stonesmelter": {
+      "name": "Stone Smelter",
+      "plural": "Stone Smelters"
+    },
+    "swineherder": {
+      "name": "Swineherd",
+      "plural": "Swineherders"
+    },
+    "teacher": {
+      "name": "Teacher",
+      "plural": "Teachers"
+    },
+    "undertaker": {
+      "name": "Undertaker",
+      "plural": "Undertakers"
+    }
+  },
+  "translations": {
+    "item.minecolonies.mistletoe": "Mistletoe",
+    "block.minecolonies.blockpostbox": "Postbox",
+    "com.minecolonies.research.technology.warehousemaster.name": "Warehouse Master",
+    "item.minecolonies.resourcescroll": "Resource Scroll",
+    "com.minecolonies.research.technology.buildermodes.name": "Builder Modes",
+    "block.minecolonies.barrel_block": "Compost Barrel",
+    "item.minecolonies.compost": "Compost",
+    "com.minecolonies.research.technology.gildedhammer.name": "Gilded Hammer",
+    "item.minecolonies.ancienttome": "Ancient Tome",
+    "block.minecolonies.blockminecoloniesrack": "Rack",
+    "com.minecolonies.research.civilian.outpost.name": "Outpost",
+    "com.minecolonies.research.civilian.hamlet.name": "Hamlet",
+    "com.minecolonies.research.civilian.village.name": "Village",
+    "com.minecolonies.research.civilian.city.name": "City"
+  }
+}

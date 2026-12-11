@@ -1,0 +1,33 @@
+---
+type: building
+id: library
+name: Library
+plural: Libraries
+description: The Library is where your citizens can come to study, increasing their intelligence. This will make them more efficient learning other skills.
+workers:
+  - librarystudent
+rotation: 90
+requirements:
+  mandatory:
+    - type: custom
+      text: "bookshelf blocks (any block in the #minecraft:bookshelves tag)"
+---
+
+The {% building /%} is a way for you to raise your adult citizens their Intelligence skill, which influences all other skill increases (at other jobs). A citizen will randomly level up their Intelligence as long as they're assigned to the {% building /%}. Being a {% worker /%} is their full-time job, so you can't have one citizen work at the {% building /%} and another worker hut at the same time.
+
+Two citizens can study per building level. So: 
+
+| Building Level | Citizens Educated at a Time |
+| -------------- | --------------------------- |
+| 1              | 2                           |
+| 2              | 4                           |
+| 3              | 6                           |
+| 4              | 8                           |
+| 5              | 10                          |
+
+> **Note:** Paper and books help {% worker plural=true /%} increase their skills faster.
+
+## Interface
+
+{% building_gui_content_block_main order=1 /%}
+{% building_gui_content_block_stock order=2 /%}
