@@ -10,10 +10,13 @@ Polished MineColonies is an unofficial addon for MineColonies. It makes colony m
 - Pin the Resource Scroll to the side of the screen, search for materials and see what couriers are bringing.
 - Drag an item from JEI to fill a recipe. The Alchemist can learn missing brewing steps in one go.
 - Drag recipes to change their order. Edit Minimum Stock in stacks and see the total number of items.
-- Search all research branches from one screen. Use the Build Tool to check building recipes and construction materials.
-- Recruit guests from the Tavern and track each student's progress at training buildings.
+- Search all research branches from one screen.
+- Use the Build Tool to check building recipes and construction materials.
+- Recruit guests from the Tavern's guest list.
+- Track each student's progress at training buildings.
 - Browse Warehouse racks with Simple Storage Network.
-- Set how much stock the Composter and Crusher should leave in the Warehouse.
+- Set a separate Warehouse reserve for each item the Composter uses.
+- Let the Crusher process several materials without having to switch recipes by hand.
 - Use the Town Hall to match citizens to jobs or move them closer to work.
 - Enable Colony Map 2 to teleport to buildings and citizens where server rules allow it.
 
