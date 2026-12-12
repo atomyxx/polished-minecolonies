@@ -22,10 +22,18 @@ public final class WarehouseEquipmentScreen extends AbstractContainerScreen<Ware
         open=addRenderableWidget(Button.builder(Component.literal("Open storage"),b->WarehouseIntegration.CHANNEL.sendToServer(new WarehouseIntegration.Open(menu.pos)))
             .bounds(leftPos+30,topPos+107,130,18).build());
     }
+    @Override public void renderBackground(GuiGraphics g, int mx, int my, float partial) {
+        renderBg(g, partial, mx, my);
+    }
     @Override protected void renderBg(GuiGraphics g,float partial,int mx,int my){
-        if(frame!=null){g.flush();g.pose().pushPose();g.pose().scale((float)(1/contentScale),(float)(1/contentScale),1);WarehouseFramePass.render(frame,g,(int)(mx*contentScale),(int)(my*contentScale),partial,false);g.pose().popPose();}
         g.drawWordWrap(font,Component.literal("Place a Storage Inventory and a Storage Network Root in their slots."),leftPos+20,topPos+30,150,0x302918);
-        for(var slot:menu.slots){g.fill(leftPos+slot.x-1,topPos+slot.y-1,leftPos+slot.x+17,topPos+slot.y+17,0xFF514A3C);g.fill(leftPos+slot.x,topPos+slot.y,leftPos+slot.x+16,topPos+slot.y+16,0xFFB5AA91);}
+        for (var slot : menu.slots) {
+            int x = leftPos + slot.x, y = topPos + slot.y;
+            boolean ready = slot.index < 2 && WarehouseEquipment.matches(slot.index, slot.getItem());
+            int border = ready ? 2 : 1;
+            g.fill(x-border, y-border, x+16+border, y+16+border, ready ? 0xFF419525 : 0xFF514A3C);
+            g.fill(x, y, x+16, y+16, 0xFFB5AA91);
+        }
         for(int i=0;i<2;i++)if(!menu.getSlot(i).hasItem()){
             var item=BuiltInRegistries.ITEM.get(ResourceLocation.fromNamespaceAndPath("storagenetwork",i==0?"inventory":"master"));
             if(item!=null){int x=leftPos+menu.getSlot(i).x,y=topPos+menu.getSlot(i).y;g.renderItem(new ItemStack(item),x,y);g.fill(x,y,x+16,y+16,0x99B5AA91);}
@@ -35,6 +43,7 @@ public final class WarehouseEquipmentScreen extends AbstractContainerScreen<Ware
     @Override protected void renderLabels(GuiGraphics g,int mx,int my){}
     @Override public void render(GuiGraphics g,int mx,int my,float partial){
         open.active=menu.getSlot(0).hasItem()&&menu.getSlot(1).hasItem();
+        WarehouseFramePass.background(frame, g, mx, my, partial);
         g.pose().pushPose();g.pose().scale((float)contentScale,(float)contentScale,1);
         int nativeX=(int)(mx/contentScale),nativeY=(int)(my/contentScale);
         super.render(g,nativeX,nativeY,partial);renderTooltip(g,nativeX,nativeY);
@@ -45,7 +54,7 @@ public final class WarehouseEquipmentScreen extends AbstractContainerScreen<Ware
     @Override public boolean mouseClicked(double x,double y,int button){
         if(frame!=null&&(x/contentScale<leftPos||x/contentScale>=leftPos+imageWidth||y/contentScale<topPos||y/contentScale>=topPos+imageHeight)){
             boolean handled=frame.mouseClicked(x,y,button);
-            if(minecraft.screen!=this){var next=minecraft.screen;minecraft.player.closeContainer();minecraft.setScreen(next);return true;}
+            if(minecraft.screen!=this){WarehouseFramePass.leaveContainer(minecraft, menu);return true;}
             if(handled)return true;
         }return super.mouseClicked(x/contentScale,y/contentScale,button);
     }
