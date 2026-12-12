@@ -40,6 +40,14 @@ class PublishedMixinTargetsTest {
                             continue; // Vanilla SRG bytecode is not supplied by baseline mod artifacts.
                         }
                         ClassNode target = null;
+                        if (targetName.equals("net/minecraft/world/item/CreativeModeTab$ItemDisplayParameters")) {
+                            // Vanilla is on the test classpath, outside the four dependency JARs.
+                            target = new ClassNode();
+                            try (var input = getClass().getResourceAsStream("/" + targetName + ".class")) {
+                                assertNotNull(input, targetName);
+                                new ClassReader(input).accept(target, 0);
+                            }
+                        }
                         for (var dependency : dependencies) {
                             if (dependency.getEntry(targetName + ".class") != null) target = read(dependency, targetName);
                         }

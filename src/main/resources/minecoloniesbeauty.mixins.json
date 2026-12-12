@@ -4,19 +4,6 @@
   "package": "dev.afana.minecoloniesbeauty.mixin",
   "compatibilityLevel": "JAVA_21",
   "mixins": ["ServerConfigMigrationMixin", "ComposterBuildingMixin", "ComposterAiMixin", "SafeStockRequestMixin", "CrusherBuildingMixin", "CrusherAiMixin", "SsnInventoryMixin", "WorkerResearchAccessor", "CitizenHistoryMixin", "StudentWorkplaceDataMixin", "StudentWorkplaceCaptureMixin", "CitizenHistoryLifecycleMixin", "CitizenDiseaseHistoryMixin", "CitizenDeathLocationMixin", "DeathEventLocationMixin", "VisitorSyncMixin", "WarehouseSortEquipmentMixin", "MineGuardFireResistanceMixin", "HerderFenceCollisionMixin", "HerderFenceToggleMixin"],
-  "client": ["BrewingGhostMixin", "BrewingDoneMixin", "ComposterWindowMixin", "ComposterSettingsMixin", "CrusherWindowMixin", "CrusherCraftingTabMixin", "ResearchTreeMixin", "ResearchWindowMixin", "SearchHintMixin", "MinimumStockWindowMixin", "WarehouseTabsMixin", "StudentsWorkerWindowMixin", "WarehouseDefaultTabMixin", "ColonyVisitorsAccessor", "TownHallCitizensMixin", "RecipeListProviderAccessor", "DiningRecipeListMixin", "DiningTooltipMixin", "ListTooltipLifecycleMixin", "GuestWindowParentAccessor", "GuestInteractionMixin", "CitizenNavigationMixin", "WarehouseFrameMixin", "GraveyardLocationMixin", "ColonyMapAccessor", "BuildToolContextAccessor"],
+  "client": ["BrewingGhostMixin", "BrewingDoneMixin", "ComposterWindowMixin", "ComposterSettingsMixin", "CrusherWindowMixin", "CrusherCraftingTabMixin", "ResearchTreeMixin", "ResearchWindowMixin", "SearchHintMixin", "MinimumStockWindowMixin", "WarehouseTabsMixin", "StudentsWorkerWindowMixin", "WarehouseDefaultTabMixin", "ColonyVisitorsAccessor", "TownHallCitizensMixin", "RecipeListProviderAccessor", "DiningRecipeListMixin", "DiningTooltipMixin", "ListTooltipLifecycleMixin", "GuestWindowParentAccessor", "GuestInteractionMixin", "CitizenNavigationMixin", "CreativeMapVisibilityMixin", "WarehouseFrameMixin", "GraveyardLocationMixin", "ColonyMapAccessor", "BuildToolContextAccessor"],
   "injectors": {"defaultRequire": 1}
 }
-
-
-
-
-
-
-
-
-
-
-
-
-

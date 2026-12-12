@@ -17,6 +17,12 @@ public final class ColonyMapItems {
             && dev.afana.minecoloniesbeauty.ServerConfig.COLONY_MAP_TELEPORT.get();
     }
     public static void register(IEventBus bus){ITEMS.register(bus);RECIPES.register(bus);bus.addListener(ColonyMapItems::creative);}
-    private static void creative(net.neoforged.neoforge.event.BuildCreativeModeTabContentsEvent event){if(event.getTabKey()==CreativeModeTabs.TOOLS_AND_UTILITIES){event.accept(MAP.get());}}
+    private static boolean listed;
+    public static boolean creativeListingChanged() { return listed != enabled(); }
+    private static void creative(net.neoforged.neoforge.event.BuildCreativeModeTabContentsEvent event) {
+        if (event.getTabKey() != CreativeModeTabs.TOOLS_AND_UTILITIES) return;
+        listed = enabled();
+        if (listed) event.accept(MAP.get());
+    }
     private ColonyMapItems(){}
 }
