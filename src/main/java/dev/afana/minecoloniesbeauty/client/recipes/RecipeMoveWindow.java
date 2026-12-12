@@ -8,12 +8,12 @@ import dev.afana.minecoloniesbeauty.BeautyAddon;
 import dev.afana.minecoloniesbeauty.recipes.*;
 import net.minecraft.client.Minecraft;
 import net.minecraft.network.chat.Component;
-import net.minecraftforge.api.distmarker.Dist;
-import net.minecraftforge.client.event.ScreenEvent;
-import net.minecraftforge.eventbus.api.SubscribeEvent;
-import net.minecraftforge.fml.common.Mod;
+import net.neoforged.api.distmarker.Dist;
+import net.neoforged.neoforge.client.event.ScreenEvent;
+import net.neoforged.bus.api.SubscribeEvent;
+import net.neoforged.fml.common.Mod;
 
-@Mod.EventBusSubscriber(modid = BeautyAddon.MOD_ID, value = Dist.CLIENT)
+@net.neoforged.fml.common.EventBusSubscriber(modid = BeautyAddon.MOD_ID, value = Dist.CLIENT)
 public final class RecipeMoveWindow {
     private static Drag drag;
     private static boolean pending;
@@ -46,9 +46,9 @@ public final class RecipeMoveWindow {
             return;
         }
         row.findPaneByID("up").hide(); row.findPaneByID("down").hide();
-        var button = row.findPaneOfTypeByID("beautyMove", ButtonVanilla.class);
+        var button = row.findPaneOfTypeByID("beautyMove", ButtonImage.class);
         if (button == null) {
-            button = new ButtonVanilla(); button.setID("beautyMove"); button.setPosition(1, 12); button.setSize(16, 24);
+            button = new ButtonImage(); button.setID("beautyMove"); button.setPosition(1, 12); button.setSize(16, 24);
             button.setText(Component.literal("=")); ((View)row).addChild(button);
             PaneBuilders.tooltipBuilder().hoverPane(button).append(Component.literal("Drag to reorder. Esc cancels.")).build();
         }
@@ -125,7 +125,7 @@ public final class RecipeMoveWindow {
     @SubscribeEvent public static void key(ScreenEvent.KeyPressed.Pre event) {
         if (drag != null && event.getKeyCode() == 256) { drag = null; BOScreen.isMouseLeftDown = false; event.setCanceled(true); }
     }
-    @SubscribeEvent public static void opening(net.minecraftforge.client.event.ScreenEvent.Opening event) {
+    @SubscribeEvent public static void opening(net.neoforged.neoforge.client.event.ScreenEvent.Opening event) {
         reset();
         renderedWindow = null;
     }

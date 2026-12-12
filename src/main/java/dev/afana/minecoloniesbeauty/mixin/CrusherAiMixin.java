@@ -4,7 +4,7 @@ import com.minecolonies.api.crafting.IRecipeStorage;
 import com.minecolonies.api.entity.ai.statemachine.states.*;
 import com.minecolonies.api.entity.citizen.VisibleCitizenStatus;
 import com.minecolonies.api.util.InventoryUtils;
-import com.minecolonies.core.Network;
+
 import com.minecolonies.core.colony.buildings.workerbuildings.BuildingCrusher;
 import com.minecolonies.core.colony.jobs.JobCrusher;
 import com.minecolonies.core.entity.ai.workers.crafting.AbstractEntityAICrafting;
@@ -108,7 +108,7 @@ public abstract class CrusherAiMixin extends AbstractEntityAICrafting<JobCrusher
             return AIWorkerState.INVENTORY_FULL;
         }
         beauty$progress += 40;
-        Network.getNetwork().sendToTrackingEntity(new LocalizedParticleEffectMessage(input.getItemStack().copy(), building.getID()), worker);
+        net.neoforged.neoforge.network.PacketDistributor.sendToPlayersTrackingEntity(worker, new LocalizedParticleEffectMessage(input.getItemStack().copy(), building.getID()));
         if (beauty$progress > 50 - Math.min(getSecondarySkillLevel() / 2 + 1, 50)) {
             beauty$progress = 0;
             if (candidate.fullfillRecipe(getLootContext(), List.of(worker.getItemHandlerCitizen()))) {

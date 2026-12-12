@@ -1,8 +1,8 @@
 package dev.afana.minecoloniesbeauty.migration;
 
 import com.mojang.logging.LogUtils;
-import net.minecraftforge.fml.loading.FMLConfig;
-import net.minecraftforge.fml.loading.FMLPaths;
+import net.neoforged.fml.loading.FMLConfig;
+import net.neoforged.fml.loading.FMLPaths;
 import java.nio.file.Path;
 import java.io.IOException;
 import java.io.UncheckedIOException;

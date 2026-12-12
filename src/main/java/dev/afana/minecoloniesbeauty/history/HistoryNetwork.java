@@ -1,25 +1,26 @@
 package dev.afana.minecoloniesbeauty.history;
+import dev.afana.minecoloniesbeauty.network.PayloadGroup;
 import com.minecolonies.api.colony.IColonyManager;
 import com.minecolonies.api.colony.permissions.Action;
 import net.minecraft.resources.ResourceLocation;
-import net.minecraftforge.network.*;
-import net.minecraftforge.network.simple.SimpleChannel;
+import net.neoforged.neoforge.network.*;
+
 import java.util.*;
 import java.util.function.Consumer;
 public final class HistoryNetwork {
     public record Query(int colony,int citizen,int page) { }
     public record Snapshot(int colony,int citizen,int day,int started,int page,int pages,String message,List<HistoryTimeline.Entry> entries) { }
     public static Consumer<Snapshot> receiver=s->{};
-    public static final SimpleChannel CHANNEL=NetworkRegistry.newSimpleChannel(new ResourceLocation("polishedminecolonies","history"),()->"1",HistoryNetwork::compatible,HistoryNetwork::compatible);
-    private static boolean compatible(String v){return v.equals("1")||v.equals(NetworkRegistry.ABSENT.version())||v.equals(NetworkRegistry.ACCEPTVANILLA);}
+    public static final PayloadGroup CHANNEL = new PayloadGroup(ResourceLocation.fromNamespaceAndPath("polishedminecolonies","history"), "1");
+    
     private static final dev.afana.minecoloniesbeauty.network.RequestCooldown<net.minecraft.server.level.ServerPlayer> QUERIES =
         new dev.afana.minecoloniesbeauty.network.RequestCooldown<>(5);
     public static void register(){
-        CHANNEL.messageBuilder(Query.class,0,NetworkDirection.PLAY_TO_SERVER)
+        CHANNEL.messageBuilder(Query.class,0,PayloadGroup.Flow.SERVER)
             .encoder((m,b)->{b.writeInt(m.colony());b.writeInt(m.citizen());b.writeInt(m.page());})
             .decoder(b->new Query(b.readInt(),b.readInt(),b.readInt()))
             .consumerMainThread((m,ctx)->{
-                var player=ctx.get().getSender(); if(player==null)return;
+                var player=(ctx.player() instanceof net.minecraft.server.level.ServerPlayer sender ? sender : null); if(player==null)return;
                 if (!QUERIES.allow(player, player.serverLevel().getGameTime())) return;
                 var colony=IColonyManager.getInstance().getColonyByWorld(m.colony(),player.level());
                 var citizen=colony==null?null:colony.getCitizenManager().getCivilian(m.citizen());
@@ -37,9 +38,9 @@ public final class HistoryNetwork {
                         message=journal.paused?"Recording is disabled on this server.":"";
                     } else message="History recording is disabled on this server.";
                 }
-                CHANNEL.send(PacketDistributor.PLAYER.with(()->player),new Snapshot(m.colony(),m.citizen(),day,started,page,pages,message,entries));
+                CHANNEL.send(player,new Snapshot(m.colony(),m.citizen(),day,started,page,pages,message,entries));
             }).add();
-        CHANNEL.messageBuilder(Snapshot.class,1,NetworkDirection.PLAY_TO_CLIENT)
+        CHANNEL.messageBuilder(Snapshot.class,1,PayloadGroup.Flow.CLIENT)
             .encoder((m,b)->{
                 b.writeInt(m.colony());b.writeInt(m.citizen());b.writeInt(m.day());b.writeInt(m.started());b.writeInt(m.page());b.writeInt(m.pages());b.writeUtf(m.message(),256);b.writeVarInt(m.entries().size());
                 for(var e:m.entries()){b.writeUtf(e.kind(),32);b.writeInt(e.start());b.writeInt(e.end());b.writeUtf(e.text(),2048);b.writeBoolean(e.initial());}

@@ -15,7 +15,7 @@ import dev.afana.minecoloniesbeauty.composter.StockInput;
 import net.minecraft.client.Minecraft;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.ResourceLocation;
-import net.minecraftforge.registries.ForgeRegistries;
+import net.minecraft.core.registries.BuiltInRegistries;
 import java.lang.ref.WeakReference;
 import java.util.HashMap;
 import java.util.Map;
@@ -33,7 +33,7 @@ public final class ComposterWindow extends ItemListModuleWindow {
     private int generalTimer;
     private Integer generalDraft;
     public ComposterWindow(IItemListModuleView module) {
-        super(module, new ResourceLocation("polishedminecolonies", "gui/composter.xml"));
+        super(module, ResourceLocation.fromNamespaceAndPath("polishedminecolonies", "gui/composter.xml"));
         general=findPaneOfTypeByID("general",TextField.class);
         general.setHandler(field -> {
             if(updatingField)return;
@@ -108,7 +108,7 @@ public final class ComposterWindow extends ItemListModuleWindow {
             @Override public int getElementCount() { return currentDisplayedList.size(); }
             @Override public void updateElement(int index, Pane row) {
                 var item = currentDisplayedList.get(index);
-                String id = ForgeRegistries.ITEMS.getKey(item.getItem()).toString();
+                String id = BuiltInRegistries.ITEM.getKey(item.getItem()).toString();
                 row.findPaneOfTypeByID("resourceIcon", ItemIcon.class).setItem(item.getItemStack());
                 row.findPaneOfTypeByID("resourceName", Text.class).setText(item.getItemStack().getHoverName());
                 row.findPaneOfTypeByID("switch", Button.class).setText(Component.literal(moduleView.isAllowedItem(item) ? "On" : "Off"));

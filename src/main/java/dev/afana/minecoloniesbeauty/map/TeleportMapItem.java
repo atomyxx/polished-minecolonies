@@ -20,7 +20,7 @@ public final class TeleportMapItem extends Item {
         var player=context.getPlayer();if(player==null)return InteractionResult.PASS;
         var world=context.getLevel();var stack=context.getItemInHand();
         if(world.getBlockEntity(context.getClickedPos()) instanceof TileEntityColonyBuilding building&&building.getColonyId()>0){
-            var tag=stack.getOrCreateTag();tag.putInt("colony",building.getColonyId());tag.putString(DIMENSION,world.dimension().location().toString());
+            new com.minecolonies.api.items.component.ColonyId(building.getColonyId(),world.dimension()).writeToItemStack(stack);
             if(!world.isClientSide)player.displayClientMessage(Component.literal("Colony Map 2 linked to this colony."),true);
         }else if(world.isClientSide)ColonyMapItems.openClient.accept(stack);
         return InteractionResult.sidedSuccess(world.isClientSide);
@@ -29,7 +29,7 @@ public final class TeleportMapItem extends Item {
         var stack=player.getItemInHand(hand);if(world.isClientSide)ColonyMapItems.openClient.accept(stack);
         return InteractionResultHolder.sidedSuccess(stack,world.isClientSide);
     }
-    @Override public void appendHoverText(ItemStack stack,Level level,List<Component> lines,TooltipFlag flag){
+    @Override public void appendHoverText(ItemStack stack,TooltipContext context,List<Component> lines,TooltipFlag flag){
         lines.add(Component.literal("Use on a colony building to link this map."));
         lines.add(Component.literal("Select a building or citizen on the map, then click Teleport."));
     }

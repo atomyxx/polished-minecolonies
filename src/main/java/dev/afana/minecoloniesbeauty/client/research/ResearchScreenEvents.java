@@ -4,12 +4,12 @@ import com.ldtteam.blockui.BOScreen;
 import com.minecolonies.core.client.gui.WindowResearchTree;
 import dev.afana.minecoloniesbeauty.BeautyAddon;
 import dev.afana.minecoloniesbeauty.ClientConfig;
-import net.minecraftforge.api.distmarker.Dist;
-import net.minecraftforge.client.event.ScreenEvent;
-import net.minecraftforge.eventbus.api.SubscribeEvent;
-import net.minecraftforge.fml.common.Mod;
+import net.neoforged.api.distmarker.Dist;
+import net.neoforged.neoforge.client.event.ScreenEvent;
+import net.neoforged.bus.api.SubscribeEvent;
+import net.neoforged.fml.common.Mod;
 
-@Mod.EventBusSubscriber(modid = BeautyAddon.MOD_ID, value = Dist.CLIENT)
+@net.neoforged.fml.common.EventBusSubscriber(modid = BeautyAddon.MOD_ID, value = Dist.CLIENT)
 public final class ResearchScreenEvents {
     @SubscribeEvent
     public static void opening(ScreenEvent.Opening event) {

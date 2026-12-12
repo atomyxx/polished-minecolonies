@@ -6,17 +6,16 @@ import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.Container;
 import net.minecraft.world.entity.item.ItemEntity;
 import net.minecraft.world.level.chunk.LevelChunk;
-import net.minecraftforge.common.capabilities.ForgeCapabilities;
-import net.minecraftforge.event.TickEvent;
-import net.minecraftforge.event.level.ChunkEvent;
-import net.minecraftforge.event.server.ServerStoppedEvent;
-import net.minecraftforge.eventbus.api.SubscribeEvent;
-import net.minecraftforge.fml.common.Mod;
-import net.minecraftforge.items.IItemHandlerModifiable;
+import net.neoforged.neoforge.capabilities.Capabilities;
+import net.neoforged.neoforge.event.level.ChunkEvent;
+import net.neoforged.neoforge.event.server.ServerStoppedEvent;
+import net.neoforged.bus.api.SubscribeEvent;
+import net.neoforged.fml.common.Mod;
+import net.neoforged.neoforge.items.IItemHandlerModifiable;
 import java.util.*;
 
 /** Server-only replacement in loaded inventories; never loads chunks or edits region files. */
-@Mod.EventBusSubscriber(modid=BeautyAddon.MOD_ID)
+@net.neoforged.fml.common.EventBusSubscriber(modid=BeautyAddon.MOD_ID)
 public final class MapConversionEvents {
     private static final Map<ServerLevel,ArrayDeque<LevelChunk>> CHUNKS=new IdentityHashMap<>();
     private static Boolean lastEnabled;
@@ -32,8 +31,8 @@ public final class MapConversionEvents {
             level.getServer().execute(()->{var queue=CHUNKS.get(level);if(queue!=null)queue.remove(chunk);});
     }
     @SubscribeEvent public static void stopped(ServerStoppedEvent event) { CHUNKS.clear(); lastEnabled=null; }
-    @SubscribeEvent public static void availability(TickEvent.ServerTickEvent event) {
-        if(event.phase!=TickEvent.Phase.END)return;
+    @SubscribeEvent public static void availability(net.neoforged.neoforge.event.tick.ServerTickEvent.Post event) {
+        
         boolean enabled=ColonyMapItems.enabled();
         if(lastEnabled!=null && lastEnabled==enabled)return;
         lastEnabled=enabled;
@@ -45,16 +44,16 @@ public final class MapConversionEvents {
         }
     }
     private static boolean disabled() { return ServerConfig.SPEC.isLoaded() && !ServerConfig.COLONY_MAP_TELEPORT.get(); }
-    @SubscribeEvent public static void player(TickEvent.PlayerTickEvent event) {
-        if(event.phase!=TickEvent.Phase.END || !(event.player instanceof ServerPlayer player)
+    @SubscribeEvent public static void player(net.neoforged.neoforge.event.tick.PlayerTickEvent.Post event) {
+        if(!(event.getEntity() instanceof ServerPlayer player)
             || player.tickCount%20!=0 || !disabled())return;
         boolean changed=convert(player.getInventory()) | convert(player.getEnderChestInventory());
         var carried=player.containerMenu.getCarried();var replacement=MapDowngrade.convert(carried);
         if(replacement!=carried){player.containerMenu.setCarried(replacement);changed=true;}
         if(changed){player.inventoryMenu.broadcastChanges();player.containerMenu.broadcastChanges();}
     }
-    @SubscribeEvent public static void level(TickEvent.LevelTickEvent event) {
-        if(event.phase!=TickEvent.Phase.END || !(event.level instanceof ServerLevel level)
+    @SubscribeEvent public static void level(net.neoforged.neoforge.event.tick.LevelTickEvent.Post event) {
+        if(!(event.getLevel() instanceof ServerLevel level)
             || level.getGameTime()%20!=0 || !disabled())return;
         for(var entity:level.getAllEntities()) {
             if(entity instanceof ServerPlayer)continue;
@@ -62,7 +61,7 @@ public final class MapConversionEvents {
                 var old=item.getItem();var replacement=MapDowngrade.convert(old);
                 if(replacement!=old)item.setItem(replacement);
             } else if(entity instanceof Container container)convert(container);
-            else entity.getCapability(ForgeCapabilities.ITEM_HANDLER).ifPresent(handler->{
+            else java.util.Optional.ofNullable(entity.getCapability(Capabilities.ItemHandler.ENTITY)).ifPresent(handler->{
                 if(handler instanceof IItemHandlerModifiable inventory)convert(inventory);
             });
         }
@@ -75,7 +74,7 @@ public final class MapConversionEvents {
             for(var block:List.copyOf(chunk.getBlockEntities().values())) {
                 if(block.isRemoved())continue;
                 if(block instanceof Container container)convert(container);
-                else block.getCapability(ForgeCapabilities.ITEM_HANDLER).ifPresent(handler->{
+                else java.util.Optional.ofNullable(level.getCapability(Capabilities.ItemHandler.BLOCK,block.getBlockPos(),null)).ifPresent(handler->{
                     if(handler instanceof IItemHandlerModifiable inventory && convert(inventory))block.setChanged();
                 });
             }

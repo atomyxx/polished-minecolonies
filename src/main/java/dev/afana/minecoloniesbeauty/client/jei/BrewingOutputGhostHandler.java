@@ -11,7 +11,7 @@ import net.minecraft.client.Minecraft;
 import net.minecraft.client.renderer.Rect2i;
 import net.minecraft.world.item.*;
 import net.minecraft.world.item.alchemy.*;
-import net.minecraftforge.common.brewing.BrewingRecipeRegistry;
+import net.neoforged.neoforge.common.brewing.BrewingRecipeRegistry;
 import java.util.*;
 
 public final class BrewingOutputGhostHandler {
@@ -52,8 +52,8 @@ public final class BrewingOutputGhostHandler {
         var edges = new ArrayList<RecipeChain.Edge<String, BrewingTeaching.Step>>();
         for (var recipe : BeautyJeiPlugin.runtime().getRecipeManager().createRecipeLookup(RecipeTypes.BREWING).get().toList()) {
             for (var input : recipe.getPotionInputs()) for (var ingredient : recipe.getIngredients()) {
-                var result = BrewingRecipeRegistry.getOutput(input, ingredient);
-                if (result.isEmpty() || !ItemStack.isSameItemSameTags(result, recipe.getPotionOutput())) continue;
+                var result = net.minecraft.client.Minecraft.getInstance().level.potionBrewing().mix(ingredient,input);
+                if (result.isEmpty() || !ItemStack.isSameItemSameComponents(result, recipe.getPotionOutput())) continue;
                 if (edges.size() >= 16384) return Optional.empty();
                 edges.add(new RecipeChain.Edge<>(BrewingTeaching.key(input), BrewingTeaching.key(result), new BrewingTeaching.Step(input.copy(), ingredient.copy(), result.copy())));
             }
@@ -62,7 +62,7 @@ public final class BrewingOutputGhostHandler {
         edges.sort(Comparator.comparingInt(edge -> edge.recipe().output().is(Items.POTION) ? 0
             : edge.recipe().output().is(Items.SPLASH_POTION) ? 1 : 2));
         String target = BrewingTeaching.key(output);
-        String water = BrewingTeaching.key(PotionUtils.setPotion(new ItemStack(Items.POTION), Potions.WATER));
+        String water = BrewingTeaching.key(net.minecraft.world.item.alchemy.PotionContents.createItemStack(Items.POTION, Potions.WATER));
         // A known intermediate may itself lack prerequisites; still inspect the complete water-based chain.
         var complete = RecipeChain.find(target, List.of(water), edges, 32);
         if (complete.isPresent()) return complete;

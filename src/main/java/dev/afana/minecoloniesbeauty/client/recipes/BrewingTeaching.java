@@ -1,7 +1,7 @@
 package dev.afana.minecoloniesbeauty.client.recipes;
 
 import com.minecolonies.api.crafting.ItemStorage;
-import com.minecolonies.core.Network;
+
 import com.minecolonies.core.client.gui.containers.WindowBrewingstandCrafting;
 import com.minecolonies.core.colony.buildings.moduleviews.CraftingModuleView;
 import com.minecolonies.core.network.messages.server.TransferRecipeCraftingTeachingMessage;
@@ -12,10 +12,10 @@ import net.minecraft.nbt.CompoundTag;
 import net.minecraft.network.chat.Component;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.block.Blocks;
-import net.minecraftforge.common.brewing.BrewingRecipeRegistry;
+import net.neoforged.neoforge.common.brewing.BrewingRecipeRegistry;
 import java.util.*;
 
-@net.minecraftforge.fml.common.Mod.EventBusSubscriber(modid = "polishedminecolonies", value = net.minecraftforge.api.distmarker.Dist.CLIENT)
+@net.neoforged.fml.common.EventBusSubscriber(modid = "polishedminecolonies", value = net.neoforged.api.distmarker.Dist.CLIENT)
 public final class BrewingTeaching {
     public record Step(ItemStack input, ItemStack ingredient, ItemStack output) { }
     private record Draft(List<Step> steps, boolean sent) { }
@@ -26,13 +26,13 @@ public final class BrewingTeaching {
     }
     public static String key(ItemStack stack) {
         ItemStack one = stack.copy(); one.setCount(1);
-        return one.save(new CompoundTag()).toString();
+        return one.save(net.minecraft.client.Minecraft.getInstance().level.registryAccess()).toString();
     }
     public static void preview(WindowBrewingstandCrafting screen, List<Step> steps) {
         Step last = steps.get(steps.size() - 1);
         screen.getMenu().setInput(last.ingredient());
         screen.getMenu().setContainer(last.input());
-        Network.getNetwork().sendToServer(new TransferRecipeCraftingTeachingMessage(Map.of(0, last.ingredient(), 1, last.input()), false));
+        net.neoforged.neoforge.network.PacketDistributor.sendToServer(new TransferRecipeCraftingTeachingMessage(Map.of(0, last.ingredient(), 1, last.input()), false));
         drafts.put(screen, new Draft(List.copyOf(steps), false));
     }
     /** Return true only when this draft owns Done; ordinary manually edited recipes stay native. */
@@ -60,7 +60,7 @@ public final class BrewingTeaching {
             message("Not enough recipe slots for this brewing chain. Free " + missing.size() + " slots, then press Done again.");
             return true;
         }
-        for (Step step : missing) if (!same(BrewingRecipeRegistry.getOutput(step.input(), step.ingredient()), step.output())) {
+        for (Step step : missing) if (!same(net.minecraft.client.Minecraft.getInstance().level.potionBrewing().mix(step.ingredient(),step.input()), step.output())) {
             message("Brewing recipes changed. Drag the requested potion again."); return true;
         }
         // Native messages retain MineColonies permissions, recipe validation and capacity enforcement.
@@ -68,19 +68,19 @@ public final class BrewingTeaching {
             ItemStack output = step.output().copy(); output.setCount(3);
             var input = List.of(new ItemStorage(single(step.ingredient())), new ItemStorage(single(step.input())),
                 new ItemStorage(single(step.input())), new ItemStorage(single(step.input())));
-            Network.getNetwork().sendToServer(new AddRemoveRecipeMessage(screen.getBuildingView(), input, 1, output,
+            net.neoforged.neoforge.network.PacketDistributor.sendToServer(new AddRemoveRecipeMessage(screen.getBuildingView(), input, 1, output,
                 false, Blocks.BREWING_STAND, module.getProducer().getRuntimeID()));
         }
         drafts.put(screen, new Draft(draft.steps(), true));
         return true;
     }
     public static void forget(WindowBrewingstandCrafting screen) { drafts.remove(screen); }
-    @net.minecraftforge.eventbus.api.SubscribeEvent
-    public static void closed(net.minecraftforge.client.event.ScreenEvent.Closing event) {
+    @net.neoforged.bus.api.SubscribeEvent
+    public static void closed(net.neoforged.neoforge.client.event.ScreenEvent.Closing event) {
         if (event.getScreen() instanceof WindowBrewingstandCrafting screen) forget(screen);
     }
     private static ItemStack single(ItemStack stack) { var copy = stack.copy(); copy.setCount(1); return copy; }
-    private static boolean same(ItemStack first, ItemStack second) { return ItemStack.isSameItemSameTags(first, second); }
+    private static boolean same(ItemStack first, ItemStack second) { return ItemStack.isSameItemSameComponents(first, second); }
     public static void message(String text) {
         var player = Minecraft.getInstance().player;
         if (player != null) player.displayClientMessage(Component.literal(text), false);

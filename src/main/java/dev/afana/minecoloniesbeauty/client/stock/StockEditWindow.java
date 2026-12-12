@@ -3,7 +3,7 @@ package dev.afana.minecoloniesbeauty.client.stock;
 import com.ldtteam.blockui.controls.*;
 import com.minecolonies.api.crafting.ItemStorage;
 import com.minecolonies.api.util.Tuple;
-import com.minecolonies.core.Network;
+
 import com.minecolonies.core.client.gui.AbstractWindowSkeleton;
 import com.minecolonies.core.network.messages.server.colony.building.AddMinimumStockToBuildingModuleMessage;
 import dev.afana.minecoloniesbeauty.stock.StockDisplay;
@@ -16,7 +16,7 @@ final class StockEditWindow extends AbstractWindowSkeleton {
     private final Button save;
     private final int stackSize;
     StockEditWindow(MinimumStockWindow parent, Tuple<ItemStorage,Integer> entry) {
-        super(parent,new ResourceLocation("polishedminecolonies","gui/minimum_stock_edit.xml"));
+        super(parent,ResourceLocation.fromNamespaceAndPath("polishedminecolonies","gui/minimum_stock_edit.xml"));
         var item = entry.getA().getItemStack().copyWithCount(1); stackSize = item.getMaxStackSize();
         findPaneOfTypeByID("item",ItemIcon.class).setItem(item);
         findPaneOfTypeByID("name",Text.class).setText(item.getHoverName());
@@ -31,7 +31,7 @@ final class StockEditWindow extends AbstractWindowSkeleton {
                 total.setText(Component.literal("The entry changed. Reopen it and try again.")); save.disable(); return;
             }
             // Native addMinimumStock overwrites the quantity of an existing key, even at the entry limit.
-            Network.getNetwork().sendToServer(new AddMinimumStockToBuildingModuleMessage(parent.stock.getBuildingView(),item,value));
+            net.neoforged.neoforge.network.PacketDistributor.sendToServer(new AddMinimumStockToBuildingModuleMessage(parent.stock.getBuildingView(),item,value));
             parent.open();
         });
         updateTotal();

@@ -24,7 +24,7 @@ public final class DishTooltip extends Tooltip {
         if (original.size() > 1) lines.addAll(original.subList(1, original.size()));
         setTextOld(lines);
     }
-    public boolean matches(ItemStack stack) { return ItemStack.isSameItemSameTags(dish, stack); }
+    public boolean matches(ItemStack stack) { return ItemStack.isSameItemSameComponents(dish, stack); }
     public boolean hasRecipe() { return !recipes.isEmpty(); }
     public static boolean applicable(ItemIcon icon) {
         if (!(icon.getWindow() instanceof RestaurantMenuModuleWindow) || icon.getItem() == null || icon.getItem().isEmpty()) return false;

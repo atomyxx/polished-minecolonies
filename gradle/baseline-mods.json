@@ -1,30 +1,30 @@
 {
   "minecolonies": {
-    "coordinate": "com.ldtteam:minecolonies:1.20.1-1.1.1318",
-    "sha256": "070d6a09973f516f59eb9adbe0f9fff2cd79e62ffc7fa77ab33c5bcc61766c7f"
+    "path": "9624/268/minecolonies-1.1.1420-1.21.1.jar",
+    "sha256": "7afee521fbe6787eda14647542e926210eb528a3da79b4729aca08507d92cc9e"
   },
   "blockui": {
-    "coordinate": "com.ldtteam:blockui:1.20.1-1.0.190-snapshot",
-    "sha256": "b6ed0fbf31f7351d6ad151a01c507a3d51e405f09bf2e2a46cb528fcdcf96a96"
+    "path": "9137/005/blockui-1.0.212-1.21.1-snapshot.jar",
+    "sha256": "b7bab58b5f3d8eb722609005d628a0094d9220eb3b7edf4e0acd4ee9d592dca4"
   },
   "structurize": {
-    "coordinate": "com.ldtteam:structurize:1.20.1-1.0.825-snapshot",
-    "sha256": "6a65f868753f130b18b4d601d8ab0de18758c6e3d066343d75a82fc5dfc4d7e2"
-  },
-  "domum": {
-    "coordinate": "com.ldtteam:domum_ornamentum:1.20.1-1.0.296:universal",
-    "sha256": "a5a46c0bcadbcaa36a69b8be32f6eeec0c655b2990f6f6c0c8c61ddb569e809f"
-  },
-  "multipiston": {
-    "coordinate": "com.ldtteam:multipiston:1.20-1.2.43-RELEASE",
-    "sha256": "3102eb9915591296d14e22992d0a7baa526161b6e92058c017425c0bff19efb6"
-  },
-  "jei": {
-    "coordinate": "mezz.jei:jei-1.20.1-forge:15.56.0.205",
-    "sha256": "6b251e60a4719c874da89d750af97aa6498f6f4475e3ae79cb1288c7bf0cb65c"
+    "path": "9680/037/structurize-1.0.840-1.21.1.jar",
+    "sha256": "604a4671b401ca40d0ead6547cfbcb58c37efccd1dc88f4d703e064671999e1b"
   },
   "ssn": {
-    "coordinate": "maven.modrinth:simple-storage-network:UmSTgKWE",
-    "sha256": "1db6f5595e5edc255db6800de9e0e1aa8e01e10d79d1784d549d70eb2cf53012"
+    "path": "8711/490/storagenetwork-1.21.1-1.13.2.jar",
+    "sha256": "1b5d1fa174406d1813882d25c1f523b2eb1b52805173427ae96ebdf4be81beac"
+  },
+  "domum": {
+    "path": "9394/376/domum-ornamentum-1.0.237-snapshot-main.jar",
+    "sha256": "1c420344edbf2c78837dfa3137a29bb65cffe24c01b5c57df9546c33ae24bb77"
+  },
+  "multipiston": {
+    "path": "7097/877/multipiston-1.2.58-1.21.1.jar",
+    "sha256": "7ca26db4648589b7f76694c249d5096c0c0afb7615fe6adf9f638c6c825c15e7"
+  },
+  "towntalk": {
+    "path": "5653/504/towntalk-1.2.0.jar",
+    "sha256": "98139f54cc0f6f4be6d7fa8927cd170df8b14545ae04643436dbd48517589eb4"
   }
 }

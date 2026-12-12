@@ -13,7 +13,7 @@ public abstract class WarehouseDefaultTabMixin {
     private void beauty$defaultInventory(CallbackInfoReturnable<BOWindow> ci) {
         // Only a fresh world interaction; the Main sidebar tab must remain reachable.
         if (Minecraft.getInstance().screen == null && ClientConfig.WAREHOUSE_INVENTORY.get()
-            && net.minecraftforge.fml.ModList.get().isLoaded("storagenetwork"))
+            && net.neoforged.fml.ModList.get().isLoaded("storagenetwork"))
             ci.setReturnValue(new WarehouseInventoryWindow((BuildingWareHouse.View)(Object)this, true, true));
     }
 }

@@ -11,11 +11,11 @@ import net.minecraft.client.gui.components.Button;
 import net.minecraft.core.BlockPos;
 import net.minecraft.network.chat.Component;
 import net.minecraft.world.item.ItemStack;
-import net.minecraftforge.api.distmarker.Dist;
-import net.minecraftforge.client.event.ScreenEvent;
-import net.minecraftforge.eventbus.api.SubscribeEvent;
-import net.minecraftforge.fml.common.Mod;
-@Mod.EventBusSubscriber(modid="polishedminecolonies",value=Dist.CLIENT)
+import net.neoforged.api.distmarker.Dist;
+import net.neoforged.neoforge.client.event.ScreenEvent;
+import net.neoforged.bus.api.SubscribeEvent;
+import net.neoforged.fml.common.Mod;
+@net.neoforged.fml.common.EventBusSubscriber(modid="polishedminecolonies",value=Dist.CLIENT)
 public final class TeleportColonyMap extends WindowColonyMap {
     private final int colonyId;
     private Button teleport;
@@ -26,13 +26,13 @@ public final class TeleportColonyMap extends WindowColonyMap {
     private boolean waiting;
     private double pressX,pressY;
     private boolean selecting,dragged;
-    private TeleportColonyMap(IBuildingView hall){super(false,hall);colonyId=hall.getColony().getID();}
+    private TeleportColonyMap(com.minecolonies.api.colony.buildings.workerbuildings.ITownHallView hall){super(false,hall);colonyId=hall.getColony().getID();}
     public static void open(ItemStack stack){
         var mc=Minecraft.getInstance();if(mc.level==null||mc.player==null)return;
-        var tag=stack.getTag();
-        if(tag==null||!tag.contains("colony")){mc.player.displayClientMessage(Component.literal("Use Colony Map 2 on a colony building to link it first."),true);return;}
-        if(tag.contains(TeleportMapItem.DIMENSION)&&!tag.getString(TeleportMapItem.DIMENSION).equals(mc.level.dimension().location().toString())){mc.player.displayClientMessage(Component.literal("This map is linked to a different dimension."),true);return;}
-        var colony=IColonyManager.getInstance().getColonyView(tag.getInt("colony"),mc.level.dimension());
+        var tag=com.minecolonies.api.items.component.ColonyId.readFromItemStack(stack);
+        if(!tag.hasColonyId()){mc.player.displayClientMessage(Component.literal("Use Colony Map 2 on a colony building to link it first."),true);return;}
+        if(!mc.level.dimension().equals(tag.dimension())){mc.player.displayClientMessage(Component.literal("This map is linked to a different dimension."),true);return;}
+        var colony=IColonyManager.getInstance().getColonyView(tag.id(),mc.level.dimension());
         if(colony==null||colony.getClientBuildingManager().getTownHall()==null){mc.player.displayClientMessage(Component.literal("Colony map data is unavailable. Visit the colony and try again."),true);return;}
         MapTeleportNetwork.receiver=TeleportColonyMap::receive;
         new TeleportColonyMap(colony.getClientBuildingManager().getTownHall()).open();

@@ -5,7 +5,7 @@ import com.ldtteam.structurize.storage.StructurePackMeta;
 import com.ldtteam.structurize.storage.StructurePacks;
 import com.ldtteam.structurize.placement.handlers.placement.PlacementHandlers;
 import com.ldtteam.structurize.placement.structure.CreativeStructureHandler;
-import com.ldtteam.structurize.util.PlacementSettings;
+import com.ldtteam.structurize.api.RotationMirror;
 import com.ldtteam.structurize.util.BlockInfo;
 import net.minecraft.client.Minecraft;
 import net.minecraft.core.BlockPos;
@@ -23,7 +23,7 @@ public final class BlueprintMaterials {
                 return paths.filter(Files::isRegularFile).filter(p -> {
                     String file=p.getFileName().toString();
                     if(!file.matches(".*(?<![0-9])"+level+"\\.blueprint"))return false;
-                    var blueprint=StructurePacks.getBlueprint(pack.getName(),p);
+                    var blueprint=StructurePacks.getBlueprint(pack.getName(),p,net.minecraft.client.Minecraft.getInstance().level.registryAccess());
                     return blueprint!=null&&blueprint.getBlockState(blueprint.getPrimaryBlockOffset()).getBlock()==building.getBuildingBlock();
                 }).sorted().map(p -> new Variant(pack.getPath().relativize(p).toString().replace('\\','/'), p)).toList();
             } catch (java.io.IOException e) { throw new java.util.concurrent.CompletionException(e); }
@@ -37,7 +37,7 @@ public final class BlueprintMaterials {
     public BlueprintMaterials(Blueprint blueprint) {
         this.blueprint = blueprint;
         blocks = blueprint.getBlockInfoAsList();
-        context = new CreativeStructureHandler(Minecraft.getInstance().level, BlockPos.ZERO, blueprint, new PlacementSettings(), true);
+        context = new CreativeStructureHandler(Minecraft.getInstance().level, BlockPos.ZERO, blueprint, RotationMirror.NONE, true);
     }
     public boolean tick() {
         int end = Math.min(cursor + 256, blocks.size());
@@ -48,7 +48,7 @@ public final class BlueprintMaterials {
                 for (var stack : PlacementHandlers.getRequiredItemsForState(Minecraft.getInstance().level,
                     block.getPos(), block.getState(), block.getTileEntityData(), context)) {
                     if (stack.isEmpty()) continue;
-                    var existing = totals.stream().filter(s -> ItemStack.isSameItemSameTags(s, stack)).findFirst();
+                    var existing = totals.stream().filter(s -> ItemStack.isSameItemSameComponents(s, stack)).findFirst();
                     if (existing.isPresent()) existing.get().grow(stack.getCount()); else totals.add(stack.copy());
                 }
             } catch (RuntimeException ex) { skipped++; }

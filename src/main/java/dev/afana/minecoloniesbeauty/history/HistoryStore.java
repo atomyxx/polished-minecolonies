@@ -9,7 +9,7 @@ import java.util.*;
 public final class HistoryStore extends SavedData {
     private final Map<String,HistoryTimeline> journals = new HashMap<>();
     public static HistoryStore get(ServerLevel world) {
-        return world.getDataStorage().computeIfAbsent(HistoryStore::load,HistoryStore::new,"minecoloniesbeauty_citizen_history");
+        return world.getDataStorage().computeIfAbsent(new SavedData.Factory<>(HistoryStore::new,(tag,registries)->HistoryStore.load(tag)),"minecoloniesbeauty_citizen_history");
     }
     public HistoryTimeline find(int colony, int citizen) { return journals.get(colony + ":" + citizen); }
     HistoryTimeline journal(int colony, int citizen) { return journals.computeIfAbsent(colony + ":" + citizen,key -> new HistoryTimeline()); }
@@ -45,13 +45,7 @@ public final class HistoryStore extends SavedData {
             return;
         }
         var journal = store.journal(citizen.getColony().getID(),citizen.getId());
-        if (journal.started < 0 && !journal.recordedFromArrival && citizen.getColony().getEventDescriptionManager() instanceof dev.afana.minecoloniesbeauty.mixin.HistoryEventsAccessor events) {
-            for (var event : events.beauty$events())
-                if (event instanceof com.minecolonies.api.colony.colonyEvents.descriptions.ICitizenEventDescription old
-                    && old.getCitizenName().equals(citizen.getName()) && old.getDay() < day)
-                    journal.entries.add(new HistoryTimeline.Entry("legacy",old.getDay(),old.getDay(),
-                        "Earlier colony record (name match; unverified): " + old.getName(),false));
-        }
+        // Native events no longer expose a day. Only record dated observations.
         var home = citizen.getHomeBuilding();
         String homeId = home == null ? "none" : home.getPosition().toShortString();
         String homeName = "no home";
@@ -82,7 +76,7 @@ public final class HistoryStore extends SavedData {
         }
         return store;
     }
-    @Override public CompoundTag save(CompoundTag root) {
+    @Override public CompoundTag save(CompoundTag root, net.minecraft.core.HolderLookup.Provider registries) {
         var rows=new ListTag();
         journals.forEach((id,j) -> {
             var tag=new CompoundTag(); tag.putString("id",id); tag.putInt("started",j.started); tag.putBoolean("paused",j.paused);

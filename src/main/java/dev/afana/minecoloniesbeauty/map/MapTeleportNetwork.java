@@ -1,4 +1,5 @@
 package dev.afana.minecoloniesbeauty.map;
+import dev.afana.minecoloniesbeauty.network.PayloadGroup;
 import com.minecolonies.api.colony.IColonyManager;
 import com.minecolonies.api.colony.permissions.Action;
 import dev.afana.minecoloniesbeauty.ServerConfig;
@@ -6,31 +7,31 @@ import net.minecraft.core.BlockPos;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.item.ItemStack;
-import net.minecraftforge.network.*;
-import net.minecraftforge.network.simple.SimpleChannel;
+import net.neoforged.neoforge.network.*;
+
 import java.util.*;
 import java.util.function.Consumer;
 public final class MapTeleportNetwork {
     public record Request(int colony,boolean citizen,int citizenId,BlockPos building,long token){}
     public record Result(long token,boolean success,String message){}
     public static Consumer<Result> receiver=r->{};
-    public static final SimpleChannel CHANNEL=NetworkRegistry.newSimpleChannel(new ResourceLocation("polishedminecolonies","map_teleport"),()->"1",MapTeleportNetwork::compatible,MapTeleportNetwork::compatible);
-    private static boolean compatible(String s){return s.equals("1")||s.equals(NetworkRegistry.ABSENT.version())||s.equals(NetworkRegistry.ACCEPTVANILLA);}
+    public static final PayloadGroup CHANNEL = new PayloadGroup(ResourceLocation.fromNamespaceAndPath("polishedminecolonies","map_teleport"), "1");
+    
     private static final Map<ServerPlayer,Long> LAST=new WeakHashMap<>();
     public static void register(){
-        CHANNEL.messageBuilder(Request.class,0,NetworkDirection.PLAY_TO_SERVER).encoder((r,b)->{b.writeInt(r.colony());b.writeBoolean(r.citizen());b.writeInt(r.citizenId());b.writeBlockPos(r.building());b.writeLong(r.token());})
+        CHANNEL.messageBuilder(Request.class,0,PayloadGroup.Flow.SERVER).encoder((r,b)->{b.writeInt(r.colony());b.writeBoolean(r.citizen());b.writeInt(r.citizenId());b.writeBlockPos(r.building());b.writeLong(r.token());})
             .decoder(b->new Request(b.readInt(),b.readBoolean(),b.readInt(),b.readBlockPos(),b.readLong()))
             .consumerMainThread((r,ctx)->{
-                var p=ctx.get().getSender();if(p==null)return;
+                var p=(ctx.player() instanceof net.minecraft.server.level.ServerPlayer sender ? sender : null);if(p==null)return;
                 String failure=teleport(p,r);
-                CHANNEL.send(PacketDistributor.PLAYER.with(()->p),new Result(r.token(),failure==null,failure==null?"Teleported.":failure));
+                CHANNEL.send(p,new Result(r.token(),failure==null,failure==null?"Teleported.":failure));
             }).add();
-        CHANNEL.messageBuilder(Result.class,1,NetworkDirection.PLAY_TO_CLIENT).encoder((r,b)->{b.writeLong(r.token());b.writeBoolean(r.success());b.writeUtf(r.message(),256);})
+        CHANNEL.messageBuilder(Result.class,1,PayloadGroup.Flow.CLIENT).encoder((r,b)->{b.writeLong(r.token());b.writeBoolean(r.success());b.writeUtf(r.message(),256);})
             .decoder(b->new Result(b.readLong(),b.readBoolean(),b.readUtf(256))).consumerMainThread((r,ctx)->receiver.accept(r)).add();
     }
     private static boolean bound(ItemStack stack,ServerPlayer player,int colony){
-        if(!stack.is(ColonyMapItems.MAP.get())||!stack.hasTag())return false;
-        return MapBinding.matches(stack.getTag(),colony,player.level().dimension().location().toString());
+        if(!stack.is(ColonyMapItems.MAP.get()))return false;
+        return colony > 0 && new com.minecolonies.api.items.component.ColonyId(colony,player.level().dimension()).equals(com.minecolonies.api.items.component.ColonyId.readFromItemStack(stack));
     }
     private static String teleport(ServerPlayer player,Request r){
         if(!ServerConfig.COLONY_MAP_TELEPORT.get())return "Map teleportation is disabled on this server.";

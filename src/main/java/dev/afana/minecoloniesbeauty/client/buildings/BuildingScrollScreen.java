@@ -19,9 +19,9 @@ import net.minecraft.world.item.Items;
 import java.util.*;
 
 public final class BuildingScrollScreen extends Screen {
-    private static final ResourceLocation PAPER = new ResourceLocation("minecolonies", "textures/gui/builderhut/builder_paper.png");
+    private static final ResourceLocation PAPER = ResourceLocation.fromNamespaceAndPath("minecolonies", "textures/gui/builderhut/builder_paper.png");
     private static final List<ResourceLocation> TABS = java.util.stream.IntStream.rangeClosed(1,4)
-        .mapToObj(i -> new ResourceLocation("minecolonies", "textures/gui/modules/tab_left_side"+i+".png")).toList();
+        .mapToObj(i -> ResourceLocation.fromNamespaceAndPath("minecolonies", "textures/gui/modules/tab_left_side"+i+".png")).toList();
     private final BuildingCatalog catalog = new BuildingCatalog();
     private final net.minecraft.client.multiplayer.ClientLevel sourceLevel = Minecraft.getInstance().level;
     private final Map<BuildingEntry, List<DishRecipes.Preview>> crafts = new HashMap<>();
@@ -102,7 +102,7 @@ public final class BuildingScrollScreen extends Screen {
             recipesLoaded=true;
             try { workerRecipes=catalog.recipes(selected);
                 var groups=new LinkedHashMap<String,List<IGenericRecipe>>();
-                for(var recipe:workerRecipes)groups.computeIfAbsent(recipe.getPrimaryOutput().copyWithCount(1).serializeNBT().toString(),key->new ArrayList<>()).add(recipe);
+                for(var recipe:workerRecipes)groups.computeIfAbsent(recipe.getPrimaryOutput().copyWithCount(1).save(Minecraft.getInstance().level.registryAccess()).toString(),key->new ArrayList<>()).add(recipe);
                 recipeGroups=List.copyOf(groups.values());
             }
             catch (RuntimeException ex) { workerRecipes=List.of(); recipeError="Recipe data could not be read for this building.";
@@ -149,7 +149,7 @@ public final class BuildingScrollScreen extends Screen {
     }
     private void loadVariant() {
         int token=++generation;counting=null;materials=List.of();scroll=0;materialStatus="Loading blueprint...";
-        StructurePacks.getBlueprintFuture(packs.get(packIndex).getName(),variants.get(variantIndex).path())
+        StructurePacks.getBlueprintFuture(packs.get(packIndex).getName(),variants.get(variantIndex).path(),net.minecraft.client.Minecraft.getInstance().level.registryAccess())
             .whenComplete((blueprint,error) -> Minecraft.getInstance().execute(() -> {
                 if(token!=generation || Minecraft.getInstance().level!=sourceLevel)return;
                 if(error!=null || blueprint==null) {materialStatus="Blueprint unavailable. Try another variant.";return;}
@@ -157,7 +157,7 @@ public final class BuildingScrollScreen extends Screen {
             }));
     }
     @Override public void tick() {
-        if(search!=null && selected==null) search.tick();
+        
         if(counting!=null && counting.tick()) {
             materials=counting.items(); materialStatus=counting.skipped()>0 ? "Partial estimate: "+counting.skipped()+" unsupported blocks." : "Full level estimate; site substitutions and entities may differ.";
             counting=null;
@@ -165,7 +165,7 @@ public final class BuildingScrollScreen extends Screen {
     }
     private List<DishRecipes.Preview> crafts(BuildingEntry entry) { return crafts.computeIfAbsent(entry,b -> DishRecipes.find(new ItemStack(b.getBuildingBlock()))); }
     @Override public void render(GuiGraphics g,int mx,int my,float partial) {
-        renderBackground(g);
+        renderBackground(g,mx,my,partial);
         g.blit(PAPER,frameLeft,frameTop,frameWidth,frameHeight,10,7,172,226,192,240);
         String titleText=selected==null?"Buildings info":BuildingCatalog.name(selected);
         text(g,titleText,left,frameTop+25,right-left-58,0x302418);
@@ -304,7 +304,7 @@ public final class BuildingScrollScreen extends Screen {
         y+=Math.max(3,(recipePreview.inputs().size()+2)/3)*18+16;
         if(recipe.getRestrictions()!=null)for(var line:recipe.getRestrictions().get())y=paragraph(g,line.getString(),y)+4;
         var extra=new ArrayList<ItemStack>(recipe.getAdditionalOutputs());
-        for(var output:recipe.getAllMultiOutputs())if(!ItemStack.isSameItemSameTags(output,recipe.getPrimaryOutput()))extra.add(output);
+        for(var output:recipe.getAllMultiOutputs())if(!ItemStack.isSameItemSameComponents(output,recipe.getPrimaryOutput()))extra.add(output);
         if(!extra.isEmpty()) { y=paragraph(g,"Additional / alternative outputs",y)+5;for(var stack:extra){item(g,stack,left+4,y);text(g,stack.getHoverName().getString(),left+25,y+4,right-left-28,0x302418);y+=21;} }
         if(recipe.getLootTable()!=null)y=paragraph(g,"Loot varies: "+recipe.getLootTable(),y)+5;
         contentHeight=y-(top-scroll)+10;
@@ -317,7 +317,7 @@ public final class BuildingScrollScreen extends Screen {
             var tree=IMinecoloniesAPI.getInstance().getGlobalResearchTree();var parent=research.getParent()==null?null:tree.getResearch(research.getParent());
             if(parent!=null)y=paragraph(g,"Prerequisite: "+Component.translatable(parent.getName().getKey()).getString(),y)+4;
             for(var req:research.getResearchRequirements())y=paragraph(g,req.getDesc().getString(),y)+4;
-            for(var cost:research.getCostList())y=paragraph(g,cost.getCount()+" x "+cost.getTranslatedName().getString(),y)+4;
+            for(var cost:research.getCostList())y=paragraph(g,cost.count()+" x "+java.util.Arrays.stream(cost.getItems()).findFirst().map(stack->stack.getHoverName().getString()).orElse("?"),y)+4;
             y+=12;
         }
         contentHeight=y-(top-scroll)+12;
@@ -366,7 +366,7 @@ public final class BuildingScrollScreen extends Screen {
     private void dragScrollbar(double y){int track=bottom-top,thumb=Math.max(12,track*track/Math.max(1,contentHeight)),max=Math.max(0,contentHeight-track);scroll=(int)Math.max(0,Math.min(max,(y-top-scrollbarGrab)*max/Math.max(1,track-thumb)));}
     @Override public boolean mouseDragged(double x,double y,int button,double dx,double dy){if(scrollbarDragging&&button==0){dragScrollbar(y);return true;}return super.mouseDragged(x,y,button,dx,dy);}
     @Override public boolean mouseReleased(double x,double y,int button){if(button==0&&scrollbarDragging){scrollbarDragging=false;return true;}return super.mouseReleased(x,y,button);}
-    @Override public boolean mouseScrolled(double mx,double my,double delta) {scroll=Math.max(0,Math.min(Math.max(0,contentHeight-bottom+top),scroll-(int)(delta*24)));return true;}
+    @Override public boolean mouseScrolled(double mx,double my,double horizontal,double delta) {scroll=Math.max(0,Math.min(Math.max(0,contentHeight-bottom+top),scroll-(int)(delta*24)));return true;}
     @Override public boolean keyPressed(int key,int scan,int modifiers) {if(key==256){back();return true;}return super.keyPressed(key,scan,modifiers);}
     private void back() {if(selected==null&&!groupFilter.isEmpty()){groupFilter="";scroll=0;rebuildWidgets();return;}if(selected!=null){selected=null;scroll=0;generation++;counting=null;rebuildWidgets();}else onClose();}
     @Override public void onClose(){generation++;minecraft.setScreen(parent);}

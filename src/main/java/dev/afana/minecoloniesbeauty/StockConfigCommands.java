@@ -3,13 +3,13 @@ package dev.afana.minecoloniesbeauty;
 import com.mojang.brigadier.arguments.BoolArgumentType;
 import net.minecraft.commands.Commands;
 import net.minecraft.network.chat.Component;
-import net.minecraftforge.common.ForgeConfigSpec;
-import net.minecraftforge.event.RegisterCommandsEvent;
-import net.minecraftforge.eventbus.api.SubscribeEvent;
-import net.minecraftforge.fml.common.Mod;
+import net.neoforged.neoforge.common.ModConfigSpec;
+import net.neoforged.neoforge.event.RegisterCommandsEvent;
+import net.neoforged.bus.api.SubscribeEvent;
+import net.neoforged.fml.common.Mod;
 
 /** Explicit server-thread updates avoid relying on coalesced filesystem notifications. */
-@Mod.EventBusSubscriber(modid = BeautyAddon.MOD_ID)
+@net.neoforged.fml.common.EventBusSubscriber(modid = BeautyAddon.MOD_ID)
 public final class StockConfigCommands {
     @SubscribeEvent
     public static void register(RegisterCommandsEvent event) {
@@ -27,7 +27,7 @@ public final class StockConfigCommands {
     }
 
     private static void add(com.mojang.brigadier.builder.LiteralArgumentBuilder<net.minecraft.commands.CommandSourceStack> parent,
-                            String name, ForgeConfigSpec.BooleanValue setting) {
+                            String name, ModConfigSpec.BooleanValue setting) {
         parent.then(Commands.literal(name).then(Commands.argument("enabled", BoolArgumentType.bool()).executes(context -> {
             boolean enabled = BoolArgumentType.getBool(context, "enabled");
             setting.set(enabled);

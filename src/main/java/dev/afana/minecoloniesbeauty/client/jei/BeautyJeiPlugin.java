@@ -17,7 +17,7 @@ public final class BeautyJeiPlugin implements IModPlugin {
     private static Boolean mapVisible;
     private static boolean listenerRegistered;
     @Override public ResourceLocation getPluginUid() {
-        return new ResourceLocation(BeautyAddon.MOD_ID, "recipe_teaching");
+        return ResourceLocation.fromNamespaceAndPath(BeautyAddon.MOD_ID, "recipe_teaching");
     }
     @Override public void registerGuiHandlers(IGuiHandlerRegistration registration) {
         // JEI 15.56 stores a LIST of handlers per screen. Original ingredient targets remain intact.
@@ -30,14 +30,14 @@ public final class BeautyJeiPlugin implements IModPlugin {
         runtime = available;
         mapVisible = null;
         if (!listenerRegistered) {
-            net.minecraftforge.common.MinecraftForge.EVENT_BUS.addListener(BeautyJeiPlugin::tick);
+            net.neoforged.neoforge.common.NeoForge.EVENT_BUS.addListener(BeautyJeiPlugin::tick);
             listenerRegistered = true;
         }
         updateMapVisibility();
     }
     @Override public void onRuntimeUnavailable() { runtime = null; mapVisible = null; }
-    private static void tick(net.minecraftforge.event.TickEvent.ClientTickEvent event) {
-        if (event.phase == net.minecraftforge.event.TickEvent.Phase.END) updateMapVisibility();
+    private static void tick(net.neoforged.neoforge.client.event.ClientTickEvent.Post event) {
+        updateMapVisibility();
     }
     private static void updateMapVisibility() {
         if (runtime == null) return;
@@ -46,7 +46,7 @@ public final class BeautyJeiPlugin implements IModPlugin {
         var maps = java.util.List.of(new net.minecraft.world.item.ItemStack(
             dev.afana.minecoloniesbeauty.map.ColonyMapItems.MAP.get()));
         var recipes = runtime.getRecipeManager().createRecipeLookup(RecipeTypes.CRAFTING).includeHidden()
-            .get().filter(recipe -> recipe instanceof dev.afana.minecoloniesbeauty.map.MapUpgradeRecipe).toList();
+            .get().filter(recipe -> recipe.value() instanceof dev.afana.minecoloniesbeauty.map.MapUpgradeRecipe).toList();
         if (enabled) {
             if (Boolean.FALSE.equals(mapVisible)) {
                 runtime.getIngredientManager().addIngredientsAtRuntime(mezz.jei.api.constants.VanillaTypes.ITEM_STACK, maps);

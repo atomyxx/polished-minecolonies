@@ -24,7 +24,7 @@ public final class StudentsWindow extends AbstractBuildingWindow<IBuildingView> 
     private int ticks;
     private int refreshDelay;
     public StudentsWindow(IBuildingView building) {
-        super(building,new ResourceLocation("polishedminecolonies","gui/students_" +
+        super(building,ResourceLocation.fromNamespaceAndPath("polishedminecolonies","gui/students_" +
             (building.getBuildingType() == com.minecolonies.api.colony.buildings.ModBuildings.library.get() ? "library" : "training") + ".xml"));
         list = findPaneOfTypeByID("students",ScrollingList.class);
         var allowed = com.minecolonies.core.util.BuildingUtils.getAllowedJobs(building.getColony().getWorld(), building.getID());
@@ -47,9 +47,9 @@ public final class StudentsWindow extends AbstractBuildingWindow<IBuildingView> 
                 var citizen = assigned ? buildingView.getColony().getCitizen(card.student.id()) : candidates.get(index - students.size());
                 card.candidate = assigned ? null : citizen;
                 card.trainedSkills = trainedSkills;
-                var action = row.findPaneOfTypeByID("action",ButtonVanilla.class);
+                var action = row.findPaneOfTypeByID("action",ButtonImage.class);
                 if (action == null) {
-                    action = new ButtonVanilla(); action.setID("action"); action.setSize(40,17);
+                    action = new ButtonImage(); action.setID("action"); action.setSize(40,17);
                     ((View)row).addChild(action);
                 }
                 action.setPosition(row.getWidth()-42,2);
@@ -72,9 +72,9 @@ public final class StudentsWindow extends AbstractBuildingWindow<IBuildingView> 
                     }
                     query(); refreshCandidates(); refreshDelay=10;
                 });
-                var restore = row.findPaneOfTypeByID("returnToWork",ButtonVanilla.class);
+                var restore = row.findPaneOfTypeByID("returnToWork",ButtonImage.class);
                 if(restore==null) {
-                    restore=new ButtonVanilla();restore.setID("returnToWork");restore.setSize(88,17);
+                    restore=new ButtonImage();restore.setID("returnToWork");restore.setSize(88,17);
                     restore.setText(Component.literal("Return to work"));((View)row).addChild(restore);
                     PaneBuilders.tooltipBuilder().hoverPane(restore).append(Component.literal("Return to the previous workplace if a position is still free.")).build();
                 }

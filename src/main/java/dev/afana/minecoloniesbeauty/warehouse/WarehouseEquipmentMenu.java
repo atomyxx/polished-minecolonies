@@ -3,7 +3,7 @@ import net.minecraft.core.BlockPos;
 import net.minecraft.world.entity.player.*;
 import net.minecraft.world.inventory.*;
 import net.minecraft.world.item.ItemStack;
-import net.minecraftforge.items.*;
+import net.neoforged.neoforge.items.*;
 public final class WarehouseEquipmentMenu extends AbstractContainerMenu {
     public final BlockPos pos;
     public WarehouseEquipmentMenu(int id,Inventory inventory,BlockPos pos){

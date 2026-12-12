@@ -25,10 +25,10 @@ public abstract class CitizenNavigationMixin {
         // Reserve the existing bottom navigation slot; developer tools move to the unused top slot.
         window.findPaneByID("debugTab").setPosition(0,8);window.findPaneByID("debugIcon").setPosition(5,11);
         var tab=new ButtonImage();tab.setPosition(0,196);tab.setSize(32,26);
-        tab.setImage(new ResourceLocation("minecolonies","textures/gui/modules/tab_left_side2.png"),false);
+        tab.setImage(ResourceLocation.fromNamespaceAndPath("minecolonies","textures/gui/modules/tab_left_side2.png"));
         tab.setHandler(b->beauty$open(window,new CitizenHistoryWindow(citizen)));window.addChild(tab);
         var icon=new ButtonImage();icon.setPosition(5,199);icon.setSize(20,20);
-        icon.setImage(new ResourceLocation("minecolonies","textures/gui/modules/stats.png"),false);
+        icon.setImage(ResourceLocation.fromNamespaceAndPath("minecolonies","textures/gui/modules/stats.png"));
         icon.setHandler(b->beauty$open(window,new CitizenHistoryWindow(citizen)));window.addChild(icon);
         PaneBuilders.tooltipBuilder().hoverPane(icon).append(Component.literal("History")).build();
     }

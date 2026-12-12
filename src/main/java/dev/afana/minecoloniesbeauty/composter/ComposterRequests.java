@@ -10,14 +10,14 @@ import com.minecolonies.core.colony.buildings.workerbuildings.BuildingComposter;
 import com.minecolonies.core.colony.buildings.workerbuildings.BuildingWareHouse;
 import dev.afana.minecoloniesbeauty.ServerConfig;
 import net.minecraft.world.item.ItemStack;
-import net.minecraftforge.registries.ForgeRegistries;
+import net.minecraft.core.registries.BuiltInRegistries;
 import java.util.List;
 
 public final class ComposterRequests {
     public static boolean mayConsume(BuildingComposter building, ItemStack stack) {
         if (!ServerConfig.COMPOSTER_STOCK.get()) return true;
         if (stack.isEmpty()) return false;
-        String id = ForgeRegistries.ITEMS.getKey(stack.getItem()).toString();
+        String id = BuiltInRegistries.ITEM.getKey(stack.getItem()).toString();
         int reserve = StockRules.effective(((ComposterStock) building).beautyStock().getOrDefault(id, -1),
             building.getSetting(BuildingComposter.MIN).getValue());
         return WarehouseReserve.satisfied(building, new ItemStorage(stack), reserve);
@@ -32,7 +32,7 @@ public final class ComposterRequests {
         ItemStack selected = ItemStack.EMPTY;
         int best = 0, selectedReserve = 0;
         for (ItemStack item : list.getRequestedItems()) {
-            String id = ForgeRegistries.ITEMS.getKey(item.getItem()).toString();
+            String id = BuiltInRegistries.ITEM.getKey(item.getItem()).toString();
             int reserve = StockRules.effective(((ComposterStock) building).beautyStock().getOrDefault(id, -1), list.getLeftOver());
             int available = 0;
             for (var candidate : citizen.getColony().getServerBuildingManager().getBuildings().values()) {

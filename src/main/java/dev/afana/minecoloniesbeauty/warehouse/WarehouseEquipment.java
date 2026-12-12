@@ -1,8 +1,8 @@
 package dev.afana.minecoloniesbeauty.warehouse;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.resources.ResourceLocation;
-import net.minecraftforge.items.*;
-import net.minecraftforge.registries.ForgeRegistries;
+import net.neoforged.neoforge.items.*;
+import net.minecraft.core.registries.BuiltInRegistries;
 /** Two filtered views of real hut inventory slots; no separate saved item storage. */
 public final class WarehouseEquipment implements IItemHandlerModifiable {
     private final IItemHandlerModifiable hut;
@@ -10,7 +10,7 @@ public final class WarehouseEquipment implements IItemHandlerModifiable {
     private final java.util.function.BiPredicate<Integer,ItemStack> accepts;
     public WarehouseEquipment(IItemHandlerModifiable hut,Runnable changed){this(hut,changed,WarehouseEquipment::matches);}
     WarehouseEquipment(IItemHandlerModifiable hut,Runnable changed,java.util.function.BiPredicate<Integer,ItemStack> accepts){this.hut=hut;this.changed=changed;this.accepts=accepts;}
-    public static boolean matches(int slot,ItemStack stack){return !stack.isEmpty() && new ResourceLocation("storagenetwork",slot==0?"inventory":"master").equals(ForgeRegistries.ITEMS.getKey(stack.getItem()));}
+    public static boolean matches(int slot,ItemStack stack){return !stack.isEmpty() && ResourceLocation.fromNamespaceAndPath("storagenetwork",slot==0?"inventory":"master").equals(BuiltInRegistries.ITEM.getKey(stack.getItem()));}
     private int find(int slot){return EquipmentSlots.find(hut.getSlots(),i->accepts.test(slot,hut.getStackInSlot(i)));}
     @Override public int getSlots(){return 2;}
     @Override public ItemStack getStackInSlot(int slot){int index=find(slot);return index<0?ItemStack.EMPTY:hut.getStackInSlot(index);}

@@ -7,7 +7,7 @@ import java.util.zip.ZipFile;
 import static org.junit.jupiter.api.Assertions.*;
 class ReleaseBoundaryTest {
     @Test void distributionIncludesLicenseNoticesAndBuildableSourceInputs() throws Exception {
-        assertEquals("polished-minecolonies-" + System.getProperty("addonVersion") + "-mc1.20.1-forge-source.zip",
+        assertEquals("polished-minecolonies-" + System.getProperty("addonVersion") + "-mc1.21.1-neoforge-source.zip",
             java.nio.file.Path.of(System.getProperty("releaseSourceZip")).getFileName().toString());
         try (var jar = new ZipFile(System.getProperty("addonJar"));
              var source = new ZipFile(System.getProperty("releaseSourceZip"))) {
@@ -17,7 +17,7 @@ class ReleaseBoundaryTest {
                 assertArrayEquals(source.getInputStream(source.getEntry(name)).readAllBytes(),
                     jar.getInputStream(jar.getEntry(name)).readAllBytes());
             }
-            String metadata = new String(jar.getInputStream(jar.getEntry("META-INF/mods.toml")).readAllBytes(), java.nio.charset.StandardCharsets.UTF_8);
+            String metadata = new String(jar.getInputStream(jar.getEntry("META-INF/neoforge.mods.toml")).readAllBytes(), java.nio.charset.StandardCharsets.UTF_8);
             assertTrue(metadata.contains("license=\"GPL-3.0-only\""));
             for (String name : List.of("build.gradle", "settings.gradle", "gradle.properties", "gradlew", "gradlew.bat", ".gitattributes", ".gitignore",
                 "gradle/wrapper/gradle-wrapper.jar", "gradle/wrapper/gradle-wrapper.properties", "gradle/baseline-mods.json",
@@ -40,20 +40,20 @@ class ReleaseBoundaryTest {
         try (var jar = new ZipFile(System.getProperty("addonJar"))) {
             assertFalse(jar.stream().anyMatch(entry -> entry.getName().startsWith("dev/afana/beautytests/")));
             assertFalse(jar.stream().anyMatch(entry -> entry.getName().startsWith("dev/afana/beautyloginprobe/")));
-            String metadata = new String(jar.getInputStream(jar.getEntry("META-INF/mods.toml")).readAllBytes(), java.nio.charset.StandardCharsets.UTF_8);
+            String metadata = new String(jar.getInputStream(jar.getEntry("META-INF/neoforge.mods.toml")).readAllBytes(), java.nio.charset.StandardCharsets.UTF_8);
             assertFalse(metadata.contains("beautytests"));
             assertFalse(metadata.contains("beautyloginprobe"));
         }
     }
     @Test void packagedVersionMatchesBuildAndIdentityIsUnchanged() throws Exception {
-        assertEquals("polished-minecolonies-" + System.getProperty("addonVersion") + "-mc1.20.1-forge.jar",
+        assertEquals("polished-minecolonies-" + System.getProperty("addonVersion") + "-mc1.21.1-neoforge.jar",
             java.nio.file.Path.of(System.getProperty("addonJar")).getFileName().toString());
         try(var jar=new ZipFile(System.getProperty("addonJar"))) {
-            String metadata=new String(jar.getInputStream(jar.getEntry("META-INF/mods.toml")).readAllBytes(),java.nio.charset.StandardCharsets.UTF_8);
+            String metadata=new String(jar.getInputStream(jar.getEntry("META-INF/neoforge.mods.toml")).readAllBytes(),java.nio.charset.StandardCharsets.UTF_8);
             assertTrue(metadata.contains("version=\""+System.getProperty("addonVersion")+"\""));
             assertFalse(metadata.contains("${modVersion}"));
             assertTrue(metadata.contains("modId=\"polishedminecolonies\""));
-            assertTrue(metadata.contains("versionRange=\"[1.20.1-1.1.1318,1.20.1-1.1.1330-snapshot]\""));
+            assertTrue(metadata.contains("versionRange=\"[1.1.1420-1.21.1]\""));
         }
     }
     private MethodNode hook(String type,String method) throws Exception {

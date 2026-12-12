@@ -11,7 +11,7 @@ import static org.junit.jupiter.api.Assertions.*;
 class CompatibilityMetadataTest {
     private String metadata(String property) throws Exception {
         try (var jar = new ZipFile(System.getProperty(property))) {
-            return new String(jar.getInputStream(jar.getEntry("META-INF/mods.toml")).readAllBytes(), StandardCharsets.UTF_8);
+            return new String(jar.getInputStream(jar.getEntry("META-INF/neoforge.mods.toml")).readAllBytes(), StandardCharsets.UTF_8);
         }
     }
     private String dependency(String metadata, String owner, String id) {
@@ -28,17 +28,17 @@ class CompatibilityMetadataTest {
     }
     @Test void advertisedMineColoniesRangeHasTestedEndpointsAndExcludesFutureBuilds() throws Exception {
         String range = dependency(metadata("addonJar"), "polishedminecolonies", "minecolonies");
-        assertTrue(accepts(range, "1.20.1-1.1.1318"));
-        assertTrue(accepts(range, "1.20.1-1.1.1330-snapshot"));
-        assertFalse(accepts(range, "1.20.1-1.1.1301"));
-        assertFalse(accepts(range, "1.20.1-1.1.1331-snapshot"));
+        assertTrue(accepts(range, "1.1.1420-1.21.1"));
+        assertFalse(accepts(range, "1.1.1421-1.21.1-snapshot"));
+        assertFalse(accepts(range, "1.1.1403-1.21.1"));
+        assertFalse(accepts(range, "1.1.1445-1.21.1-snapshot"));
     }
     @Test void upstreamMetadataRejectsMinecraft120DespiteWebsiteTags() throws Exception {
         for (String[] mod : new String[][]{{"minecoloniesJar", "minecolonies"}, {"structurizeJar", "structurize"}}) {
             String range = dependency(metadata(mod[0]), mod[1], "minecraft");
-            assertTrue(accepts(range, "1.20.1"));
+            assertTrue(accepts(range, "1.21.1"));
             assertFalse(accepts(range, "1.20"));
         }
-        assertTrue(accepts(dependency(metadata("minecoloniesJar"), "minecolonies", "structurize"), "1.20.1-1.0.825-snapshot"));
+        assertTrue(accepts(dependency(metadata("minecoloniesJar"), "minecolonies", "structurize"), "1.0.840-1.21.1"));
     }
 }

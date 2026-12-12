@@ -30,7 +30,7 @@ final class RecipeDropTransfer {
             // Retain NBT: a similarly named or differently configured output is not the requested item.
             var recipes = manager.createRecipeLookup(type).limitFocus(focuses).get()
                 .filter(recipe -> !(recipe instanceof Recipe<?> vanilla)
-                    || ItemStack.isSameItemSameTags(vanilla.getResultItem(mc.level.registryAccess()), output))
+                    || ItemStack.isSameItemSameComponents(vanilla.getResultItem(mc.level.registryAccess()), output))
                 .toList();
             if (recipes.isEmpty()) {
                 message("no_recipe");

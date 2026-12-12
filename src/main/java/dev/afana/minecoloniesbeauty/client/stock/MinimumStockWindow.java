@@ -7,7 +7,7 @@ import com.minecolonies.api.colony.buildings.modules.IMinimumStockModuleView;
 import com.minecolonies.api.colony.permissions.Action;
 import com.minecolonies.api.crafting.ItemStorage;
 import com.minecolonies.api.util.Tuple;
-import com.minecolonies.core.Network;
+
 import com.minecolonies.core.client.gui.AbstractModuleWindow;
 import com.ldtteam.structurize.client.gui.WindowSelectRes;
 import com.minecolonies.api.util.ItemStackUtils;
@@ -28,20 +28,20 @@ public final class MinimumStockWindow extends AbstractModuleWindow<IMinimumStock
     private String snapshot = "";
     private int ticks;
     public MinimumStockWindow(IMinimumStockModuleView module) {
-        super(module, new ResourceLocation("polishedminecolonies", "gui/minimum_stock.xml"));
+        super(module, ResourceLocation.fromNamespaceAndPath("polishedminecolonies", "gui/minimum_stock.xml"));
         stock = module; context = StockOrder.context(module); order = StockOrder.load(context);
         list = findPaneOfTypeByID("resourcesstock", ScrollingList.class);
         registerButton("addStock", button -> {
             if (!canEdit() || stock.hasReachedLimit()) return;
             new WindowSelectRes(this, Component.empty(), null,
                 ItemStackUtils.allItemsPlusInventory(Minecraft.getInstance().player),
-                (stack, qty) -> Network.getNetwork().sendToServer(new AddMinimumStockToBuildingModuleMessage(buildingView, stack, qty)),
+                (stack, qty) -> net.neoforged.neoforge.network.PacketDistributor.sendToServer(new AddMinimumStockToBuildingModuleMessage(buildingView, stack, qty)),
                 true, Component.translatable("com.minecolonies.coremod.gui.scan.select.stack")).open();
         });
         registerButton("removeStock", button -> {
             if (!canEdit()) return;
             var item = rows.get(list.getListElementIndexByPane(button)).getA().getItemStack();
-            Network.getNetwork().sendToServer(new RemoveMinimumStockFromBuildingModuleMessage(buildingView,item,stock.getProducer().getRuntimeID()));
+            net.neoforged.neoforge.network.PacketDistributor.sendToServer(new RemoveMinimumStockFromBuildingModuleMessage(buildingView,item,stock.getProducer().getRuntimeID()));
             stock.getStock().removeIf(entry -> entry.getA().equals(new ItemStorage(item)));
             refresh(true);
         });
@@ -66,7 +66,7 @@ public final class MinimumStockWindow extends AbstractModuleWindow<IMinimumStock
         order = StockDisplay.reconcile(order,new ArrayList<>(entries.keySet()));
         rows = order.stream().map(entries::get).toList();
         var add = findPaneOfTypeByID("addStock",Button.class);
-        ((ButtonImage)add).setImage(new ResourceLocation("minecolonies", "textures/gui/builderhut/builder_button_medium.png"),false);
+        ((ButtonImage)add).setImage(ResourceLocation.fromNamespaceAndPath("minecolonies", "textures/gui/builderhut/builder_button_medium.png"));
         add.setEnabled(canEdit() && !stock.hasReachedLimit());
         add.setText(Component.literal(stock.hasReachedLimit() ? "Limit reached" : "Add item"));
         list.setDataProvider(new ScrollingList.DataProvider() {

@@ -17,7 +17,7 @@ public final class TavernGuestsWindow extends AbstractBuildingWindow<IBuildingVi
     private final ScrollingList list;
     private int ticks;
     public TavernGuestsWindow(IBuildingView building) {
-        super(building, new ResourceLocation("polishedminecolonies", "gui/tavern_guests.xml"));
+        super(building, ResourceLocation.fromNamespaceAndPath("polishedminecolonies", "gui/tavern_guests.xml"));
         list = findPaneOfTypeByID("guests", ScrollingList.class);
         list.setDataProvider(new ScrollingList.DataProvider() {
             public int getElementCount() { return visitors.size(); }

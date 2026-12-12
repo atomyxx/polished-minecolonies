@@ -14,9 +14,9 @@ import static com.minecolonies.core.client.gui.modules.building.WindowBuilderRes
 /** One list/search state, used both in the full scroll and as a non-modal overlay. */
 public final class ResourcePanel {
     private static final int ROW_HEIGHT = 30;
-    private static final net.minecraft.resources.ResourceLocation DELIVERY = new net.minecraft.resources.ResourceLocation(
+    private static final net.minecraft.resources.ResourceLocation DELIVERY = net.minecraft.resources.ResourceLocation.fromNamespaceAndPath(
         "minecolonies", "textures/gui/citizen/delivery_16x16.png");
-    private static final net.minecraft.resources.ResourceLocation PAPER = new net.minecraft.resources.ResourceLocation(
+    private static final net.minecraft.resources.ResourceLocation PAPER = net.minecraft.resources.ResourceLocation.fromNamespaceAndPath(
         "minecolonies", "textures/gui/builderhut/builder_paper_sketch.png");
     final ResourceScrollModel model;
     private final EditBox search;
@@ -56,7 +56,7 @@ public final class ResourcePanel {
         refreshFilter();
     }
     public void tick() {
-        search.tick();
+        
         refreshFilter();
     }
     private void refreshFilter() {

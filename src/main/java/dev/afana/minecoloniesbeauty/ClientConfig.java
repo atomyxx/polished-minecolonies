@@ -1,33 +1,33 @@
 package dev.afana.minecoloniesbeauty;
 
-import net.minecraftforge.common.ForgeConfigSpec;
+import net.neoforged.neoforge.common.ModConfigSpec;
 
 public final class ClientConfig {
-    public static final ForgeConfigSpec SPEC;
-    public static final ForgeConfigSpec.BooleanValue MINIMUM_STOCK;
-    public static final ForgeConfigSpec.ConfigValue<java.util.List<? extends String>> MINIMUM_STOCK_ORDER;
-    public static final ForgeConfigSpec.BooleanValue BUILDING_SCROLL;
-    public static final ForgeConfigSpec.BooleanValue COLONY_MAP_TELEPORT;
-    public static final ForgeConfigSpec.BooleanValue DEATH_LOCATIONS;
-    public static final ForgeConfigSpec.BooleanValue CITIZEN_HISTORY;
-    public static final ForgeConfigSpec.BooleanValue STUDENTS;
-    public static final ForgeConfigSpec.BooleanValue TAVERN_GUESTS;
-    public static final ForgeConfigSpec.BooleanValue DINING_MENU;
-    public static final ForgeConfigSpec.BooleanValue TOWNHALL_OPTIMIZER;
-    public static final ForgeConfigSpec.BooleanValue CITIZEN_MENU;
-    public static final ForgeConfigSpec.BooleanValue RESOURCE_SCROLL;
-    public static final ForgeConfigSpec.BooleanValue RECIPE_TEACHING;
-    public static final ForgeConfigSpec.BooleanValue RECIPE_REORDER;
-    public static final ForgeConfigSpec.BooleanValue COMPOSTER_MENU;
-    public static final ForgeConfigSpec.BooleanValue CRUSHER_MENU;
-    public static final ForgeConfigSpec.BooleanValue RESEARCH_MENU;
-    public static final ForgeConfigSpec.BooleanValue WAREHOUSE_INVENTORY;
-    public static final ForgeConfigSpec.ConfigValue<String> WAREHOUSE_SORT;
-    public static final ForgeConfigSpec.BooleanValue WAREHOUSE_DOWNWARDS;
-    public static final ForgeConfigSpec.BooleanValue WAREHOUSE_JEI_SYNC;
-    public static final ForgeConfigSpec.BooleanValue WAREHOUSE_AUTO_FOCUS;
+    public static final ModConfigSpec SPEC;
+    public static final ModConfigSpec.BooleanValue MINIMUM_STOCK;
+    public static final ModConfigSpec.ConfigValue<java.util.List<? extends String>> MINIMUM_STOCK_ORDER;
+    public static final ModConfigSpec.BooleanValue BUILDING_SCROLL;
+    public static final ModConfigSpec.BooleanValue COLONY_MAP_TELEPORT;
+    public static final ModConfigSpec.BooleanValue DEATH_LOCATIONS;
+    public static final ModConfigSpec.BooleanValue CITIZEN_HISTORY;
+    public static final ModConfigSpec.BooleanValue STUDENTS;
+    public static final ModConfigSpec.BooleanValue TAVERN_GUESTS;
+    public static final ModConfigSpec.BooleanValue DINING_MENU;
+    public static final ModConfigSpec.BooleanValue TOWNHALL_OPTIMIZER;
+    public static final ModConfigSpec.BooleanValue CITIZEN_MENU;
+    public static final ModConfigSpec.BooleanValue RESOURCE_SCROLL;
+    public static final ModConfigSpec.BooleanValue RECIPE_TEACHING;
+    public static final ModConfigSpec.BooleanValue RECIPE_REORDER;
+    public static final ModConfigSpec.BooleanValue COMPOSTER_MENU;
+    public static final ModConfigSpec.BooleanValue CRUSHER_MENU;
+    public static final ModConfigSpec.BooleanValue RESEARCH_MENU;
+    public static final ModConfigSpec.BooleanValue WAREHOUSE_INVENTORY;
+    public static final ModConfigSpec.ConfigValue<String> WAREHOUSE_SORT;
+    public static final ModConfigSpec.BooleanValue WAREHOUSE_DOWNWARDS;
+    public static final ModConfigSpec.BooleanValue WAREHOUSE_JEI_SYNC;
+    public static final ModConfigSpec.BooleanValue WAREHOUSE_AUTO_FOCUS;
     static {
-        var builder = new ForgeConfigSpec.Builder();
+        var builder = new ModConfigSpec.Builder();
         builder.push("blocks");
         MINIMUM_STOCK = builder.comment("editable minimum stock in stacks, item totals and personal row ordering.").define("minimumStock", true);
         BUILDING_SCROLL = builder.comment("Buildings info in the Build Tool, recipes, research and blueprint estimates.").define("buildingScroll", true);

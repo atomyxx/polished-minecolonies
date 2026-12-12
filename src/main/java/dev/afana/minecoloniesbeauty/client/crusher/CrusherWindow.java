@@ -26,7 +26,7 @@ public final class CrusherWindow extends AbstractModuleWindow<SettingsModuleView
     private int refreshTicks;
 
     public CrusherWindow(SettingsModuleView module) {
-        super(module, new ResourceLocation("polishedminecolonies", "gui/crusher.xml"));
+        super(module, ResourceLocation.fromNamespaceAndPath("polishedminecolonies", "gui/crusher.xml"));
         list = findPaneOfTypeByID("recipes", ScrollingList.class);
         general = findPaneOfTypeByID("general", TextField.class); general.disable();
         general.setHandler(field -> edit("", field));

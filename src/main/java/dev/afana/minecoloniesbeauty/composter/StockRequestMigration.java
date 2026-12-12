@@ -5,16 +5,15 @@ import com.minecolonies.api.colony.requestsystem.request.IRequest;
 import com.minecolonies.api.colony.requestsystem.requestable.StackList;
 import com.minecolonies.core.colony.buildings.workerbuildings.BuildingComposter;
 import dev.afana.minecoloniesbeauty.BeautyAddon;
-import net.minecraftforge.event.TickEvent;
-import net.minecraftforge.event.server.ServerStoppingEvent;
-import net.minecraftforge.eventbus.api.SubscribeEvent;
-import net.minecraftforge.fml.common.Mod;
+import net.neoforged.neoforge.event.server.ServerStoppingEvent;
+import net.neoforged.bus.api.SubscribeEvent;
+import net.neoforged.fml.common.Mod;
 
 /** Marks pending requests from 0.4 saves as well as newly created request children. */
-@Mod.EventBusSubscriber(modid = BeautyAddon.MOD_ID)
+@net.neoforged.fml.common.EventBusSubscriber(modid = BeautyAddon.MOD_ID)
 public final class StockRequestMigration {
-    @SubscribeEvent public static void tick(TickEvent.ServerTickEvent event) {
-        if (event.phase == TickEvent.Phase.END && event.getServer().getTickCount() % 20 == 0) mark();
+    @SubscribeEvent public static void tick(net.neoforged.neoforge.event.tick.ServerTickEvent.Post event) {
+        if (event.getServer().getTickCount() % 20 == 0) mark();
     }
     @SubscribeEvent public static void stopping(ServerStoppingEvent event) { mark(); }
     private static void mark() {

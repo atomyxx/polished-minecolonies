@@ -7,7 +7,7 @@ import net.minecraft.network.chat.Component;
 import net.minecraft.world.entity.player.Inventory;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.resources.ResourceLocation;
-import net.minecraftforge.registries.ForgeRegistries;
+import net.minecraft.core.registries.BuiltInRegistries;
 
 public final class WarehouseEquipmentScreen extends AbstractContainerScreen<WarehouseEquipmentMenu> implements WarehouseInventoryScreenMarker {
     private com.ldtteam.blockui.BOScreen frame;
@@ -27,7 +27,7 @@ public final class WarehouseEquipmentScreen extends AbstractContainerScreen<Ware
         g.drawWordWrap(font,Component.literal("Place a Storage Inventory and a Storage Network Root in their slots."),leftPos+20,topPos+30,150,0x302918);
         for(var slot:menu.slots){g.fill(leftPos+slot.x-1,topPos+slot.y-1,leftPos+slot.x+17,topPos+slot.y+17,0xFF514A3C);g.fill(leftPos+slot.x,topPos+slot.y,leftPos+slot.x+16,topPos+slot.y+16,0xFFB5AA91);}
         for(int i=0;i<2;i++)if(!menu.getSlot(i).hasItem()){
-            var item=ForgeRegistries.ITEMS.getValue(new ResourceLocation("storagenetwork",i==0?"inventory":"master"));
+            var item=BuiltInRegistries.ITEM.get(ResourceLocation.fromNamespaceAndPath("storagenetwork",i==0?"inventory":"master"));
             if(item!=null){int x=leftPos+menu.getSlot(i).x,y=topPos+menu.getSlot(i).y;g.renderItem(new ItemStack(item),x,y);g.fill(x,y,x+16,y+16,0x99B5AA91);}
         }
         g.drawString(font,"Inventory",leftPos+14,topPos+130,0x302918,false);
@@ -51,7 +51,7 @@ public final class WarehouseEquipmentScreen extends AbstractContainerScreen<Ware
     }
     @Override public boolean mouseReleased(double x,double y,int button){return super.mouseReleased(x/contentScale,y/contentScale,button);}
     @Override public boolean mouseDragged(double x,double y,int button,double dx,double dy){return super.mouseDragged(x/contentScale,y/contentScale,button,dx/contentScale,dy/contentScale);}
-    @Override public boolean mouseScrolled(double x,double y,double delta){return super.mouseScrolled(x/contentScale,y/contentScale,delta);}
+    @Override public boolean mouseScrolled(double x,double y,double horizontal,double delta){return super.mouseScrolled(x/contentScale,y/contentScale,horizontal,delta);}
     @Override protected void containerTick(){super.containerTick();if(frame!=null)frame.tick();}
     @Override public void removed(){if(frame!=null)frame.removed();super.removed();}
 }

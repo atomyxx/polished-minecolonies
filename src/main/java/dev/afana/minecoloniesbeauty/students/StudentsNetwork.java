@@ -1,4 +1,5 @@
 package dev.afana.minecoloniesbeauty.students;
+import dev.afana.minecoloniesbeauty.network.PayloadGroup;
 import com.minecolonies.api.colony.IColonyManager;
 import com.minecolonies.api.colony.permissions.Action;
 import com.minecolonies.api.colony.buildings.ModBuildings;
@@ -8,8 +9,8 @@ import com.minecolonies.core.colony.buildings.modules.WorkerBuildingModule;
 import com.minecolonies.core.util.ExperienceUtils;
 import net.minecraft.core.BlockPos;
 import net.minecraft.resources.ResourceLocation;
-import net.minecraftforge.network.*;
-import net.minecraftforge.network.simple.SimpleChannel;
+import net.neoforged.neoforge.network.*;
+
 import java.util.*;
 import java.util.function.Consumer;
 
@@ -25,17 +26,16 @@ public final class StudentsNetwork {
     public record ReturnToWork(BlockPos pos, int citizen) { }
     public record Snapshot(BlockPos pos, List<Student> students, String message) { }
     public static Consumer<Snapshot> receiver = s -> { };
-    public static final SimpleChannel CHANNEL = NetworkRegistry.newSimpleChannel(new ResourceLocation("polishedminecolonies","students"),
-        () -> "2", StudentsNetwork::compatible, StudentsNetwork::compatible);
-    private static boolean compatible(String v) { return v.equals("2") || v.equals(NetworkRegistry.ABSENT.version()) || v.equals(NetworkRegistry.ACCEPTVANILLA); }
+    public static final PayloadGroup CHANNEL = new PayloadGroup(ResourceLocation.fromNamespaceAndPath("polishedminecolonies","students"), "2");
+    
     public static void register() {
-        CHANNEL.messageBuilder(Query.class,0,NetworkDirection.PLAY_TO_SERVER)
+        CHANNEL.messageBuilder(Query.class,0,PayloadGroup.Flow.SERVER)
             .encoder((m,b) -> b.writeBlockPos(m.pos())).decoder(b -> new Query(b.readBlockPos()))
             .consumerMainThread((m,ctx) -> {
-                var player = ctx.get().getSender(); if (player == null) return;
+                var player = (ctx.player() instanceof net.minecraft.server.level.ServerPlayer sender ? sender : null); if (player == null) return;
                 if (!QUERIES.allow(player, player.serverLevel().getGameTime())) return;
                 if (!dev.afana.minecoloniesbeauty.ServerConfig.STUDENT_PROGRESS.get()) {
-                    CHANNEL.send(PacketDistributor.PLAYER.with(() -> player),
+                    CHANNEL.send(player,
                         new Snapshot(m.pos(), List.of(), "Student progress is disabled by the server."));
                     return;
                 }
@@ -66,9 +66,9 @@ public final class StudentsNetwork {
                     rows.sort(Comparator.comparing(Student::name).thenComparingInt(Student::id));
                     message = "";
                 }
-                CHANNEL.send(PacketDistributor.PLAYER.with(() -> player),new Snapshot(m.pos(),rows,message));
+                CHANNEL.send(player,new Snapshot(m.pos(),rows,message));
             }).add();
-        CHANNEL.messageBuilder(Snapshot.class,1,NetworkDirection.PLAY_TO_CLIENT)
+        CHANNEL.messageBuilder(Snapshot.class,1,PayloadGroup.Flow.CLIENT)
             .encoder((m,b) -> {
                 b.writeBlockPos(m.pos()); b.writeUtf(m.message(),256); b.writeVarInt(m.students().size());
                 for (var s : m.students()) {
@@ -88,11 +88,11 @@ public final class StudentsNetwork {
                 }
                 return new Snapshot(pos,rows,message);
             }).consumerMainThread((m,ctx) -> receiver.accept(m)).add();
-        CHANNEL.messageBuilder(ReturnToWork.class,2,NetworkDirection.PLAY_TO_SERVER)
+        CHANNEL.messageBuilder(ReturnToWork.class,2,PayloadGroup.Flow.SERVER)
             .encoder((m,b)->{b.writeBlockPos(m.pos());b.writeInt(m.citizen());})
             .decoder(b->new ReturnToWork(b.readBlockPos(),b.readInt()))
             .consumerMainThread((m,ctx)->{
-                var player=ctx.get().getSender();
+                var player=(ctx.player() instanceof net.minecraft.server.level.ServerPlayer sender ? sender : null);
                 if(player==null || !player.isAlive() || !dev.afana.minecoloniesbeauty.ServerConfig.STUDENT_PROGRESS.get()
                     || player.blockPosition().distSqr(m.pos())>64*64) return;
                 if(!RETURNS.allow(player,player.serverLevel().getGameTime()))return;

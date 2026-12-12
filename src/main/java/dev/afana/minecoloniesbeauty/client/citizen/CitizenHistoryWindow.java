@@ -14,7 +14,7 @@ public final class CitizenHistoryWindow extends AbstractWindowCitizen {
     private int page,day,pages=1;
     private final ScrollingList list;
     public CitizenHistoryWindow(ICitizenDataView citizen){
-        super(citizen,new ResourceLocation("polishedminecolonies","gui/citizen_history.xml"));setSize(210,244);
+        super(citizen,ResourceLocation.fromNamespaceAndPath("polishedminecolonies","gui/citizen_history.xml"));setSize(210,244);
         text("heading",citizen.getName()+" - History");list=findPaneOfTypeByID("history",ScrollingList.class);
         list.setDataProvider(new ScrollingList.DataProvider(){
             public int getElementCount(){return groups.size();}

@@ -41,14 +41,14 @@ public final class WarehouseSsnScreen extends ScreenNetworkInventory implements 
         width=actualWidth;height=actualHeight;
         super.init();
     }
-    @Override public void renderBackground(GuiGraphics graphics) {
+    @Override public void renderBackground(GuiGraphics graphics,int mx,int my,float partial) {
         if (frame != null) {
             graphics.flush();
             WarehouseFramePass.render(frame, graphics, frameMouseX, frameMouseY, 0, false);
             graphics.flush();
             com.mojang.blaze3d.systems.RenderSystem.clear(org.lwjgl.opengl.GL11.GL_DEPTH_BUFFER_BIT, net.minecraft.client.Minecraft.ON_OSX);
         }
-        else super.renderBackground(graphics);
+        else super.renderBackground(graphics,mx,my,partial);
     }
     @Override public void render(GuiGraphics graphics, int mx, int my, float partialTick) {
         frameMouseX = mx; frameMouseY = my;

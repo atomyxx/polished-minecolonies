@@ -16,7 +16,7 @@ public final class WarehouseInventoryWindow extends AbstractBuildingWindow<IBuil
         this(building, request, false);
     }
     public WarehouseInventoryWindow(IBuildingView building, boolean request, boolean automatic) {
-        super(building, new ResourceLocation("polishedminecolonies", "gui/warehouse_inventory.xml"));
+        super(building, ResourceLocation.fromNamespaceAndPath("polishedminecolonies", "gui/warehouse_inventory.xml"));
         this.request = request;
         this.automatic = automatic;
         lightbox = false;

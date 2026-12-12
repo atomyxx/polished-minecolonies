@@ -38,7 +38,7 @@ public final class ClassicResourceWindow extends WindowResourceList {
             search.setMaxTextLength(128); search.putInside(this);
             search.setHandler(field -> { query = field.getText(); list.setScrollY(0); list.refreshElementPanes(); });
             var pin = new ButtonImage(); pin.setPosition(5, 3); pin.setSize(22, 15);
-            pin.setImage(new ResourceLocation("minecolonies", "textures/gui/builderhut/builder_button_very_small.png"), false);
+            pin.setImage(ResourceLocation.fromNamespaceAndPath("minecolonies", "textures/gui/builderhut/builder_button_very_small.png"));
             pin.setTextOffset(1, 1); pin.setTextRenderBox(20, 13);
             pin.setText(Component.literal("←")); pin.setTextScale(1.0); pin.setTextColor(0);
             pin.setHandler(button -> {
@@ -91,7 +91,7 @@ public final class ClassicResourceWindow extends WindowResourceList {
     @Override public void onUpdate() { super.onUpdate(); layoutSearch(); }
     void setQuery(String value) { query = value; if (search != null) search.setText(value); }
     public List<Component> itemDetails(net.minecraft.world.item.ItemStack stack) {
-        return model.originalRows().stream().filter(row -> net.minecraft.world.item.ItemStack.isSameItemSameTags(row.getItemStack(), stack))
+        return model.originalRows().stream().filter(row -> net.minecraft.world.item.ItemStack.isSameItemSameComponents(row.getItemStack(), stack))
             .findFirst().map(row -> ResourceTooltips.details(row.getItemStack(), row.getAmount(), row.getAvailable(),
                 row.getPlayerAmount(), row.getAmountInDelivery())).orElse(null);
     }

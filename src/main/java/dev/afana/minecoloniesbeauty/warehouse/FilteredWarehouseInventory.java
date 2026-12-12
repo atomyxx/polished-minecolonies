@@ -1,7 +1,7 @@
 package dev.afana.minecoloniesbeauty.warehouse;
 import com.minecolonies.api.inventory.api.CombinedItemHandler;
-import net.minecraftforge.items.IItemHandlerModifiable;
-import net.minecraftforge.common.util.INBTSerializable;
+import net.neoforged.neoforge.items.IItemHandlerModifiable;
+import net.neoforged.neoforge.common.util.INBTSerializable;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.world.item.ItemStack;
 /** Excludes installed equipment while preserving native sorting's full inventory rollback. */
@@ -19,6 +19,6 @@ public final class FilteredWarehouseInventory implements IItemHandlerModifiable,
     public ItemStack extractItem(int slot,int count,boolean simulate){return inventory.extractItem(indices[slot],count,simulate);}
     public int getSlotLimit(int slot){return inventory.getSlotLimit(indices[slot]);}
     public boolean isItemValid(int slot,ItemStack stack){return inventory.isItemValid(indices[slot],stack);}
-    public CompoundTag serializeNBT(){return inventory.serializeNBT();}
-    public void deserializeNBT(CompoundTag data){inventory.deserializeNBT(data);}
+    public CompoundTag serializeNBT(net.minecraft.core.HolderLookup.Provider registries){return inventory.serializeNBT(registries);}
+    public void deserializeNBT(net.minecraft.core.HolderLookup.Provider registries,CompoundTag data){inventory.deserializeNBT(registries,data);}
 }

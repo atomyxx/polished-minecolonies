@@ -30,7 +30,7 @@ public abstract class WarehouseTabsMixin {
         }
         if ((Object) this instanceof BuildingWareHouse.View warehouse
             && dev.afana.minecoloniesbeauty.ClientConfig.WAREHOUSE_INVENTORY.get()
-            && net.minecraftforge.fml.ModList.get().isLoaded("storagenetwork")) {
+            && net.neoforged.fml.ModList.get().isLoaded("storagenetwork")) {
             List<IBuildingModuleView> views = new ArrayList<>(callback.getReturnValue());
             var module = new WarehouseInventoryModule();
             module.setBuildingView(warehouse); module.setColonyView(warehouse.getColony());

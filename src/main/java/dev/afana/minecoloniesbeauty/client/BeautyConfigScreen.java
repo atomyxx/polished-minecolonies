@@ -7,13 +7,13 @@ import net.minecraft.client.gui.components.Button;
 import net.minecraft.client.gui.components.Checkbox;
 import net.minecraft.client.gui.screens.Screen;
 import net.minecraft.network.chat.Component;
-import net.minecraftforge.common.ForgeConfigSpec;
+import net.neoforged.neoforge.common.ModConfigSpec;
 import java.util.ArrayList;
 import java.util.List;
 
 public final class BeautyConfigScreen extends Screen {
     private final Screen parent;
-    private final ForgeConfigSpec.BooleanValue[] options = {ClientConfig.CITIZEN_MENU, ClientConfig.RESOURCE_SCROLL,
+    private final ModConfigSpec.BooleanValue[] options = {ClientConfig.CITIZEN_MENU, ClientConfig.RESOURCE_SCROLL,
         ClientConfig.RECIPE_TEACHING, ClientConfig.COMPOSTER_MENU, ClientConfig.CRUSHER_MENU, ClientConfig.RESEARCH_MENU,
         ClientConfig.WAREHOUSE_INVENTORY, ClientConfig.TOWNHALL_OPTIMIZER, ClientConfig.DINING_MENU, ClientConfig.TAVERN_GUESTS, ClientConfig.STUDENTS, ClientConfig.CITIZEN_HISTORY, ClientConfig.DEATH_LOCATIONS, ServerConfig.COLONY_MAP_TELEPORT, ClientConfig.BUILDING_SCROLL,
         ServerConfig.MINE_GUARD_FIRE_RESISTANCE, ServerConfig.HERDER_GATE_PASSAGE, ClientConfig.MINIMUM_STOCK, ClientConfig.RECIPE_REORDER};
@@ -85,18 +85,9 @@ public final class BeautyConfigScreen extends Screen {
             java.util.Arrays.stream(labels).mapToInt(font::width).max().orElse(0) + 28));
         for (int row = page * PAGE_SIZE; row < Math.min(visible.length,(page + 1) * PAGE_SIZE); row++) {
             int i=visible[row];
-            var checkbox = new Checkbox((width - rowWidth) / 2, top + displayed.size() * 22, rowWidth, 20,
-                Component.literal(labels[i]), selected[i], false) {
-                @Override public void renderWidget(GuiGraphics graphics, int mouseX, int mouseY, float partialTick) {
-                    super.renderWidget(graphics, mouseX, mouseY, partialTick);
-                    float scale = Math.min(1f, (getWidth() - 24f) / Math.max(1, font.width(getMessage())));
-                    graphics.pose().pushPose();
-                    graphics.pose().translate(getX() + 24, getY() + (20 - 9 * scale) / 2f, 0);
-                    graphics.pose().scale(scale, scale, 1);
-                    graphics.drawString(font, getMessage(), 0, 0, active ? 0xFFFFFF : 0xA0A0A0);
-                    graphics.pose().popPose();
-                }
-            };
+            var checkbox = Checkbox.builder(Component.literal(labels[i]), font)
+                .pos((width - rowWidth) / 2, top + displayed.size() * 22)
+                .maxWidth(rowWidth).selected(selected[i]).build();
             if (serverOption(i))
                 checkbox.active = minecraft.getSingleplayerServer() != null && ServerConfig.SPEC.isLoaded();
             checkbox.setTooltip(net.minecraft.client.gui.components.Tooltip.create(Component.literal(help(i, checkbox.active))));
@@ -123,7 +114,7 @@ public final class BeautyConfigScreen extends Screen {
         }).bounds(width / 2 - 100, top + 194, 200, 20).build());
     }
     @Override public void render(GuiGraphics graphics, int mouseX, int mouseY, float partialTick) {
-        renderBackground(graphics);
+        renderBackground(graphics,mouseX,mouseY,partialTick);
         graphics.drawCenteredString(font,title,width / 2,Math.max(8,height / 2 - 114),0xFFFFFF);
         graphics.drawCenteredString(font,"Page " + (page + 1) + " / " + ((visible.length + PAGE_SIZE - 1) / PAGE_SIZE),
             width / 2,Math.max(24,height / 2 - 96) + 182,0xAAAAAA);

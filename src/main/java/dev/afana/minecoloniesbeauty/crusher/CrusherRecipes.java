@@ -21,8 +21,8 @@ public final class CrusherRecipes {
     public static String key(IRecipeStorage recipe) {
         // Recipe tokens are runtime IDs. Canonical stack data survives world reloads and token changes.
         var input = recipe.getCleanedInput().get(0);
-        String canonical = input.getItemStack().save(new net.minecraft.nbt.CompoundTag()) + ":" + input.getAmount()
-            + ":" + recipe.getPrimaryOutput().save(new net.minecraft.nbt.CompoundTag()) + ":" + recipe.getRecipeSource();
+        String canonical = input.getItemStack().save(net.neoforged.neoforge.server.ServerLifecycleHooks.getCurrentServer().registryAccess()) + ":" + input.getAmount()
+            + ":" + recipe.getPrimaryOutput().save(net.neoforged.neoforge.server.ServerLifecycleHooks.getCurrentServer().registryAccess()) + ":" + recipe.getRecipeSource();
         try { return HexFormat.of().formatHex(MessageDigest.getInstance("SHA-256").digest(canonical.getBytes(StandardCharsets.UTF_8))); }
         catch (NoSuchAlgorithmException exception) { throw new IllegalStateException(exception); }
     }

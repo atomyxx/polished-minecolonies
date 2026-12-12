@@ -11,7 +11,7 @@ import com.minecolonies.core.colony.buildings.modules.AnimalHerdingModule;
 import net.minecraft.client.Minecraft;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.item.ItemStack;
-import net.minecraftforge.registries.ForgeRegistries;
+import net.minecraft.core.registries.BuiltInRegistries;
 import java.util.*;
 
 /** Uses the same recipe analyzer and module predicates as MineColonies' JEI integration. */
@@ -39,7 +39,7 @@ public final class BuildingCatalog {
                 paths.filter(java.nio.file.Files::isRegularFile).sorted().forEach(path->{
                     String file=path.getFileName().toString();
                     if(!file.endsWith("1.blueprint"))return;
-                    var blueprint=com.ldtteam.structurize.storage.StructurePacks.getBlueprint(pack.getName(),path);
+                    var blueprint=com.ldtteam.structurize.storage.StructurePacks.getBlueprint(pack.getName(),path,net.minecraft.client.Minecraft.getInstance().level.registryAccess());
                     if(blueprint==null)return;
                     var block=blueprint.getBlockState(blueprint.getPrimaryBlockOffset()).getBlock();
                     String folder=pack.getSubPath(path.getParent()).replace('\\','/');
@@ -54,7 +54,7 @@ public final class BuildingCatalog {
     private Map<CraftingType, List<IGenericRecipe>> vanilla;
     private final Map<BuildingEntry, List<IGenericRecipe>> recipes = new HashMap<>();
     public BuildingCatalog() {
-        buildings = IMinecoloniesAPI.getInstance().getBuildingRegistry().getValues().stream()
+        buildings = IMinecoloniesAPI.getInstance().getBuildingRegistry().stream()
             .filter(b -> b.getBuildingBlock() != null && !new ItemStack(b.getBuildingBlock()).isEmpty())
             .sorted(Comparator.comparingInt(BuildingCatalog::group).thenComparingInt(b -> research(b).isEmpty() ? 0 : 1)
                 .thenComparingInt(BuildingCatalog::order).thenComparing(BuildingCatalog::name)).toList();
@@ -64,9 +64,9 @@ public final class BuildingCatalog {
     public static int group(BuildingEntry b) { for (int i=0;i<IDS.size();i++) if(IDS.get(i).contains(id(b))) return i; return 6; }
     private static int order(BuildingEntry b) { int g=group(b); return g<IDS.size()?IDS.get(g).indexOf(id(b)):0; }
     public static List<IGlobalResearch> research(BuildingEntry b) {
-        var block = ForgeRegistries.BLOCKS.getKey(b.getBuildingBlock());
+        var block = BuiltInRegistries.BLOCK.getKey(b.getBuildingBlock());
         if (block == null) return List.of();
-        var found = IMinecoloniesAPI.getInstance().getGlobalResearchTree().getResearchForEffect(new ResourceLocation(block.getNamespace(), "effects/"+block.getPath()));
+        var found = IMinecoloniesAPI.getInstance().getGlobalResearchTree().getResearchForEffect(ResourceLocation.fromNamespaceAndPath(block.getNamespace(), "effects/"+block.getPath()));
         return found == null ? List.of() : found.stream().sorted(Comparator.comparing(r -> r.getId().toString())).toList();
     }
     public List<IGenericRecipe> recipes(BuildingEntry b) {

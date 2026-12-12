@@ -1,6 +1,6 @@
 package dev.afana.minecoloniesbeauty.client.resources;
 
-import com.minecolonies.core.Network;
+
 import com.minecolonies.core.client.gui.WindowResourceList;
 import com.minecolonies.core.colony.buildings.moduleviews.BuildingResourcesModuleView;
 import com.minecolonies.core.colony.buildings.utils.BuildingBuilderResource;
@@ -69,14 +69,14 @@ public final class ResourceScrollModel {
         } else {
             original.onUpdate();
             // The original scroll requests data on opening. A pinned panel stays open much longer.
-            if (tick / 100 != lastTick / 100) Network.getNetwork().sendToServer(new MarkBuildingDirtyMessage(builder));
+            if (tick / 100 != lastTick / 100) net.neoforged.neoforge.network.PacketDistributor.sendToServer(new MarkBuildingDirtyMessage(builder));
         }
         lastTick = tick;
         List<BuildingBuilderResource> resources = (List<BuildingBuilderResource>) resourcesField.get(original);
         rows = resources.stream().map(resource -> {
             ItemStack stack = resource.getItemStack().copy();
             stack.setCount(1);
-            int tagHash = stack.hasTag() ? stack.getTag().hashCode() : 0;
+            int tagHash = stack.getComponents().hashCode();
             int stored = warehouse.getOrDefault(resource.getItem().getDescriptionId() + "-" + tagHash, 0);
             return new Row(stack, resource.getAmount(), resource.getAvailable(), resource.getPlayerAmount(),
                 resource.getAmountInDelivery(), stored, resource.getMissingFromPlayer(), resource.getAvailabilityStatus().name());

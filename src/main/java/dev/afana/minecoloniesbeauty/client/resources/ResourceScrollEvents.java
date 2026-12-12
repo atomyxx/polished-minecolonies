@@ -10,17 +10,16 @@ import net.minecraft.client.KeyMapping;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.client.gui.screens.Screen;
-import net.minecraftforge.api.distmarker.Dist;
-import net.minecraftforge.client.event.RenderGuiEvent;
-import net.minecraftforge.client.event.ScreenEvent;
-import net.minecraftforge.event.TickEvent;
-import net.minecraftforge.eventbus.api.EventPriority;
-import net.minecraftforge.eventbus.api.SubscribeEvent;
-import net.minecraftforge.fml.common.Mod;
+import net.neoforged.api.distmarker.Dist;
+import net.neoforged.neoforge.client.event.RenderGuiEvent;
+import net.neoforged.neoforge.client.event.ScreenEvent;
+import net.neoforged.bus.api.EventPriority;
+import net.neoforged.bus.api.SubscribeEvent;
+import net.neoforged.fml.common.Mod;
 import org.lwjgl.glfw.GLFW;
 
 
-@Mod.EventBusSubscriber(modid = BeautyAddon.MOD_ID, value = Dist.CLIENT)
+@net.neoforged.fml.common.EventBusSubscriber(modid = BeautyAddon.MOD_ID, value = Dist.CLIENT)
 public final class ResourceScrollEvents {
     public static final KeyMapping INTERACT = new KeyMapping("polishedminecolonies.resources.interact_key",
         GLFW.GLFW_KEY_UNKNOWN, "key.categories.polishedminecolonies");
@@ -81,8 +80,8 @@ public final class ResourceScrollEvents {
         Minecraft.getInstance().setScreen(panel.model.window().getScreen());
     }
     @SubscribeEvent
-    public static void tick(TickEvent.ClientTickEvent event) {
-        if (event.phase != TickEvent.Phase.END) return;
+    public static void tick(net.neoforged.neoforge.client.event.ClientTickEvent.Post event) {
+        
         if (pinned != null) {
             if ((!Minecraft.getInstance().isWindowActive() && Minecraft.getInstance().isPaused()) || !update(pinned)) unpin();
             else pinned.tick();
@@ -124,7 +123,7 @@ public final class ResourceScrollEvents {
         if (mc.screen != null || mc.options.hideGui || !active(null)) return;
         layout(null);
         pinned.blur();
-        renderPanel(event.getGuiGraphics(), -1, -1, event.getPartialTick());
+        renderPanel(event.getGuiGraphics(), -1, -1, event.getPartialTick().getGameTimeDeltaPartialTick(false));
     }
     private static void renderPanel(GuiGraphics graphics, int x, int y, float partialTick) {
         graphics.flush();
@@ -148,7 +147,7 @@ public final class ResourceScrollEvents {
     }
     @SubscribeEvent(priority = EventPriority.HIGHEST)
     public static void scroll(ScreenEvent.MouseScrolled.Pre event) {
-        if (active(event.getScreen()) && pinned.scroll(event.getMouseX(), event.getMouseY(), event.getScrollDelta())) event.setCanceled(true);
+        if (active(event.getScreen()) && pinned.scroll(event.getMouseX(), event.getMouseY(), event.getScrollDeltaY())) event.setCanceled(true);
     }
     @SubscribeEvent(priority = EventPriority.HIGHEST)
     public static void key(ScreenEvent.KeyPressed.Pre event) {

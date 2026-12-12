@@ -13,11 +13,12 @@ public final class DishRecipes {
         var level = Minecraft.getInstance().level;
         if (level == null) return List.of();
         List<Preview> crafting = new ArrayList<>(), other = new ArrayList<>();
-        var recipes = level.getRecipeManager().getRecipes().stream().sorted(Comparator.comparing(r -> r.getId().toString())).toList();
-        for (var recipe : recipes) {
+        var recipes = level.getRecipeManager().getRecipes().stream().sorted(Comparator.comparing(r -> r.id().toString())).toList();
+        for (var holder : recipes) {
+            var recipe = holder.value();
             if (recipe.isSpecial()) continue;
             ItemStack output = recipe.getResultItem(level.registryAccess());
-            if (!ItemStack.isSameItemSameTags(output, dish) || recipe.getIngredients().isEmpty()) continue;
+            if (!ItemStack.isSameItemSameComponents(output, dish) || recipe.getIngredients().isEmpty()) continue;
             Preview preview=preview(recipe,output);
             (preview.grid() ? crafting : other).add(preview);
         }
@@ -38,7 +39,7 @@ public final class DishRecipes {
         List<List<ItemStack>> inputs=new ArrayList<>();
         if(grid) {
             for(int i=0;i<9;i++)inputs.add(List.of());
-            int width=recipe instanceof net.minecraftforge.common.crafting.IShapedRecipe<?> shaped ? shaped.getRecipeWidth() : 3;
+            int width=recipe instanceof ShapedRecipe shaped ? shaped.getWidth() : 3;
             if(width<1 || width>3 || recipe.getIngredients().size()>width*3)grid=false;
             else for(int i=0;i<recipe.getIngredients().size();i++)
                 inputs.set(i/width*3+i%width,alternatives(recipe.getIngredients().get(i)));
@@ -52,9 +53,9 @@ public final class DishRecipes {
     public static Preview workerPreview(com.minecolonies.api.crafting.IGenericRecipe recipe) {
         var level=Minecraft.getInstance().level;
         if(level!=null && recipe.getRecipeId()!=null) {
-            var source=level.getRecipeManager().byKey(recipe.getRecipeId()).orElse(null);
+            var source=level.getRecipeManager().byKey(recipe.getRecipeId()).map(RecipeHolder::value).orElse(null);
             if(source instanceof CraftingRecipe && !source.isSpecial()
-                && ItemStack.isSameItemSameTags(source.getResultItem(level.registryAccess()),recipe.getPrimaryOutput())) {
+                && ItemStack.isSameItemSameComponents(source.getResultItem(level.registryAccess()),recipe.getPrimaryOutput())) {
                 return preview(source,recipe.getPrimaryOutput());
             }
         }

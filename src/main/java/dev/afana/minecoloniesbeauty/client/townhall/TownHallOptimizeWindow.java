@@ -40,12 +40,12 @@ public final class TownHallOptimizeWindow extends AbstractWindowTownHall {
     @Override protected String getWindowId() { return "citizens"; }
     public static void arrow(BOWindow window, boolean next, Runnable action) {
         var arrow = new ButtonImage(); arrow.setPosition(next ? 406 : 100, 24); arrow.setSize(18, 10);
-        arrow.setImage(new ResourceLocation("minecolonies", "textures/gui/builderhut/turn_page_" + (next ? "right" : "left") + ".png"), false);
+        arrow.setImage(ResourceLocation.fromNamespaceAndPath("minecolonies", "textures/gui/builderhut/turn_page_" + (next ? "right" : "left") + ".png"));
         arrow.setHandler(button -> action.run()); window.addChild(arrow);
     }
     private ButtonImage button(int y, String title, Runnable action) {
         var button = new ButtonImage(); button.setPosition(100, y); button.setSize(148, 22);
-        button.setImage(new ResourceLocation("minecolonies", "textures/gui/builderhut/builder_button_medium.png"), false);
+        button.setImage(ResourceLocation.fromNamespaceAndPath("minecolonies", "textures/gui/builderhut/builder_button_medium.png"));
         button.setTextOffset(2, 1); button.setTextRenderBox(144, 20);
         button.setText(Component.literal(title)); button.setColors(0x3A2D1D, 0x3A2D1D, 0x888888);
         button.setHandler(b -> action.run()); addChild(button); return button;

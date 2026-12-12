@@ -1,33 +1,29 @@
 package dev.afana.minecoloniesbeauty;
+import dev.afana.minecoloniesbeauty.network.PayloadGroup;
 
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.server.level.ServerPlayer;
-import net.minecraftforge.event.TickEvent;
-import net.minecraftforge.event.entity.player.PlayerEvent;
-import net.minecraftforge.event.server.ServerStoppedEvent;
-import net.minecraftforge.eventbus.api.SubscribeEvent;
-import net.minecraftforge.fml.common.Mod;
-import net.minecraftforge.network.*;
-import net.minecraftforge.network.simple.SimpleChannel;
-import net.minecraftforge.server.ServerLifecycleHooks;
+import net.neoforged.neoforge.event.entity.player.PlayerEvent;
+import net.neoforged.neoforge.event.server.ServerStoppedEvent;
+import net.neoforged.bus.api.SubscribeEvent;
+import net.neoforged.fml.common.Mod;
+import net.neoforged.neoforge.network.*;
+
+import net.neoforged.neoforge.server.ServerLifecycleHooks;
 
 /** Optional advertisement only. Each operation still checks its authoritative server flag. */
-@Mod.EventBusSubscriber(modid = BeautyAddon.MOD_ID)
+@net.neoforged.fml.common.EventBusSubscriber(modid = BeautyAddon.MOD_ID)
 public final class ServiceCapabilities {
     public record Snapshot(boolean recipeReorder, boolean studentProgress) { }
     public static Snapshot remote;
     private static Snapshot lastBroadcast;
     private static int ticks;
-    public static final SimpleChannel CHANNEL = NetworkRegistry.newSimpleChannel(
-        new ResourceLocation(BeautyAddon.MOD_ID, "services"), () -> "1",
-        ServiceCapabilities::compatible, ServiceCapabilities::compatible);
+    public static final PayloadGroup CHANNEL = new PayloadGroup(ResourceLocation.fromNamespaceAndPath(BeautyAddon.MOD_ID, "services"), "1");
 
-    private static boolean compatible(String version) {
-        return version.equals("1") || version.equals(NetworkRegistry.ABSENT.version()) || version.equals(NetworkRegistry.ACCEPTVANILLA);
-    }
+    
 
     public static void register() {
-        CHANNEL.messageBuilder(Snapshot.class, 0, NetworkDirection.PLAY_TO_CLIENT)
+        CHANNEL.messageBuilder(Snapshot.class, 0, PayloadGroup.Flow.CLIENT)
             .encoder((s, b) -> { b.writeBoolean(s.recipeReorder()); b.writeBoolean(s.studentProgress()); })
             .decoder(b -> new Snapshot(b.readBoolean(), b.readBoolean()))
             .consumerMainThread((s, context) -> remote = s).add();
@@ -38,16 +34,16 @@ public final class ServiceCapabilities {
     }
 
     private static void send(ServerPlayer player, Snapshot snapshot) {
-        if (CHANNEL.isRemotePresent(player.connection.connection))
-            CHANNEL.send(PacketDistributor.PLAYER.with(() -> player), snapshot);
+        if (CHANNEL.isRemotePresent(player.connection.getConnection()))
+            CHANNEL.send(player, snapshot);
     }
 
     @SubscribeEvent public static void login(PlayerEvent.PlayerLoggedInEvent event) {
         if (event.getEntity() instanceof ServerPlayer player) send(player, current());
     }
 
-    @SubscribeEvent public static void tick(TickEvent.ServerTickEvent event) {
-        if (event.phase != TickEvent.Phase.END || ++ticks % 20 != 0) return;
+    @SubscribeEvent public static void tick(net.neoforged.neoforge.event.tick.ServerTickEvent.Post event) {
+        if (++ticks % 20 != 0) return;
         var server = ServerLifecycleHooks.getCurrentServer();
         if (server == null) return;
         var snapshot = current();

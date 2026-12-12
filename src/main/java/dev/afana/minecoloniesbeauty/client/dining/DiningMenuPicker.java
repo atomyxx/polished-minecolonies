@@ -8,7 +8,7 @@ import com.minecolonies.api.colony.IColonyManager;
 import com.minecolonies.api.colony.buildings.views.IBuildingView;
 import com.minecolonies.api.crafting.ItemStorage;
 import com.minecolonies.api.util.FoodUtils;
-import com.minecolonies.core.Network;
+
 import com.minecolonies.core.colony.buildings.moduleviews.RestaurantMenuModuleView;
 import com.minecolonies.core.colony.buildings.workerbuildings.*;
 import com.minecolonies.core.network.messages.server.colony.building.AlterRestaurantMenuItemMessage;
@@ -38,9 +38,9 @@ public final class DiningMenuPicker extends BOWindow {
             || building.getBuildingType() == com.minecolonies.api.colony.buildings.ModBuildings.bakery.get();
     }
     public static void addButton(BOWindow previous, Pane row, IBuildingView source, ItemStack output) {
-        var button = row.findPaneOfTypeByID("beautyDining", ButtonVanilla.class);
+        var button = row.findPaneOfTypeByID("beautyDining", ButtonImage.class);
         if (button == null) {
-            button = new ButtonVanilla(); button.setID("beautyDining"); button.setPosition(105, 33); button.setSize(45, 15);
+            button = new ButtonImage(); button.setID("beautyDining"); button.setPosition(105, 33); button.setSize(45, 15);
             button.setText(Component.literal("Menu..."));
             ((View)row).addChild(button);
             PaneBuilders.tooltipBuilder().hoverPane(button).append(Component.literal("Add or remove this dish in a Dining Hall menu.")).build();
@@ -54,7 +54,7 @@ public final class DiningMenuPicker extends BOWindow {
         }
     }
     private DiningMenuPicker(BOWindow previous, IBuildingView source, ItemStack dish) {
-        super(new ResourceLocation("polishedminecolonies", "gui/dining_picker.xml"));
+        super(ResourceLocation.fromNamespaceAndPath("polishedminecolonies", "gui/dining_picker.xml"));
         findPaneOfTypeByID("dish", Text.class).setText(dish.getHoverName());
         findPaneOfTypeByID("back", Button.class).setHandler(b -> previous.open());
         var halls = source.getColony().getClientBuildingManager().getBuildings().values().stream()
@@ -82,10 +82,10 @@ public final class DiningMenuPicker extends BOWindow {
                 action.setHandler(b -> {
                     boolean remove = menu.getMenu().contains(storage);
                     if (remove) {
-                        Network.getNetwork().sendToServer(AlterRestaurantMenuItemMessage.removeMenuItem(hall, dish, menu.getProducer().getRuntimeID()));
+                        net.neoforged.neoforge.network.PacketDistributor.sendToServer(AlterRestaurantMenuItemMessage.removeMenuItem(hall, dish, menu.getProducer().getRuntimeID()));
                         menu.getMenu().remove(storage);
                     } else if (!menu.hasReachedLimit()) {
-                        Network.getNetwork().sendToServer(AlterRestaurantMenuItemMessage.addMenuItem(hall, dish, menu.getProducer().getRuntimeID()));
+                        net.neoforged.neoforge.network.PacketDistributor.sendToServer(AlterRestaurantMenuItemMessage.addMenuItem(hall, dish, menu.getProducer().getRuntimeID()));
                         menu.getMenu().add(storage);
                     }
                     status.setText(Component.literal("Menu change requested.")); list.refreshElementPanes();

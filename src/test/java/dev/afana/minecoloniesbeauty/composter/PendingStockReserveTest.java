@@ -9,6 +9,14 @@ import static org.junit.jupiter.api.Assertions.*;
 
 /** Executes the callback logic; does not substitute for a transformed Forge runtime test. */
 class PendingStockReserveTest {
+    private static void loadDefaults() throws ReflectiveOperationException {
+        var config = CommentedConfig.inMemory();
+        ServerConfig.SPEC.correct(config);
+        var constructor = Class.forName("net.neoforged.fml.config.LoadedConfig")
+            .getDeclaredConstructor(CommentedConfig.class, java.nio.file.Path.class, net.neoforged.fml.config.ModConfig.class);
+        constructor.setAccessible(true);
+        ServerConfig.SPEC.acceptConfig((net.neoforged.fml.config.IConfigSpec.ILoadedConfig) constructor.newInstance(config, null, null));
+    }
     private static class RequestHook extends SafeStockRequestMixin { }
 
     private int effective(RequestHook request, int stored) throws Exception {
@@ -20,7 +28,7 @@ class PendingStockReserveTest {
     }
 
     @Test void disablingAndReenablingUsesFallbackWithoutDiscardingOverride() throws Exception {
-        ServerConfig.SPEC.setConfig(CommentedConfig.inMemory());
+        loadDefaults();
         try {
             for (int stored : new int[]{0, 4, 128}) {
                 var request = new RequestHook();
@@ -44,7 +52,7 @@ class PendingStockReserveTest {
     }
 
     @Test void unmarkedNativeAndCrusherRequestsKeepTheirOwnReserve() throws Exception {
-        ServerConfig.SPEC.setConfig(CommentedConfig.inMemory());
+        loadDefaults();
         try {
             ServerConfig.COMPOSTER_STOCK.set(false);
             assertEquals(37, effective(new RequestHook(), 37));

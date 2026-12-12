@@ -7,8 +7,8 @@ import com.minecolonies.core.colony.buildings.workerbuildings.BuildingWareHouse;
 import net.minecraft.core.BlockPos;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.level.Level;
-import net.minecraftforge.items.IItemHandler;
-import net.minecraftforge.registries.ForgeRegistries;
+import net.neoforged.neoforge.items.IItemHandler;
+import net.minecraft.core.registries.BuiltInRegistries;
 import java.util.*;
 
 /** Resolves real, loaded warehouse racks on every operation; never stores inventory copies. */
@@ -27,9 +27,9 @@ public final class WarehouseAccess {
         if (!level.hasChunkAt(pos) || !(level.getBlockEntity(pos) instanceof com.minecolonies.api.tileentities.AbstractTileEntityColonyBuilding hut)) return false;
         var inv = hut.getInventory(); boolean table = false, root = false;
         for (int i = 0; i < inv.getSlots(); i++) {
-            var id = ForgeRegistries.ITEMS.getKey(inv.getStackInSlot(i).getItem());
-            table |= new net.minecraft.resources.ResourceLocation("storagenetwork", "inventory").equals(id);
-            root |= new net.minecraft.resources.ResourceLocation("storagenetwork", "master").equals(id);
+            var id = BuiltInRegistries.ITEM.getKey(inv.getStackInSlot(i).getItem());
+            table |= net.minecraft.resources.ResourceLocation.fromNamespaceAndPath("storagenetwork", "inventory").equals(id);
+            root |= net.minecraft.resources.ResourceLocation.fromNamespaceAndPath("storagenetwork", "master").equals(id);
         }
         return table && root;
     }

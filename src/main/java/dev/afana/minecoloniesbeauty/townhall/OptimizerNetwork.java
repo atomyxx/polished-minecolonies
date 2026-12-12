@@ -1,4 +1,5 @@
 package dev.afana.minecoloniesbeauty.townhall;
+import dev.afana.minecoloniesbeauty.network.PayloadGroup;
 
 import com.minecolonies.api.colony.IColony;
 import com.minecolonies.api.colony.IColonyManager;
@@ -7,27 +8,26 @@ import com.minecolonies.core.colony.buildings.workerbuildings.BuildingTownHall;
 import dev.afana.minecoloniesbeauty.ServerConfig;
 import net.minecraft.core.BlockPos;
 import net.minecraft.resources.ResourceLocation;
-import net.minecraftforge.network.*;
-import net.minecraftforge.network.simple.SimpleChannel;
+import net.neoforged.neoforge.network.*;
+
 import java.util.Map;
 import java.util.WeakHashMap;
 import java.util.function.Consumer;
 
 public final class OptimizerNetwork {
-    public static final SimpleChannel CHANNEL = NetworkRegistry.newSimpleChannel(new ResourceLocation("polishedminecolonies", "optimizer"),
-        () -> "2", OptimizerNetwork::compatible, OptimizerNetwork::compatible);
-    private static boolean compatible(String v) { return v.equals("2") || v.equals(NetworkRegistry.ABSENT.version()) || v.equals(NetworkRegistry.ACCEPTVANILLA); }
+    public static final PayloadGroup CHANNEL = new PayloadGroup(ResourceLocation.fromNamespaceAndPath("polishedminecolonies", "optimizer"), "2");
+    
     private static final Map<IColony, Long> LAST_USE = new WeakHashMap<>();
     public static Consumer<Result> clientReceiver = result -> { };
     public enum Mode { HOMES, JOBS, ALL }
     public record Run(BlockPos pos, Mode mode) { }
     public record Result(BlockPos pos, String message) { }
     public static void register() {
-        CHANNEL.messageBuilder(Run.class, 0, NetworkDirection.PLAY_TO_SERVER)
+        CHANNEL.messageBuilder(Run.class, 0, PayloadGroup.Flow.SERVER)
             .encoder((m, b) -> { b.writeBlockPos(m.pos()); b.writeEnum(m.mode()); })
             .decoder(b -> new Run(b.readBlockPos(), b.readEnum(Mode.class)))
             .consumerMainThread((m, ctx) -> {
-                var player = ctx.get().getSender();
+                var player = (ctx.player() instanceof net.minecraft.server.level.ServerPlayer sender ? sender : null);
                 if (player == null) return;
                 String message = "You cannot optimize this colony from here.";
                 if (player.isAlive() && player.blockPosition().distSqr(m.pos()) <= 64 * 64
@@ -49,9 +49,9 @@ public final class OptimizerNetwork {
                         }
                     }
                 }
-                CHANNEL.send(PacketDistributor.PLAYER.with(() -> player), new Result(m.pos(), message));
+                CHANNEL.send(player, new Result(m.pos(), message));
             }).add();
-        CHANNEL.messageBuilder(Result.class, 1, NetworkDirection.PLAY_TO_CLIENT)
+        CHANNEL.messageBuilder(Result.class, 1, PayloadGroup.Flow.CLIENT)
             .encoder((m, b) -> { b.writeBlockPos(m.pos()); b.writeUtf(m.message(), 1024); })
             .decoder(b -> new Result(b.readBlockPos(), b.readUtf(1024)))
             .consumerMainThread((m, ctx) -> clientReceiver.accept(m)).add();

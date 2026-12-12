@@ -18,8 +18,8 @@ import com.minecolonies.api.entity.ai.statemachine.states.*;
 import com.minecolonies.api.util.InventoryUtils;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.item.ItemStack;
-import net.minecraftforge.items.IItemHandler;
-import net.minecraftforge.common.capabilities.ICapabilityProvider;
+import net.neoforged.neoforge.items.IItemHandler;
+import com.minecolonies.api.util.IItemHandlerCapProvider;
 import java.util.function.Predicate;
 
 @Mixin(value = EntityAIWorkComposter.class, remap = false)
@@ -30,15 +30,15 @@ public abstract class ComposterAiMixin extends AbstractEntityAIInteract<JobCompo
         return stack -> original.test(stack) && cache.computeIfAbsent(new com.minecolonies.api.crafting.ItemStorage(stack),
             key -> ComposterRequests.mayConsume(building, stack));
     }
-    @Redirect(method = "getMaterials", at = @At(value = "INVOKE", target = "Lcom/minecolonies/api/util/InventoryUtils;hasItemInProvider(Lnet/minecraftforge/common/capabilities/ICapabilityProvider;Ljava/util/function/Predicate;)Z"))
-    private boolean beauty$hasAllowed(ICapabilityProvider provider, Predicate<ItemStack> predicate) {
+    @Redirect(method = "getMaterials", at = @At(value = "INVOKE", target = "Lcom/minecolonies/api/util/InventoryUtils;hasItemInProvider(Lcom/minecolonies/api/util/IItemHandlerCapProvider;Ljava/util/function/Predicate;)Z"))
+    private boolean beauty$hasAllowed(IItemHandlerCapProvider provider, Predicate<ItemStack> predicate) {
         return InventoryUtils.hasItemInProvider(provider, beauty$allowed(predicate));
     }
-    @Redirect(method = "getMaterials", at = @At(value = "INVOKE", target = "Lcom/minecolonies/api/util/InventoryUtils;findFirstSlotInProviderNotEmptyWith(Lnet/minecraftforge/common/capabilities/ICapabilityProvider;Ljava/util/function/Predicate;)I"))
-    private int beauty$buildingSlot(ICapabilityProvider provider, Predicate<ItemStack> predicate) {
+    @Redirect(method = "getMaterials", at = @At(value = "INVOKE", target = "Lcom/minecolonies/api/util/InventoryUtils;findFirstSlotInProviderNotEmptyWith(Lcom/minecolonies/api/util/IItemHandlerCapProvider;Ljava/util/function/Predicate;)I"))
+    private int beauty$buildingSlot(IItemHandlerCapProvider provider, Predicate<ItemStack> predicate) {
         return InventoryUtils.findFirstSlotInProviderNotEmptyWith(provider, beauty$allowed(predicate));
     }
-    @Redirect(method = {"getMaterials", "fillBarrels"}, at = @At(value = "INVOKE", target = "Lcom/minecolonies/api/util/InventoryUtils;findFirstSlotInItemHandlerWith(Lnet/minecraftforge/items/IItemHandler;Ljava/util/function/Predicate;)I"), require = 2)
+    @Redirect(method = {"getMaterials", "fillBarrels"}, at = @At(value = "INVOKE", target = "Lcom/minecolonies/api/util/InventoryUtils;findFirstSlotInItemHandlerWith(Lnet/neoforged/neoforge/items/IItemHandler;Ljava/util/function/Predicate;)I"), require = 2)
     private int beauty$workerSlot(IItemHandler inventory, Predicate<ItemStack> predicate) {
         return InventoryUtils.findFirstSlotInItemHandlerWith(inventory, beauty$allowed(predicate));
     }

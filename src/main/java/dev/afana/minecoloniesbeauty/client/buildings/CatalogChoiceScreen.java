@@ -28,7 +28,7 @@ final class CatalogChoiceScreen extends Screen {
     }
     private List<Integer> matching(){return IntStream.range(0,values.size()).filter(i->values.get(i).toLowerCase(java.util.Locale.ROOT).contains(query.toLowerCase(java.util.Locale.ROOT))).boxed().toList();}
     @Override public void render(GuiGraphics g,int mx,int my,float partial){
-        renderBackground(g);g.drawCenteredString(font,title,width/2,14,0xFFFFFF);
+        renderBackground(g,mx,my,partial);g.drawCenteredString(font,title,width/2,14,0xFFFFFF);
         var list=matching();int rows=Math.max(1,(height-92)/22);offset=Math.min(offset,Math.max(0,list.size()-rows));
         for(int i=0;i<rows&&offset+i<list.size();i++) {int y=60+i*22;
             g.fill(30,y,width-30,y+20,mx>=30&&mx<width-30&&my>=y&&my<y+20?0xFFB4A075:0xFF74654B);
@@ -45,7 +45,7 @@ final class CatalogChoiceScreen extends Screen {
             int selection=list.get(offset+row);minecraft.setScreen(parent);choose.accept(selection);return true;
         }return false;
     }
-    @Override public boolean mouseScrolled(double x,double y,double delta){offset=Math.max(0,offset-(int)(delta*3));return true;}
+    @Override public boolean mouseScrolled(double x,double y,double horizontal,double delta){offset=Math.max(0,offset-(int)(delta*3));return true;}
     @Override public boolean keyPressed(int key,int scan,int mods){if(key==256){onClose();return true;}return super.keyPressed(key,scan,mods);}
     @Override public void onClose(){minecraft.setScreen(parent);}
     @Override public boolean isPauseScreen(){return false;}

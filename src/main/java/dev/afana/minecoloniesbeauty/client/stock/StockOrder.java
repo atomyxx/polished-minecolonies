@@ -8,7 +8,7 @@ import net.minecraft.world.level.storage.LevelResource;
 import java.util.*;
 
 final class StockOrder {
-    static String key(ItemStack stack) { return hash(stack.copyWithCount(1).save(new net.minecraft.nbt.CompoundTag()).toString()); }
+    static String key(ItemStack stack) { return hash(stack.copyWithCount(1).save(net.minecraft.client.Minecraft.getInstance().level.registryAccess()).toString()); }
     static String context(IMinimumStockModuleView module) {
         var mc = Minecraft.getInstance();
         String world = mc.getSingleplayerServer() != null ? mc.getSingleplayerServer().getWorldPath(LevelResource.ROOT).toString()

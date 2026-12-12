@@ -1,23 +1,23 @@
 package dev.afana.minecoloniesbeauty;
 
-import net.minecraftforge.common.ForgeConfigSpec;
+import net.neoforged.neoforge.common.ModConfigSpec;
 
 public final class ServerConfig {
-    public static final ForgeConfigSpec SPEC;
-    public static final ForgeConfigSpec.BooleanValue RECIPE_REORDER;
-    public static final ForgeConfigSpec.BooleanValue STUDENT_PROGRESS;
-    public static final ForgeConfigSpec.BooleanValue TAVERN_GUEST_SYNC;
-    public static final ForgeConfigSpec.BooleanValue HERDER_GATE_PASSAGE;
-    public static final ForgeConfigSpec.BooleanValue MINE_GUARD_FIRE_RESISTANCE;
-    public static final ForgeConfigSpec.BooleanValue COLONY_MAP_TELEPORT;
-    public static final ForgeConfigSpec.BooleanValue DEATH_LOCATIONS;
-    public static final ForgeConfigSpec.BooleanValue CITIZEN_HISTORY;
-    public static final ForgeConfigSpec.BooleanValue TOWNHALL_OPTIMIZER;
-    public static final ForgeConfigSpec.BooleanValue COMPOSTER_STOCK;
-    public static final ForgeConfigSpec.BooleanValue CRUSHER_PROCESSING;
-    public static final ForgeConfigSpec.BooleanValue WAREHOUSE_INVENTORY;
+    public static final ModConfigSpec SPEC;
+    public static final ModConfigSpec.BooleanValue RECIPE_REORDER;
+    public static final ModConfigSpec.BooleanValue STUDENT_PROGRESS;
+    public static final ModConfigSpec.BooleanValue TAVERN_GUEST_SYNC;
+    public static final ModConfigSpec.BooleanValue HERDER_GATE_PASSAGE;
+    public static final ModConfigSpec.BooleanValue MINE_GUARD_FIRE_RESISTANCE;
+    public static final ModConfigSpec.BooleanValue COLONY_MAP_TELEPORT;
+    public static final ModConfigSpec.BooleanValue DEATH_LOCATIONS;
+    public static final ModConfigSpec.BooleanValue CITIZEN_HISTORY;
+    public static final ModConfigSpec.BooleanValue TOWNHALL_OPTIMIZER;
+    public static final ModConfigSpec.BooleanValue COMPOSTER_STOCK;
+    public static final ModConfigSpec.BooleanValue CRUSHER_PROCESSING;
+    public static final ModConfigSpec.BooleanValue WAREHOUSE_INVENTORY;
     static {
-        var builder = new ForgeConfigSpec.Builder();
+        var builder = new ModConfigSpec.Builder();
         RECIPE_REORDER = builder.comment("Allow addon recipe reordering. Disabling preserves existing recipe order and native recipe controls.",
             "Server setting independent of the client recipeReorder switch. Edit while the server/world is stopped.")
             .define("blocks.recipeReorder", true);

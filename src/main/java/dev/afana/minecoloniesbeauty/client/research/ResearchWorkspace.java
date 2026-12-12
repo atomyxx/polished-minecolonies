@@ -101,7 +101,7 @@ public final class ResearchWorkspace extends WindowResearchTree {
         setSize(screenWidth, screenHeight);
         for (Pane pane : chrome) removeChild(pane);
         chrome.clear();
-        Image paper = new Image(); paper.setImage(new ResourceLocation("minecolonies", "textures/gui/builderhut/builder_paper_wide.png"), false);
+        Image paper = new Image(); paper.setImage(ResourceLocation.fromNamespaceAndPath("minecolonies", "textures/gui/builderhut/builder_paper_wide.png"), false);
         paper.setSize(screenWidth, screenHeight); paper.disable(); addChild(paper, 0); chrome.add(paper);
         int insetX = Math.max(14, (int) Math.ceil(screenWidth * 0.045));
         int insetY = Math.max(10, (int) Math.ceil(screenHeight * 0.04));
@@ -173,7 +173,7 @@ public final class ResearchWorkspace extends WindowResearchTree {
             }
         };
         button.setPosition(x, y); button.setSize(w, h);
-        button.setImage(new ResourceLocation("minecolonies", "textures/gui/builderhut/builder_button_medium.png"), false);
+        button.setImage(ResourceLocation.fromNamespaceAndPath("minecolonies", "textures/gui/builderhut/builder_button_medium.png"));
         button.setTextOffset(2, 1); button.setTextRenderBox(w - 4, h - 2);
         button.setText(Component.literal(label)); button.setTextScale(0.8); button.setTextColor(0x3A2D1D);
         button.setHandler(ignored -> action.run()); addChild(button); chrome.add(button); return button;
