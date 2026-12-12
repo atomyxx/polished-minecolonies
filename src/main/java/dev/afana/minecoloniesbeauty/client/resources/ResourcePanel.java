@@ -56,7 +56,7 @@ public final class ResourcePanel {
         refreshFilter();
     }
     public void tick() {
-        
+
         refreshFilter();
     }
     private void refreshFilter() {

@@ -26,13 +26,13 @@ See the [feature guide](https://github.com/atomyxx/polished-minecolonies/wiki/Fe
 
 **Minecraft 1.20.1** — Use Forge **47.4.0 or newer**. We recommend MineColonies **1.20.1-1.1.1318**, Structurize **1.0.826** and the other mods required by MineColonies. Forge accepts MineColonies versions from **1.20.1-1.1.1318** through **1.20.1-1.1.1330-snapshot** for this addon.
 
-**Minecraft 1.21.1** — A separate port is planned. Installation instructions will follow once its dependencies have been tested.
+**Minecraft 1.21.1** — This development build targets NeoForge **21.1.268**, MineColonies **1.1.1420-1.21.1** and Structurize **1.0.840-1.21.1**. Use Java 21 and install the dependencies required by MineColonies.
 
 Put one addon JAR in `mods/`. For the full feature set, install matching versions on the server and clients. Replace the previous JAR rather than keeping two versions installed. Back up your world before updating.
 
 Optional integrations:
 
-- **JEI 15.56.0.205** for recipe autofill.
+- **JEI** for recipe autofill.
 - **Simple Storage Network 1.13.2**, with its own dependencies, for Warehouse inventory access.
 
 MineColonies Compatibility and Tweaks are not required. See [installation](https://github.com/atomyxx/polished-minecolonies/wiki/Installation), [compatibility](https://github.com/atomyxx/polished-minecolonies/wiki/Compatibility) and [known limitations](https://github.com/atomyxx/polished-minecolonies/wiki/Known-Issues).
@@ -47,12 +47,12 @@ See the [configuration guide](https://github.com/atomyxx/polished-minecolonies/w
 
 ## Build
 
-Install Java 17, then run `./gradlew.bat build` on Windows or `bash ./gradlew build` on Linux/macOS. The first build downloads the pinned dependencies; no local mod JARs are needed.
+Install Java 21, then run `./gradlew.bat build` on Windows or `bash ./gradlew build` on Linux/macOS. The first build downloads the pinned dependencies; no local mod JARs are needed.
 
 Outputs:
 
-- `build/libs/polished-minecolonies-0.1.0-mc1.20.1-forge.jar`
-- `build/distributions/polished-minecolonies-0.1.0-mc1.20.1-forge-source.zip`
+- `build/libs/polished-minecolonies-0.1.0-mc1.21.1-neoforge.jar`
+- `build/distributions/polished-minecolonies-0.1.0-mc1.21.1-neoforge-source.zip`
 
 The source archive contains code, resources, tests, build scripts and required licenses. See [build instructions](docs/development/BUILD.md) and [contributing](CONTRIBUTING.md).
 

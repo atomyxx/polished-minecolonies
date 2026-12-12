@@ -18,7 +18,7 @@ class IdentityContractTest {
                 new ClassReader(jar.getInputStream(entry)).accept(node, ClassReader.SKIP_CODE);
                 if (node.visibleAnnotations == null) continue;
                 for (var annotation : node.visibleAnnotations) {
-                    if (!annotation.desc.equals("Lnet/minecraftforge/fml/common/Mod$EventBusSubscriber;")) continue;
+                    if (!annotation.desc.equals("Lnet/neoforged/fml/common/EventBusSubscriber;")) continue;
                     int index = annotation.values.indexOf("modid");
                     assertTrue(index >= 0, entry.getName());
                     assertEquals("polishedminecolonies", annotation.values.get(index + 1), entry.getName());
@@ -33,7 +33,7 @@ class IdentityContractTest {
         try (var jar = new ZipFile(System.getProperty("addonJar"))) {
             assertNotNull(jar.getEntry("assets/polishedminecolonies/gui/composter.xml"));
             assertNotNull(jar.getEntry("assets/polishedminecolonies/wiki/NOTICE.txt"));
-            assertNotNull(jar.getEntry("data/polishedminecolonies/recipes/colony_map_2.json"));
+            assertNotNull(jar.getEntry("data/polishedminecolonies/recipe/colony_map_2.json"));
             assertFalse(jar.stream().anyMatch(e -> e.getName().startsWith("assets/minecoloniesbeauty/")
                 || e.getName().startsWith("data/minecoloniesbeauty/")));
             for (String[] spec : new String[][]{

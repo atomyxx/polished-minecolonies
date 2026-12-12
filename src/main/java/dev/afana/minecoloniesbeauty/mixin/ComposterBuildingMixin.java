@@ -18,14 +18,14 @@ import java.util.Map;
 public abstract class ComposterBuildingMixin implements ComposterStock {
     @Unique private final Map<String, Integer> beauty$stock = new HashMap<>();
     @Override public Map<String, Integer> beautyStock() { return beauty$stock; }
-    @Inject(method = "serializeNBT()Lnet/minecraft/nbt/CompoundTag;", at = @At("RETURN"))
+    @Inject(method = "serializeNBT(Lnet/minecraft/core/HolderLookup$Provider;)Lnet/minecraft/nbt/CompoundTag;", at = @At("RETURN"))
     private void beauty$save(CallbackInfoReturnable<CompoundTag> callback) {
         CompoundTag values = new CompoundTag();
         beauty$stock.forEach(values::putInt);
         callback.getReturnValue().put("minecoloniesbeauty_stock", values);
     }
-    @Inject(method = "deserializeNBT(Lnet/minecraft/nbt/CompoundTag;)V", at = @At("RETURN"))
-    private void beauty$load(CompoundTag tag, CallbackInfo callback) {
+    @Inject(method = "deserializeNBT(Lnet/minecraft/core/HolderLookup$Provider;Lnet/minecraft/nbt/CompoundTag;)V", at = @At("RETURN"))
+    private void beauty$load(net.minecraft.core.HolderLookup.Provider registries, CompoundTag tag, CallbackInfo callback) {
         beauty$stock.clear();
         CompoundTag values = tag.getCompound("minecoloniesbeauty_stock");
         for (String key : values.getAllKeys()) {

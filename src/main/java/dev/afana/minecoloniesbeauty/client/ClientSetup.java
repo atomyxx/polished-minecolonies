@@ -28,7 +28,7 @@ public final class ClientSetup {
             dev.afana.minecoloniesbeauty.client.crusher.CrusherWindow::receive;
         dev.afana.minecoloniesbeauty.composter.ComposterNetwork.clientReceiver =
             dev.afana.minecoloniesbeauty.client.composter.ComposterWindow::receive;
-        
+
         ModLoadingContext.get().registerExtensionPoint(IConfigScreenFactory.class,
             () -> (container, parent) -> new BeautyConfigScreen(parent));
     }

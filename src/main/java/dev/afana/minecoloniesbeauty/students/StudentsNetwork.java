@@ -27,7 +27,7 @@ public final class StudentsNetwork {
     public record Snapshot(BlockPos pos, List<Student> students, String message) { }
     public static Consumer<Snapshot> receiver = s -> { };
     public static final PayloadGroup CHANNEL = new PayloadGroup(ResourceLocation.fromNamespaceAndPath("polishedminecolonies","students"), "2");
-    
+
     public static void register() {
         CHANNEL.messageBuilder(Query.class,0,PayloadGroup.Flow.SERVER)
             .encoder((m,b) -> b.writeBlockPos(m.pos())).decoder(b -> new Query(b.readBlockPos()))

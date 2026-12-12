@@ -81,7 +81,7 @@ public final class ResourceScrollEvents {
     }
     @SubscribeEvent
     public static void tick(net.neoforged.neoforge.client.event.ClientTickEvent.Post event) {
-        
+
         if (pinned != null) {
             if ((!Minecraft.getInstance().isWindowActive() && Minecraft.getInstance().isPaused()) || !update(pinned)) unpin();
             else pinned.tick();

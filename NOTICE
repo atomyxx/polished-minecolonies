@@ -23,7 +23,7 @@ Building introductions are adapted from the official website's source:
 https://github.com/ldtteam/MinecoloniesWiki
 Copyright MineColonies Wiki contributors. GPL-3.0.
 Snapshot retrieved 2026-11-18 from main; the exact commit was not recorded.
-Markdoc macros are expanded and version sections filtered for Minecraft 1.20.1.
+Markdoc macros are expanded and version sections filtered for Minecraft 1.21.1.
 Original sources, license and attribution are retained in
 assets/polishedminecolonies/wiki/{source/,LICENSE.txt,NOTICE.txt} in the JAR,
 under src/main/resources/ in the source archive. The converter and its lookup

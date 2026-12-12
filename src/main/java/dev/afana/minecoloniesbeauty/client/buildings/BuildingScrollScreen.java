@@ -157,7 +157,7 @@ public final class BuildingScrollScreen extends Screen {
             }));
     }
     @Override public void tick() {
-        
+
         if(counting!=null && counting.tick()) {
             materials=counting.items(); materialStatus=counting.skipped()>0 ? "Partial estimate: "+counting.skipped()+" unsupported blocks." : "Full level estimate; site substitutions and entities may differ.";
             counting=null;

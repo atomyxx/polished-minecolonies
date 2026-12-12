@@ -1,6 +1,6 @@
 # Contributing
 
-Use Java 17 and follow the [build instructions](docs/development/BUILD.md). Run `./gradlew clean build` before submitting a change. Do not add dependency JARs or silently replace pinned checksums.
+Use Java 21 and follow the [build instructions](docs/development/BUILD.md). Run `./gradlew clean build` before submitting a change. Do not add dependency JARs or silently replace pinned checksums.
 
 - Keep feature switches independent and enforce server permissions in server handlers.
 - Preserve world data and user settings when a feature is disabled. Do not cancel native or unrelated requests.

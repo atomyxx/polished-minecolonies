@@ -17,7 +17,7 @@ import java.util.function.Consumer;
 
 public final class CrusherNetwork {
     public static final PayloadGroup CHANNEL = new PayloadGroup(ResourceLocation.fromNamespaceAndPath("polishedminecolonies", "crusher"), "1");
-    
+
     public static Consumer<Snapshot> clientReceiver = snapshot -> { };
     // Query = 0, general reserve = 1, enabled = 2, per-recipe reserve = 3.
     public record Edit(BlockPos pos, int operation, String recipe, int value) { }

@@ -7,7 +7,7 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 @Mixin(value=CitizenData.class,remap=false)
 public abstract class CitizenHistoryMixin {
     @Unique private boolean beauty$historyReady;
-    @Inject(method="deserializeNBT(Lnet/minecraft/nbt/CompoundTag;)V",at=@At("HEAD"))
+    @Inject(method="deserializeNBT(Lnet/minecraft/core/HolderLookup$Provider;Lnet/minecraft/nbt/CompoundTag;)V",at=@At("HEAD"))
     private void beauty$loading(CallbackInfo ci) { beauty$historyReady=false; }
     @Inject(method="update",at=@At("TAIL"))
     private void beauty$observe(int tickRate, CallbackInfo ci) {

@@ -32,7 +32,7 @@ public final class MapConversionEvents {
     }
     @SubscribeEvent public static void stopped(ServerStoppedEvent event) { CHUNKS.clear(); lastEnabled=null; }
     @SubscribeEvent public static void availability(net.neoforged.neoforge.event.tick.ServerTickEvent.Post event) {
-        
+
         boolean enabled=ColonyMapItems.enabled();
         if(lastEnabled!=null && lastEnabled==enabled)return;
         lastEnabled=enabled;

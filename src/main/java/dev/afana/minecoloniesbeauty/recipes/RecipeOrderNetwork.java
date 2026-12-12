@@ -16,7 +16,7 @@ public final class RecipeOrderNetwork {
     private static final dev.afana.minecoloniesbeauty.network.RequestCooldown<net.minecraft.server.level.ServerPlayer> MOVES =
         new dev.afana.minecoloniesbeauty.network.RequestCooldown<>(5);
     public static final PayloadGroup CHANNEL = new PayloadGroup(ResourceLocation.fromNamespaceAndPath("polishedminecolonies", "recipe_order"), "1");
-    
+
     public record Move(BlockPos pos, int module, int from, int to, String snapshot, long request) { }
     public record Result(boolean accepted, String message, long request) { }
     public static Consumer<Result> receiver = r -> { };

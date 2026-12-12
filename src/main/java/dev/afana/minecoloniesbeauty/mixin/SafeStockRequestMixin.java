@@ -26,15 +26,15 @@ public abstract class SafeStockRequestMixin implements SafeStockRequest {
         if (beauty$fallback >= 0 && !dev.afana.minecoloniesbeauty.ServerConfig.COMPOSTER_STOCK.get())
             callback.setReturnValue(beauty$fallback);
     }
-    @Inject(method = "serialize(Lcom/minecolonies/api/colony/requestsystem/factory/IFactoryController;Lcom/minecolonies/api/colony/requestsystem/requestable/StackList;)Lnet/minecraft/nbt/CompoundTag;", at = @At("RETURN"))
-    private static void beauty$save(IFactoryController factory, StackList request, CallbackInfoReturnable<CompoundTag> callback) {
+    @Inject(method = "serialize(Lnet/minecraft/core/HolderLookup$Provider;Lcom/minecolonies/api/colony/requestsystem/factory/IFactoryController;Lcom/minecolonies/api/colony/requestsystem/requestable/StackList;)Lnet/minecraft/nbt/CompoundTag;", at = @At("RETURN"))
+    private static void beauty$save(net.minecraft.core.HolderLookup.Provider registries, IFactoryController factory, StackList request, CallbackInfoReturnable<CompoundTag> callback) {
         int fallback = ((SafeStockRequest) request).beautyFallback();
         if (fallback < 0) return;
         int storedOverride = ((SafeStockRequestMixin) (Object) request).leftOver;
         dev.afana.minecoloniesbeauty.composter.StockSaveFormat.write(callback.getReturnValue(), fallback, storedOverride);
     }
-    @Inject(method = "deserialize(Lcom/minecolonies/api/colony/requestsystem/factory/IFactoryController;Lnet/minecraft/nbt/CompoundTag;)Lcom/minecolonies/api/colony/requestsystem/requestable/StackList;", at = @At("RETURN"))
-    private static void beauty$load(IFactoryController factory, CompoundTag tag, CallbackInfoReturnable<StackList> callback) {
+    @Inject(method = "deserialize(Lnet/minecraft/core/HolderLookup$Provider;Lcom/minecolonies/api/colony/requestsystem/factory/IFactoryController;Lnet/minecraft/nbt/CompoundTag;)Lcom/minecolonies/api/colony/requestsystem/requestable/StackList;", at = @At("RETURN"))
+    private static void beauty$load(net.minecraft.core.HolderLookup.Provider registries, IFactoryController factory, CompoundTag tag, CallbackInfoReturnable<StackList> callback) {
         int override = dev.afana.minecoloniesbeauty.composter.StockSaveFormat.readOverride(tag);
         if (override < 0) return;
         var request = (SafeStockRequestMixin) (Object) callback.getReturnValue();

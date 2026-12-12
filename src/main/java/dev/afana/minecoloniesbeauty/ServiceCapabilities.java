@@ -20,7 +20,7 @@ public final class ServiceCapabilities {
     private static int ticks;
     public static final PayloadGroup CHANNEL = new PayloadGroup(ResourceLocation.fromNamespaceAndPath(BeautyAddon.MOD_ID, "services"), "1");
 
-    
+
 
     public static void register() {
         CHANNEL.messageBuilder(Snapshot.class, 0, PayloadGroup.Flow.CLIENT)

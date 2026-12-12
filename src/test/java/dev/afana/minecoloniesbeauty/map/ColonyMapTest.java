@@ -25,7 +25,7 @@ class ColonyMapTest {
         assertTrue(offsets.indexOf(new LandingOffsets.Offset(1,0,0))<offsets.indexOf(new LandingOffsets.Offset(0,8,0)));
     }
     @Test void recipeMatchesTheRequestedNineSlots()throws Exception{
-        var json=JsonParser.parseString(Files.readString(Path.of("src/main/resources/data/polishedminecolonies/recipes/colony_map_2.json"))).getAsJsonObject();
+        var json=JsonParser.parseString(Files.readString(Path.of("src/main/resources/data/polishedminecolonies/recipe/colony_map_2.json"))).getAsJsonObject();
         assertEquals("DBD",json.getAsJsonArray("pattern").get(0).getAsString());assertEquals("DMD",json.getAsJsonArray("pattern").get(1).getAsString());assertEquals("DTD",json.getAsJsonArray("pattern").get(2).getAsString());
         var key=json.getAsJsonObject("key");assertEquals("structurize:sceptergold",key.getAsJsonObject("B").get("item").getAsString());assertEquals("minecolonies:colonymap",key.getAsJsonObject("M").get("item").getAsString());assertEquals("minecolonies:ancienttome",key.getAsJsonObject("T").get("item").getAsString());assertEquals("minecraft:diamond",key.getAsJsonObject("D").get("item").getAsString());
     }

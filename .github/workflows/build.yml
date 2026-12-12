@@ -1,4 +1,4 @@
-name: Build 1.20.1
+name: Build 1.21.1
 on: [push, pull_request, workflow_dispatch]
 permissions:
   contents: read
@@ -10,6 +10,6 @@ jobs:
       - uses: actions/setup-java@v4
         with:
           distribution: temurin
-          java-version: '17'
+          java-version: '21'
       - name: Build and verify pinned mod artifacts
         run: bash ./gradlew clean build --no-daemon --console=plain

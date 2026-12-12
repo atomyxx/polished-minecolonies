@@ -14,10 +14,10 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
 public abstract class CrusherBuildingMixin implements CrusherAccess {
     @Unique private final CrusherPolicy beauty$crusher = new CrusherPolicy();
     @Override public CrusherPolicy beautyCrusher() { return beauty$crusher; }
-    @Inject(method = "serializeNBT()Lnet/minecraft/nbt/CompoundTag;", at = @At("RETURN"))
+    @Inject(method = "serializeNBT(Lnet/minecraft/core/HolderLookup$Provider;)Lnet/minecraft/nbt/CompoundTag;", at = @At("RETURN"))
     private void beauty$save(CallbackInfoReturnable<CompoundTag> callback) {
         callback.getReturnValue().put("minecoloniesbeauty_crusher", beauty$crusher.save());
     }
-    @Inject(method = "deserializeNBT(Lnet/minecraft/nbt/CompoundTag;)V", at = @At("RETURN"))
-    private void beauty$load(CompoundTag tag, CallbackInfo callback) { beauty$crusher.load(tag.getCompound("minecoloniesbeauty_crusher")); }
+    @Inject(method = "deserializeNBT(Lnet/minecraft/core/HolderLookup$Provider;Lnet/minecraft/nbt/CompoundTag;)V", at = @At("RETURN"))
+    private void beauty$load(net.minecraft.core.HolderLookup.Provider registries, CompoundTag tag, CallbackInfo callback) { beauty$crusher.load(tag.getCompound("minecoloniesbeauty_crusher")); }
 }

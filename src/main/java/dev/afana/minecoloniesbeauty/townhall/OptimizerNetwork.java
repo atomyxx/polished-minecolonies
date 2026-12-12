@@ -16,7 +16,7 @@ import java.util.function.Consumer;
 
 public final class OptimizerNetwork {
     public static final PayloadGroup CHANNEL = new PayloadGroup(ResourceLocation.fromNamespaceAndPath("polishedminecolonies", "optimizer"), "2");
-    
+
     private static final Map<IColony, Long> LAST_USE = new WeakHashMap<>();
     public static Consumer<Result> clientReceiver = result -> { };
     public enum Mode { HOMES, JOBS, ALL }

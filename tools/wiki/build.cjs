@@ -15,7 +15,7 @@ const human=s=>s.split('/').pop().replaceAll('_',' ').replace(/\b\w/g,c=>c.toUpp
 const num=s=>s.split('.').map(Number).reduce((v,n,i)=>v+n*[10000,100,1][i],0);
 const out={};for(const[id,e]of Object.entries(data)){
  let text=e.raw.replace(/^---[\s\S]*?---\s*/,'').split(/^## Interface\b/m)[0];
- text=text.replace(/{% version range="([^"]+)"[^%]*%}([\s\S]*?){% \/version %}/g,(_,range,body)=>{const[a,z]=range.split('--');return (range.includes('--')?(!a||num(a)<=12001)&&(!z||num(z)>=12001):num(a)===12001)?body:'';});
+ text=text.replace(/{% version range="([^"]+)"[^%]*%}([\s\S]*?){% \/version %}/g,(_,range,body)=>{const[a,z]=range.split('--');return (range.includes('--')?(!a||num(a)<=12101)&&(!z||num(z)>=12101):num(a)===12101)?body:'';});
  text=text.replace(/{%\s*(\w+)\s*([^%]*?)\/%}/g,(_,type,args)=>{const name=args.match(/name="([^"]+)"/)?.[1],plural=args.includes('plural=true');
  if(type==='building'||type==='worker'){const key=name||(type==='building'?id:e.worker),x=(type==='building'?data:workers)[key];return x?(plural?x.plural:x.name):human(key||'worker');}
  if(type==='meta')return '7 blocks wide, 7 blocks long and 2 blocks deep';

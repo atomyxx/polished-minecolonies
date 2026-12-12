@@ -12,7 +12,7 @@ public final class HistoryNetwork {
     public record Snapshot(int colony,int citizen,int day,int started,int page,int pages,String message,List<HistoryTimeline.Entry> entries) { }
     public static Consumer<Snapshot> receiver=s->{};
     public static final PayloadGroup CHANNEL = new PayloadGroup(ResourceLocation.fromNamespaceAndPath("polishedminecolonies","history"), "1");
-    
+
     private static final dev.afana.minecoloniesbeauty.network.RequestCooldown<net.minecraft.server.level.ServerPlayer> QUERIES =
         new dev.afana.minecoloniesbeauty.network.RequestCooldown<>(5);
     public static void register(){

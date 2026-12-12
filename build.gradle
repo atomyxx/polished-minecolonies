@@ -7,16 +7,6 @@ version = '0.1.0'
 group = 'dev.afana.minecoloniesbeauty'
 base { archivesName = 'polished-minecolonies' }
 java.toolchain.languageVersion = JavaLanguageVersion.of(21)
-sourceSets {
-    loginProbe {
-        compileClasspath = sourceSets.main.compileClasspath
-        runtimeClasspath = output + (sourceSets.main.runtimeClasspath - sourceSets.main.output)
-    }
-    runtimeTest {
-        compileClasspath = sourceSets.main.output + sourceSets.main.compileClasspath
-        runtimeClasspath = output + sourceSets.main.output + sourceSets.main.runtimeClasspath
-    }
-}
 neoForge {
     version = '21.1.268'
     mods { polishedminecolonies { sourceSet sourceSets.main } }
@@ -29,13 +19,13 @@ repositories {
 def modsLock = new groovy.json.JsonSlurper().parse(file('gradle/baseline-mods.json'))
 def verifyMods = tasks.register('verifyBaselineMods')
 modsLock.each { id, spec ->
-    def artifact = layout.buildDirectory.file("dependencies/$spec.path")
+    def artifact = layout.projectDirectory.file(".gradle/dependencies/$spec.path")
     def fetch = tasks.register("fetch_$id") {
         inputs.properties(spec)
         outputs.file(artifact)
         outputs.upToDateWhen { false }
         doLast {
-            def target = artifact.get().asFile
+            def target = artifact.asFile
             target.parentFile.mkdirs()
             if (!target.exists()) {
                 if (gradle.startParameter.offline) throw new GradleException("Missing offline dependency $id")
@@ -50,7 +40,7 @@ modsLock.each { id, spec ->
     }
     verifyMods.configure { dependsOn fetch }
     dependencies.add(id == 'ssn' ? 'compileOnly' : 'implementation', files(artifact).builtBy(fetch))
-    tasks.named('test') { systemProperty id + 'Jar', artifact.get().asFile.absolutePath }
+    tasks.named('test') { systemProperty id + 'Jar', artifact.asFile.absolutePath }
 }
 dependencies {
     compileOnly 'mezz.jei:jei-1.21.1-neoforge:19.19.6.235'
@@ -100,18 +90,6 @@ processResources {
 tasks.withType(AbstractArchiveTask).configureEach {
     preserveFileTimestamps = false
     reproducibleFileOrder = true
-}
-
-// Separate local runtime fixture; never included in the public artifact or normal build.
-if (project.hasProperty('migrationProbe')) {
-    tasks.register('migrationProbeJar', Jar) {
-        dependsOn tasks.named('runtimeTestClasses')
-        archiveBaseName = 'local-migration-probe'
-        destinationDirectory = layout.buildDirectory.dir('runtime-probes')
-        from sourceSets.runtimeTest.output
-    }
-    reobf { migrationProbeJar {} }
-    tasks.named('migrationProbeJar') { finalizedBy 'reobfMigrationProbeJar' }
 }
 
 sourceSets.test.compileClasspath += sourceSets.main.compileClasspath

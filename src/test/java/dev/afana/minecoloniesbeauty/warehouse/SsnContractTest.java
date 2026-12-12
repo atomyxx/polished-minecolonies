@@ -62,7 +62,7 @@ class SsnContractTest {
                 };
             }
         }, 0);
-        assertEquals(List.of("m_7702_"), lookups);
+        assertEquals(List.of("getBlockEntity"), lookups);
     }
     @Test void nativeRequestsResolveRootFromOpenMenuRatherThanWorldPosition() throws Exception {
         for (String type : List.of("RequestMessage", "InsertMessage")) {

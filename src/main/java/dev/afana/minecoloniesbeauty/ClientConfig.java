@@ -61,7 +61,7 @@ public final class ClientConfig {
             .defineList("minimumStockDisplayOrder", java.util.List.of(), value -> value instanceof String s && s.length() <= 270000);
         builder.push("warehouseInventoryPreferences");
         WAREHOUSE_SORT = builder.comment("Personal SSN sorting mode, shared by warehouse inventory tabs.")
-            .defineInList("sort", "NAME", java.util.List.of("NAME", "AMOUNT", "MOD"));
+            .defineInList("sort", "NAME", java.util.Arrays.asList("NAME", "AMOUNT", "MOD"));
         WAREHOUSE_DOWNWARDS = builder.define("downwards", false);
         WAREHOUSE_JEI_SYNC = builder.define("syncJeiSearch", false);
         WAREHOUSE_AUTO_FOCUS = builder.define("autoFocusSearch", true);

@@ -16,7 +16,7 @@ public final class MapTeleportNetwork {
     public record Result(long token,boolean success,String message){}
     public static Consumer<Result> receiver=r->{};
     public static final PayloadGroup CHANNEL = new PayloadGroup(ResourceLocation.fromNamespaceAndPath("polishedminecolonies","map_teleport"), "1");
-    
+
     private static final Map<ServerPlayer,Long> LAST=new WeakHashMap<>();
     public static void register(){
         CHANNEL.messageBuilder(Request.class,0,PayloadGroup.Flow.SERVER).encoder((r,b)->{b.writeInt(r.colony());b.writeBoolean(r.citizen());b.writeInt(r.citizenId());b.writeBlockPos(r.building());b.writeLong(r.token());})

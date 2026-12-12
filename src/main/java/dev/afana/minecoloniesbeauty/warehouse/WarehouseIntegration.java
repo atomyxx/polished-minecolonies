@@ -22,7 +22,7 @@ public final class WarehouseIntegration {
     public static final java.util.function.Supplier<MenuType<WarehouseEquipmentMenu>> EQUIPMENT = MENUS.register("warehouse_equipment",
         () -> IMenuTypeExtension.create((id, inventory, data) -> new WarehouseEquipmentMenu(id, inventory, data.readBlockPos())));
     public static final PayloadGroup CHANNEL = new PayloadGroup(ResourceLocation.fromNamespaceAndPath(BeautyAddon.MOD_ID, "warehouse"), "3");
-    
+
     public record Configure(BlockPos pos) { }
     public record Open(BlockPos pos) { }
     public record TryOpen(BlockPos pos) { }

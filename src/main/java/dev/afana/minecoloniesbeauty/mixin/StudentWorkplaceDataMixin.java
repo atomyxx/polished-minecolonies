@@ -14,12 +14,12 @@ public abstract class StudentWorkplaceDataMixin implements PreviousWorkplace.Acc
     public void beauty$previousWorkplace(PreviousWorkplace value) {
         beauty$previousWorkplace=value; ((CitizenData)(Object)this).markDirty(0);
     }
-    @Inject(method="serializeNBT()Lnet/minecraft/nbt/CompoundTag;",at=@At("RETURN"))
+    @Inject(method="serializeNBT(Lnet/minecraft/core/HolderLookup$Provider;)Lnet/minecraft/nbt/CompoundTag;",at=@At("RETURN"))
     private void beauty$save(CallbackInfoReturnable<CompoundTag> ci) {
         if(beauty$previousWorkplace!=null)ci.getReturnValue().put("polishedminecolonies_previous_workplace",beauty$previousWorkplace.save());
     }
-    @Inject(method="deserializeNBT(Lnet/minecraft/nbt/CompoundTag;)V",at=@At("RETURN"))
-    private void beauty$load(CompoundTag tag,CallbackInfo ci) {
+    @Inject(method="deserializeNBT(Lnet/minecraft/core/HolderLookup$Provider;Lnet/minecraft/nbt/CompoundTag;)V",at=@At("RETURN"))
+    private void beauty$load(net.minecraft.core.HolderLookup.Provider registries, CompoundTag tag,CallbackInfo ci) {
         beauty$previousWorkplace=PreviousWorkplace.load(tag.getCompound("polishedminecolonies_previous_workplace"));
     }
 }

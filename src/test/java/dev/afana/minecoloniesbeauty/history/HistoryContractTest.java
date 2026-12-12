@@ -18,12 +18,12 @@ class HistoryContractTest {
                 &&call.name.equals("createAndRegisterCivilianData")
                 &&call.owner.equals("com/minecolonies/api/colony/managers/interfaces/ICitizenManager"))));
         var citizen=read("com/minecolonies/core/colony/CitizenData");
-        for(String signature:new String[]{"update(I)V","deserializeNBT(Lnet/minecraft/nbt/CompoundTag;)V","setJob(Lcom/minecolonies/api/colony/jobs/IJob;Z)V","setHomeBuilding(Lcom/minecolonies/api/colony/buildings/IBuilding;)V"})
+        for(String signature:new String[]{"update(I)V","deserializeNBT(Lnet/minecraft/core/HolderLookup$Provider;Lnet/minecraft/nbt/CompoundTag;)V","setJob(Lcom/minecolonies/api/colony/jobs/IJob;Z)V","setHomeBuilding(Lcom/minecolonies/api/colony/buildings/IBuilding;)V"})
             assertTrue(citizen.methods.stream().anyMatch(m->(m.name+m.desc).equals(signature)),signature);
         var disease=read("com/minecolonies/core/entity/citizen/citizenhandlers/CitizenDiseaseHandler");
         for(String name:new String[]{"cure","onCollission","setDisease"})assertTrue(disease.methods.stream().anyMatch(m->m.name.equals(name)));
         assertTrue(disease.fields.stream().anyMatch(f->f.name.equals("citizenData")));
         var events=read("com/minecolonies/core/colony/managers/EventDescriptionManager");
-        assertTrue(events.fields.stream().anyMatch(f->f.name.equals("eventDescs")&&f.desc.equals("Ljava/util/ArrayDeque;")));
+        assertTrue(events.fields.stream().anyMatch(f->f.name.equals("eventDescs")&&f.desc.equals("Ljava/util/LinkedList;")));
     }
 }
