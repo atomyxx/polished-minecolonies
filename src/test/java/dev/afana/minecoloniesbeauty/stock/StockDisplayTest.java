@@ -8,12 +8,18 @@ class StockDisplayTest {
         assertEquals(32,StockDisplay.items(2,16));
         assertEquals(2,StockDisplay.items(2,1));
     }
-    @Test void invalidCountsAndNativeIntegerOverflowAreRejected() {
-        for(String value:List.of("","0","-1","1.5","2147483648","9999999999"))
+    @Test void invalidCountsAreRejected() {
+        for(String value:List.of("","0","-1","1.5","10000000000"))
             assertThrows(IllegalArgumentException.class,()->StockDisplay.parse(value,64));
-        assertEquals(33554431,StockDisplay.parse("33554431",64));
-        assertThrows(IllegalArgumentException.class,()->StockDisplay.parse("33554432",64));
-        assertEquals(Integer.MAX_VALUE,StockDisplay.parse("2147483647",1));
+        assertThrows(IllegalArgumentException.class,()->StockDisplay.parse("1",0));
+    }
+    @Test void editMatchesNativeStackLimit() {
+        for (int size : List.of(1, 16, 64)) {
+            assertEquals(998, StockDisplay.parse("998", size));
+            assertEquals(999, StockDisplay.parse("999", size));
+            assertEquals(999, StockDisplay.parse("1000", size));
+            assertEquals(999, StockDisplay.parse("9999999999", size));
+        }
     }
     @Test void customOrderSurvivesNativeResortingAndHandlesAddRemove() {
         assertEquals(List.of("b","a","c"),StockDisplay.reconcile(List.of("b","a"),List.of("a","c","b")));
