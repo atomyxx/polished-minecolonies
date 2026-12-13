@@ -2,7 +2,7 @@
 
 **THIS PROJECT IS NOT AFFILIATED WITH OR ENDORSED BY THE MINECOLONIES TEAM.**
 
-Polished MineColonies is an unofficial addon for MineColonies. It makes colony menus easier to read and adds new ways to manage citizens, buildings and supplies.
+Polished MineColonies is an unofficial addon that expands existing MineColonies menus with more detailed information, additional controls and new ways to manage citizens, buildings and resources.
 
 ## Features
 
