@@ -53,7 +53,7 @@ class ReleaseBoundaryTest {
             assertTrue(metadata.contains("version=\""+System.getProperty("addonVersion")+"\""));
             assertFalse(metadata.contains("${modVersion}"));
             assertTrue(metadata.contains("modId=\"polishedminecolonies\""));
-            assertTrue(metadata.contains("versionRange=\"[1.1.1420-1.21.1]\""));
+            assertTrue(metadata.contains("versionRange=\"[1.1.1420-1.21.1,1.1.1445-1.21.1-snapshot]\""));
         }
     }
     private MethodNode hook(String type,String method) throws Exception {

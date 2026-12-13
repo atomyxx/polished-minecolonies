@@ -17,6 +17,9 @@ repositories {
     mavenCentral()
 }
 def modsLock = new groovy.json.JsonSlurper().parse(file('gradle/baseline-mods.json'))
+if (project.hasProperty('checkBeta')) {
+    modsLock.putAll(new groovy.json.JsonSlurper().parse(file('gradle/compatibility-beta.json')))
+}
 def verifyMods = tasks.register('verifyBaselineMods')
 modsLock.each { id, spec ->
     def artifact = layout.projectDirectory.file(".gradle/dependencies/$spec.path")

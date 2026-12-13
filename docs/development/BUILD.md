@@ -15,6 +15,8 @@ This branch builds against Minecraft 1.21.1, NeoForge 21.1.268 and MineColonies 
 
 ## Checks
 
+Run the same build command with `-PcheckBeta` to test the upper end of the supported MineColonies range. Only MineColonies changes. Its file and checksum are pinned in `gradle/compatibility-beta.json`.
+
 `build` runs unit tests, published-bytecode compatibility checks and packaging checks. These do not replace gameplay testing. Tests and development fixtures are excluded from the addon JAR.
 
 Archive order and timestamps are normalized.

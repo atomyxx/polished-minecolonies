@@ -23,7 +23,7 @@ side="BOTH"
 [[dependencies.polishedminecolonies]]
 modId="minecolonies"
 type="required"
-versionRange="[1.1.1420-1.21.1]"
+versionRange="[1.1.1420-1.21.1,1.1.1445-1.21.1-snapshot]"
 ordering="AFTER"
 side="BOTH"
 [[dependencies.polishedminecolonies]]
