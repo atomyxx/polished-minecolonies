@@ -17,6 +17,9 @@ public final class BuildToolInfo {
         if(!ClientConfig.BUILDING_SCROLL.get() || !(event.getScreen() instanceof BOScreen screen)
             || !(screen.getWindow() instanceof WindowExtendedBuildTool tool) || tool.findPaneByID("beautyBuildingsInfo")!=null)return;
         var button=new ButtonImage();button.setID("beautyBuildingsInfo");button.setPosition(tool.getWidth()-25,5);button.setSize(18,18);
+        button.setTextOffset(0, 0);
+        button.setTextRenderBox(18, 18);
+        button.setTextAlignment(com.ldtteam.blockui.Alignment.MIDDLE);
         button.setText(Component.literal("i"));button.setHandler(b->{
             var blueprint=tool.selectedBlueprint;
             String[] category=BuildToolContextAccessor.beauty$category().split(":");

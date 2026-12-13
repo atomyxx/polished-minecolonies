@@ -20,6 +20,8 @@ final class CatalogChoiceScreen extends Screen {
     private EditBox search;
     CatalogChoiceScreen(Screen parent,String title,List<String> values,IntConsumer choose){super(Component.literal(title));this.parent=parent;this.values=values;this.choose=choose;}
     CatalogChoiceScreen(Screen parent,String title,List<String> values,List<net.minecraft.world.item.ItemStack> icons,IntConsumer choose){this(parent,title,values,choose);this.icons=icons;}
+    // Leave search unfocused until the user clicks it or navigates with Tab.
+    @Override protected void setInitialFocus() { }
     @Override protected void init(){
         search=new EditBox(font,30,32,width-60,20,Component.literal("Search"));search.setValue(query);
         search.setHint(Component.literal("Search").withStyle(s->s.withColor(0x888888)));
@@ -36,7 +38,7 @@ final class CatalogChoiceScreen extends Screen {
             if(!icons.isEmpty()){g.renderItem(icons.get(list.get(offset+i)),36,y+2);textX=56;}
             g.drawString(font,font.plainSubstrByWidth(values.get(list.get(offset+i)),width-textX-36),textX,y+6,0xFFFFFF,false);
         }
-        g.drawString(font,list.size()+" results",30,height-20,0xAAAAAA,false);super.render(g,mx,my,partial);
+        g.drawString(font,list.size()+" results",30,height-20,0xAAAAAA,false);for (var widget : renderables) widget.render(g,mx,my,partial);
     }
     @Override public boolean mouseClicked(double x,double y,int button){
         if(super.mouseClicked(x,y,button))return true;

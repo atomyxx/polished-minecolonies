@@ -49,6 +49,9 @@ public final class RecipeMoveWindow {
         var button = row.findPaneOfTypeByID("beautyMove", ButtonImage.class);
         if (button == null) {
             button = new ButtonImage(); button.setID("beautyMove"); button.setPosition(1, 12); button.setSize(16, 24);
+            button.setTextOffset(0, 0);
+            button.setTextRenderBox(16, 24);
+            button.setTextAlignment(com.ldtteam.blockui.Alignment.MIDDLE);
             button.setText(Component.literal("=")); ((View)row).addChild(button);
             PaneBuilders.tooltipBuilder().hoverPane(button).append(Component.literal("Drag to reorder. Esc cancels.")).build();
         }

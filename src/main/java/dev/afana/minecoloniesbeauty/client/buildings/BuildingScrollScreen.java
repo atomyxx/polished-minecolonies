@@ -55,6 +55,8 @@ public final class BuildingScrollScreen extends Screen {
         if(block!=null)selected=catalog.buildings.stream().filter(b->b.getBuildingBlock()==block).findFirst().orElse(null);
         catalog.loadGroups(com.ldtteam.structurize.storage.StructurePacks.getSelectedPack());
     }
+    // Leave search unfocused until the user clicks it or navigates with Tab.
+    @Override protected void setInitialFocus() { }
     @Override protected void init() {
         frameWidth=Math.min(width-64,Math.max(330,width*2/3));frameLeft=(width-frameWidth)/2;
         frameHeight=Math.min(244,height-24);frameTop=(height-frameHeight)/2;
@@ -184,7 +186,7 @@ public final class BuildingScrollScreen extends Screen {
             String[] names={"Craft","Worker recipes","Research","Materials","Info"};
             if(page!=3 && page!=4)g.drawString(font,names[page],left,frameTop+49,0x493D29,false);
         }
-        super.render(g,mx,my,partial);
+        for (var widget : renderables) widget.render(g,mx,my,partial);
         if(selected!=null) {
             var icons=List.of(Items.LECTERN,Items.CRAFTING_TABLE,Items.IRON_AXE,Items.BOOK,Items.BRICKS);
             for(int i=0;i<5;i++)g.renderItem(new ItemStack(icons.get(i)),frameLeft-25,frameTop+23+i*30);

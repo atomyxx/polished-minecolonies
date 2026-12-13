@@ -49,7 +49,10 @@ public final class StudentsWindow extends AbstractBuildingWindow<IBuildingView> 
                 card.trainedSkills = trainedSkills;
                 var action = row.findPaneOfTypeByID("action",ButtonImage.class);
                 if (action == null) {
-                    action = new ButtonImage(); action.setID("action"); action.setSize(40,17);
+                    action = new ButtonImage(); action.setID("action"); action.setSize(40, 17);
+                    action.setTextOffset(0, 0);
+                    action.setTextRenderBox(40, 17);
+                    action.setTextAlignment(com.ldtteam.blockui.Alignment.MIDDLE);
                     ((View)row).addChild(action);
                 }
                 action.setPosition(row.getWidth()-42,2);
@@ -74,7 +77,10 @@ public final class StudentsWindow extends AbstractBuildingWindow<IBuildingView> 
                 });
                 var restore = row.findPaneOfTypeByID("returnToWork",ButtonImage.class);
                 if(restore==null) {
-                    restore=new ButtonImage();restore.setID("returnToWork");restore.setSize(88,17);
+                    restore=new ButtonImage();restore.setID("returnToWork");restore.setSize(88, 17);
+                    restore.setTextOffset(0, 0);
+                    restore.setTextRenderBox(88, 17);
+                    restore.setTextAlignment(com.ldtteam.blockui.Alignment.MIDDLE);
                     restore.setText(Component.literal("Return to work"));((View)row).addChild(restore);
                     PaneBuilders.tooltipBuilder().hoverPane(restore).append(Component.literal("Return to the previous workplace if a position is still free.")).build();
                 }

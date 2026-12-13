@@ -118,7 +118,7 @@ public final class BeautyConfigScreen extends Screen {
         graphics.drawCenteredString(font,title,width / 2,Math.max(8,height / 2 - 114),0xFFFFFF);
         graphics.drawCenteredString(font,"Page " + (page + 1) + " / " + ((visible.length + PAGE_SIZE - 1) / PAGE_SIZE),
             width / 2,Math.max(24,height / 2 - 96) + 182,0xAAAAAA);
-        super.render(graphics,mouseX,mouseY,partialTick);
+        for (var widget : renderables) widget.render(graphics,mouseX,mouseY,partialTick);
     }
     @Override public void onClose() { minecraft.setScreen(parent); }
 }

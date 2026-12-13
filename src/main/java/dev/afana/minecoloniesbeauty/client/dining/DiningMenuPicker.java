@@ -41,6 +41,9 @@ public final class DiningMenuPicker extends BOWindow {
         var button = row.findPaneOfTypeByID("beautyDining", ButtonImage.class);
         if (button == null) {
             button = new ButtonImage(); button.setID("beautyDining"); button.setPosition(105, 33); button.setSize(45, 15);
+            button.setTextOffset(0, 0);
+            button.setTextRenderBox(45, 15);
+            button.setTextAlignment(com.ldtteam.blockui.Alignment.MIDDLE);
             button.setText(Component.literal("Menu..."));
             ((View)row).addChild(button);
             PaneBuilders.tooltipBuilder().hoverPane(button).append(Component.literal("Add or remove this dish in a Dining Hall menu.")).build();

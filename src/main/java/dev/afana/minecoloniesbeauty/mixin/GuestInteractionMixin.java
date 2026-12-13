@@ -16,6 +16,15 @@ public abstract class GuestInteractionMixin {
     @Shadow @Final private ICitizenDataView citizen;
     @Shadow @Final private List<IInteractionResponseHandler> interactions;
     @Shadow private int currentInteraction;
+    @ModifyArg(method = "setupInteraction", index = 0, at = @At(value = "INVOKE",
+        target = "Lcom/ldtteam/blockui/controls/ButtonImage;setTextAlignment(Lcom/ldtteam/blockui/Alignment;)V"))
+    private com.ldtteam.blockui.Alignment beauty$centerGuestResponse(com.ldtteam.blockui.Alignment original) {
+        if (ClientConfig.TAVERN_GUESTS.get() && citizen instanceof IVisitorViewData
+            && currentInteraction >= 0 && currentInteraction < interactions.size()
+            && interactions.get(currentInteraction) instanceof RecruitmentInteraction)
+            return com.ldtteam.blockui.Alignment.MIDDLE;
+        return original;
+    }
     @Inject(method = "<init>", at = @At("TAIL"))
     private void beauty$noImplicitStats(ICitizenDataView citizen, CallbackInfo ci) {
         if (ClientConfig.TAVERN_GUESTS.get() && citizen instanceof IVisitorViewData)
