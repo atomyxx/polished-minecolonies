@@ -24,16 +24,16 @@ See the [feature guide](https://github.com/atomyxx/polished-minecolonies/wiki/Fe
 
 ## Installation
 
-**Minecraft 1.20.1** — Use Forge **47.4.0 or newer**. We recommend MineColonies **1.20.1-1.1.1318**, Structurize **1.0.826** and the other mods required by MineColonies. Forge accepts MineColonies versions from **1.20.1-1.1.1318** through **1.20.1-1.1.1330-snapshot** for this addon.
+**Minecraft 1.20.1** — Use Forge **47.4.0 or newer**. We recommend MineColonies **1.20.1-1.1.1318**, Structurize **1.0.826** and the other mods required by MineColonies. The addon accepts MineColonies versions from **1.20.1-1.1.1318** through **1.20.1-1.1.1330-snapshot**.
 
-**Minecraft 1.21.1** — This development build targets NeoForge **21.1.268**, MineColonies **1.1.1420-1.21.1** and Structurize **1.0.840-1.21.1**. Use Java 21 and install the dependencies required by MineColonies.
+**Minecraft 1.21.1** — Use NeoForge **21.1.268 or newer**. We recommend MineColonies **1.1.1420-1.21.1**, Structurize **1.0.840** and the other mods required by MineColonies. The addon currently accepts only this version of MineColonies.
 
-Put one addon JAR in `mods/`. For the full feature set, install matching versions on the server and clients. Replace the previous JAR rather than keeping two versions installed. Back up your world before updating.
+Back up your world before updating. Put the addon JAR for your Minecraft version in `mods/` and remove any older copy. For the full feature set, install matching versions on the server and all clients.
 
-Optional integrations:
+### Optional integrations
 
-- **JEI** for recipe autofill.
-- **Simple Storage Network 1.13.2**, with its own dependencies, for Warehouse inventory access.
+- **JEI** enables recipe autofill. Use **15.56.0.205** or a later 15.x build for Minecraft 1.20.1, or **19.19.6.235** or a later 19.x build for Minecraft 1.21.1.
+- **Simple Storage Network 1.13.2** adds inventory access to the Warehouse. Install its required dependencies as well.
 
 MineColonies Compatibility and Tweaks are not required. See [installation](https://github.com/atomyxx/polished-minecolonies/wiki/Installation), [compatibility](https://github.com/atomyxx/polished-minecolonies/wiki/Compatibility) and [known limitations](https://github.com/atomyxx/polished-minecolonies/wiki/Known-Issues).
 
@@ -47,12 +47,18 @@ See the [configuration guide](https://github.com/atomyxx/polished-minecolonies/w
 
 ## Build
 
-Install Java 21, then run `./gradlew.bat build` on Windows or `bash ./gradlew build` on Linux/macOS. The first build downloads the pinned dependencies; no local mod JARs are needed.
+Choose the branch for your Minecraft version and install the matching JDK. Each branch builds one version of the addon.
 
-Outputs:
+| Minecraft | Branch | JDK | Output JAR |
+| --- | --- | --- | --- |
+| 1.20.1 | [1.20.1](https://github.com/atomyxx/polished-minecolonies/tree/1.20.1) | 17 | `polished-minecolonies-0.1.0-mc1.20.1-forge.jar` |
+| 1.21.1 | [1.21.1](https://github.com/atomyxx/polished-minecolonies/tree/1.21.1) | 21 | `polished-minecolonies-0.1.0-mc1.21.1-neoforge.jar` |
 
-- `build/libs/polished-minecolonies-0.1.0-mc1.21.1-neoforge.jar`
-- `build/distributions/polished-minecolonies-0.1.0-mc1.21.1-neoforge-source.zip`
+The `main` branch also builds Minecraft 1.20.1.
+
+From the repository root, run `.\gradlew.bat build` on Windows or `bash ./gradlew build` on Linux or macOS. Gradle downloads the required dependencies on the first build.
+
+You'll find the addon JAR in `build/libs/` and the matching source archive in `build/distributions/`.
 
 The source archive contains code, resources, tests, build scripts and required licenses. See [build instructions](docs/development/BUILD.md) and [contributing](CONTRIBUTING.md).
 
