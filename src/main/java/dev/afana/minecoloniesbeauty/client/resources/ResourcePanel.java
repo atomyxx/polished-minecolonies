@@ -44,6 +44,7 @@ public final class ResourcePanel {
         paperX = x; paperY = y; paperWidth = width; paperHeight = height;
         int insetX = (int) Math.round(Math.max(9, (int) Math.ceil(width * 0.08)) / 2.0);
         int insetY = (int) Math.round(Math.max(9, (int) Math.ceil(height * 0.035)) / 2.0);
+        if (pinned) insetY += 3;
         this.x = x += insetX; this.y = y += insetY;
         this.width = width -= insetX * 2;
         // The sketch texture includes transparent pixels and a border at the bottom.
