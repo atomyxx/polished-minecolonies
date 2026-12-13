@@ -13,7 +13,6 @@ public final class WarehouseSsnScreen extends ScreenNetworkInventory implements 
     private com.ldtteam.blockui.BOScreen frame;
     private WarehouseInventoryWindow window;
     private final WarehouseSsnMenu warehouse;
-    private int frameMouseX = -1, frameMouseY = -1;
     public WarehouseSsnScreen(com.lothrazar.storagenetwork.block.inventory.ContainerNetworkInventory menu, Inventory inventory, Component title) {
         super(menu, inventory, title); warehouse = (WarehouseSsnMenu) menu;
         setSort(EnumSortType.valueOf(ClientConfig.WAREHOUSE_SORT.get()));
@@ -42,16 +41,10 @@ public final class WarehouseSsnScreen extends ScreenNetworkInventory implements 
         super.init();
     }
     @Override public void renderBackground(GuiGraphics graphics) {
-        if (frame != null) {
-            graphics.flush();
-            WarehouseFramePass.render(frame, graphics, frameMouseX, frameMouseY, 0, false);
-            graphics.flush();
-            com.mojang.blaze3d.systems.RenderSystem.clear(org.lwjgl.opengl.GL11.GL_DEPTH_BUFFER_BIT, net.minecraft.client.Minecraft.ON_OSX);
-        }
-        else super.renderBackground(graphics);
+        // The book is drawn once before SSN renders its slots.
     }
     @Override public void render(GuiGraphics graphics, int mx, int my, float partialTick) {
-        frameMouseX = mx; frameMouseY = my;
+        WarehouseFramePass.background(frame, graphics, mx, my, partialTick);
         super.render(graphics, mx, my, partialTick);
         graphics.flush();
         if (frame != null) {
@@ -64,11 +57,7 @@ public final class WarehouseSsnScreen extends ScreenNetworkInventory implements 
         if (frame != null && (x < leftPos || x >= leftPos + imageWidth || y < topPos || y >= topPos + imageHeight)) {
             boolean handled = frame.mouseClicked(x, y, button);
             if (minecraft.screen != this) {
-                var next = minecraft.screen;
-                double cursorX=minecraft.mouseHandler.xpos(),cursorY=minecraft.mouseHandler.ypos();
-                minecraft.player.closeContainer();
-                minecraft.setScreen(next);
-                org.lwjgl.glfw.GLFW.glfwSetCursorPos(minecraft.getWindow().getWindow(),cursorX,cursorY);
+                WarehouseFramePass.leaveContainer(minecraft, menu);
                 return true;
             }
             if (handled) return true;
@@ -78,5 +67,3 @@ public final class WarehouseSsnScreen extends ScreenNetworkInventory implements 
     @Override public void containerTick() { super.containerTick(); if (frame != null) frame.tick(); }
     @Override public void removed() { if (frame != null) frame.removed(); super.removed(); }
 }
-
-

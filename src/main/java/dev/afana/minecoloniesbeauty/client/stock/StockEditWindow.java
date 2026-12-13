@@ -39,11 +39,14 @@ final class StockEditWindow extends AbstractWindowSkeleton {
     private void updateTotal() {
         try {
             int stacks = StockDisplay.parse(amount.getText(),stackSize);
+            if (Long.parseLong(amount.getText()) > StockDisplay.MAX_STACKS) {
+                amount.setText(Integer.toString(stacks));
+            }
             total.setText(Component.literal(stacks + (stacks == 1 ? " stack = " : " stacks = ") + StockDisplay.items(stacks,stackSize) + " items"));
             amount.setTextColor(0xFFFFFF); save.enable();
         } catch (IllegalArgumentException invalid) {
             amount.setTextColor(0xFF5555); save.disable();
-            total.setText(Component.literal("Enter a whole number from 1 to " + (Integer.MAX_VALUE / stackSize) + "."));
+            total.setText(Component.literal("Enter a whole number from 1 to " + StockDisplay.MAX_STACKS + "."));
         }
     }
 }
