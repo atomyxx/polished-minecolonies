@@ -6,8 +6,10 @@ Polished MineColonies is an unofficial addon for MineColonies. It makes colony m
 
 ## Features
 
+Each feature works independently. You can turn individual features on or off in [Configuration](#configuration).
+
 - Select a citizen's skills to find suitable jobs. Open History to see where they have lived and worked.
-- Pin the Resource Scroll to the side of the screen, search for materials and see what couriers are bringing.
+- Pin the Resource Scroll to the edge of the screen to view and search your building materials while browsing a chest or rack.
 - Drag an item from JEI to fill a recipe. The Alchemist can learn missing brewing steps in one go.
 - Drag recipes to change their order. Edit Minimum Stock in stacks and see the total number of items.
 - Search all research branches from one screen.
@@ -17,6 +19,7 @@ Polished MineColonies is an unofficial addon for MineColonies. It makes colony m
 - Browse Warehouse racks with Simple Storage Network.
 - Set a separate Warehouse reserve for each item the Composter uses.
 - Let the Crusher process several materials without having to switch recipes by hand.
+- Animal herders can walk through closed fence gates at their workplace without opening them.
 - Use the Town Hall to match citizens to jobs or move them closer to work.
 - Enable Colony Map 2 to teleport to buildings and citizens where server rules allow it.
 
@@ -26,7 +29,7 @@ See the [feature guide](https://github.com/atomyxx/polished-minecolonies/wiki/Fe
 
 **Minecraft 1.20.1** — Use Forge **47.4.0 or newer**. We recommend MineColonies **1.20.1-1.1.1318**, Structurize **1.0.826** and the other mods required by MineColonies. The addon accepts MineColonies versions from **1.20.1-1.1.1318** through **1.20.1-1.1.1330-snapshot**.
 
-**Minecraft 1.21.1** — Use NeoForge **21.1.268 or newer**. We recommend MineColonies **1.1.1420-1.21.1**, Structurize **1.0.840** and the other mods required by MineColonies. The addon currently accepts only this version of MineColonies.
+**Minecraft 1.21.1** — Use NeoForge **21.1.268 or newer**. We recommend MineColonies **1.1.1420-1.21.1**, Structurize **1.0.840** and the other mods required by MineColonies. The addon accepts MineColonies versions from **1.1.1420-1.21.1** through **1.1.1445-1.21.1-snapshot**.
 
 Back up your world before updating. Put the addon JAR for your Minecraft version in `mods/` and remove any older copy. For the full feature set, install matching versions on the server and all clients.
 
