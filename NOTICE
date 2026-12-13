@@ -33,7 +33,7 @@ authored addon content.
 
 External dependencies
 ---------------------
-Minecraft, Forge, MineColonies, BlockUI, Structurize, Domum Ornamentum,
+Minecraft, NeoForge, MineColonies, BlockUI, Structurize, Domum Ornamentum,
 MultiPiston, JEI and Simple Storage Network are separate dependencies, not
 redistributed inside this addon JAR. Each retains its own license. Pinned
 coordinates and checksums are in gradle/baseline-mods.json. The exact wiki
@@ -54,6 +54,6 @@ Corresponding source
 Distribute the matching version's source ZIP alongside the addon JAR with
 equivalent download access. It contains code, resources, wiki source,
 conversion tools, tests, pinned dependency information and build scripts.
-Build with Java 17 and ./gradlew build (Windows: gradlew.bat build).
+Build with Java 21 and ./gradlew build (Windows: gradlew.bat build).
 See docs/development/BUILD.md. A Git history link alone is not a substitute
 for identifying the source corresponding to a particular distributed JAR.

@@ -8,7 +8,7 @@ assignees: ''
 
 ## Environment
 
-- Minecraft / Forge / MineColonies / addon versions:
+- Minecraft / NeoForge / MineColonies / addon versions:
 - Singleplayer or dedicated server:
 - Addon installed on client, server, or both:
 - Relevant optional integrations and versions (JEI/SSN):

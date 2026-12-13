@@ -5,7 +5,7 @@ license="GPL-3.0-only"
 modId="polishedminecolonies"
 version="${modVersion}"
 displayName="Polished MineColonies"
-description='''Unofficial MineColonies addon with configurable menu improvements, building information and optional colony management features.'''
+description='''Polished MineColonies is an unofficial addon that expands existing MineColonies menus with more detailed information, additional controls and new ways to manage citizens, buildings and resources.'''
 [[mixins]]
 config="minecoloniesbeauty.mixins.json"
 [[dependencies.polishedminecolonies]]
