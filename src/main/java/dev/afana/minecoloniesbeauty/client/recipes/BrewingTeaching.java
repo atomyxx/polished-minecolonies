@@ -14,6 +14,9 @@ import java.util.*;
 
 @net.neoforged.fml.common.EventBusSubscriber(modid = "polishedminecolonies", value = net.neoforged.api.distmarker.Dist.CLIENT)
 public final class BrewingTeaching {
+    public static final int BOTTLE_COUNT = 3;
+    private static final int INGREDIENT_SLOT = 3;
+
     public record Step(ItemStack input, ItemStack ingredient, ItemStack output) { }
     private record Draft(List<Step> steps, boolean sent) { }
     private static final Map<WindowBrewingstandCrafting, Draft> drafts = new WeakHashMap<>();
@@ -30,6 +33,7 @@ public final class BrewingTeaching {
         Step last = steps.get(steps.size() - 1);
         screen.getMenu().setInput(last.ingredient());
         screen.getMenu().setContainer(last.input());
+        // Transfer keys are not menu indices: 0 is the ingredient, 1 is the shared bottle.
         PacketDistributor.sendToServer(new TransferRecipeCraftingTeachingMessage(Map.of(0, last.ingredient(), 1, last.input()), false));
         drafts.put(screen, new Draft(List.copyOf(steps), false));
     }
@@ -38,8 +42,7 @@ public final class BrewingTeaching {
         Draft draft = drafts.get(screen);
         if (!ClientConfig.RECIPE_TEACHING.get() || draft == null) { drafts.remove(screen); return false; }
         Step last = draft.steps().get(draft.steps().size() - 1);
-        if (!same(screen.getMenu().getSlot(0).getItem(), last.ingredient())) { drafts.remove(screen); return false; }
-        for (int i = 1; i <= 3; i++) if (!same(screen.getMenu().getSlot(i).getItem(), last.input())) { drafts.remove(screen); return false; }
+        if (!matchesPreview(screen, last)) { drafts.remove(screen); return false; }
         if (draft.sent()) return true;
         var mc = Minecraft.getInstance();
         if (mc.player == null || mc.player.containerMenu != screen.getMenu()) return true;
@@ -63,8 +66,7 @@ public final class BrewingTeaching {
                     if (mc.screen != screen || drafts.get(screen) != draft || mc.player == null
                             || mc.player.containerMenu != screen.getMenu() || !ClientConfig.RECIPE_CHAINS.get()
                             || !ClientConfig.RECIPE_TEACHING.get()) return;
-                    if (!same(screen.getMenu().getSlot(0).getItem(), last.ingredient())) return;
-                    for (int i = 1; i <= 3; i++) if (!same(screen.getMenu().getSlot(i).getItem(), last.input())) return;
+                    if (!matchesPreview(screen, last)) return;
                     var chosen = new ArrayList<Step>();
                     selected.stream().forEach(i -> chosen.add(optional.get(i)));
                     if (missing.contains(last)) chosen.add(last);
@@ -85,6 +87,15 @@ public final class BrewingTeaching {
         return true;
     }
 
+    private static boolean matchesPreview(WindowBrewingstandCrafting screen, Step last) {
+        var menu = screen.getMenu();
+        if (!same(menu.getSlot(INGREDIENT_SLOT).getItem(), last.ingredient())) return false;
+        for (int i = 0; i < BOTTLE_COUNT; i++) {
+            if (!same(menu.getSlot(i).getItem(), last.input())) return false;
+        }
+        return true;
+    }
+
     private static boolean teach(WindowBrewingstandCrafting screen, Draft draft, CraftingModuleView module, List<Step> missing) {
         if (module.getActiveRecipes() + missing.size() > module.getMaxRecipes()) {
             message("Not enough recipe slots. This selection needs " + missing.size() + ".");
@@ -96,8 +107,8 @@ public final class BrewingTeaching {
         // Native messages retain MineColonies permissions, recipe validation and capacity enforcement.
         for (Step step : missing) {
             ItemStack output = step.output().copy(); output.setCount(3);
-            var input = List.of(new ItemStorage(single(step.ingredient())), new ItemStorage(single(step.input())),
-                new ItemStorage(single(step.input())), new ItemStorage(single(step.input())));
+            var input = List.of(new ItemStorage(single(step.input()), BOTTLE_COUNT, false),
+                new ItemStorage(single(step.ingredient())));
             PacketDistributor.sendToServer(new AddRemoveRecipeMessage(screen.getBuildingView(), input, 1, output,
                 false, Blocks.BREWING_STAND, module.getProducer().getRuntimeID()));
         }

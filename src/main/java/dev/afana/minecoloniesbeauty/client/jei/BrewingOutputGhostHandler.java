@@ -20,7 +20,7 @@ public final class BrewingOutputGhostHandler {
     }
     public static <I> List<IGhostIngredientHandler.Target<I>> targets(WindowBrewingstandCrafting screen, ITypedIngredient<I> ingredient) {
         List<IGhostIngredientHandler.Target<I>> targets = new ArrayList<>();
-        for (int index = 1; index <= 3; index++) {
+        for (int index = 0; index < BrewingTeaching.BOTTLE_COUNT; index++) {
             var slot = screen.getMenu().getSlot(index);
             var bounds = new Rect2i(screen.getGuiLeft() + slot.x, screen.getGuiTop() + slot.y, 16, 16);
             targets.add(new IGhostIngredientHandler.Target<>() {
