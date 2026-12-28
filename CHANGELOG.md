@@ -1,5 +1,14 @@
 # Changelog
 
+## 0.2.0
+
+- Choose missing intermediate crafting and brewing recipes before teaching a worker.
+- Preview ingredients and results on hover. The slot counter updates as you select steps.
+- Added the **Choose intermediate recipes** option, enabled by default.
+- Updated Composter and Crusher inventory checks for the new MineColonies inventory API while retaining support for older builds.
+
+Built against MineColonies 1.20.1-1.1.1332. Supports 1.20.1-1.1.1318 through 1.20.1-1.1.1339-snapshot.
+
 ## 0.1.0
 
 First release for Minecraft 1.20.1 / Forge.
