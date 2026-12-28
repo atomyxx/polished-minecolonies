@@ -10,7 +10,8 @@ Each feature works independently. You can turn individual features on or off in 
 
 - Select a citizen's skills to find suitable jobs. Open History to see where they have lived and worked.
 - Pin the Resource Scroll to the edge of the screen to view and search your building materials while browsing a chest or rack.
-- Drag an item from JEI to fill a recipe. The Alchemist can learn missing brewing steps in one go.
+- Drag an item or potion from JEI to fill a recipe.
+- Choose which missing crafting or brewing steps to teach. Hover over a step to preview it and check how many recipe slots your selection needs.
 - Drag recipes to change their order. Edit Minimum Stock in stacks and see the total number of items.
 - Search all research branches from one screen.
 - Use the Build Tool to check building recipes and construction materials.
@@ -27,9 +28,9 @@ See the [feature guide](https://github.com/atomyxx/polished-minecolonies/wiki/Fe
 
 ## Installation
 
-**Minecraft 1.20.1** — Use Forge **47.4.0 or newer**. We recommend MineColonies **1.20.1-1.1.1318**, Structurize **1.0.826** and the other mods required by MineColonies. The addon accepts MineColonies versions from **1.20.1-1.1.1318** through **1.20.1-1.1.1330-snapshot**.
+**Minecraft 1.20.1** — Use Forge **47.4.0 or newer**. We recommend MineColonies **1.20.1-1.1.1332**, Structurize **1.0.826** and the other mods required by MineColonies. The addon accepts MineColonies versions from **1.20.1-1.1.1318** through **1.20.1-1.1.1339-snapshot**.
 
-**Minecraft 1.21.1** — Use NeoForge **21.1.268 or newer**. We recommend MineColonies **1.1.1420-1.21.1**, Structurize **1.0.840** and the other mods required by MineColonies. The addon accepts MineColonies versions from **1.1.1420-1.21.1** through **1.1.1445-1.21.1-snapshot**.
+**Minecraft 1.21.1** — Use NeoForge **21.1.268 or newer**. We recommend MineColonies **1.1.1448-1.21.1**, Structurize **1.0.840** and the other mods required by MineColonies. The addon accepts MineColonies versions from **1.1.1420-1.21.1** through **1.1.1457-1.21.1-snapshot**.
 
 Back up your world before updating. Put the addon JAR for your Minecraft version in `mods/` and remove any older copy. For the full feature set, install matching versions on the server and all clients.
 
@@ -54,8 +55,8 @@ Choose the branch for your Minecraft version and install the matching JDK. Each 
 
 | Minecraft | Branch | JDK | Output JAR |
 | --- | --- | --- | --- |
-| 1.20.1 | [1.20.1](https://github.com/atomyxx/polished-minecolonies/tree/1.20.1) | 17 | `polished-minecolonies-0.1.0-mc1.20.1-forge.jar` |
-| 1.21.1 | [1.21.1](https://github.com/atomyxx/polished-minecolonies/tree/1.21.1) | 21 | `polished-minecolonies-0.1.0-mc1.21.1-neoforge.jar` |
+| 1.20.1 | [1.20.1](https://github.com/atomyxx/polished-minecolonies/tree/1.20.1) | 17 | `polished-minecolonies-0.2.0-mc1.20.1-forge.jar` |
+| 1.21.1 | [1.21.1](https://github.com/atomyxx/polished-minecolonies/tree/1.21.1) | 21 | `polished-minecolonies-0.2.0-mc1.21.1-neoforge.jar` |
 
 The `main` branch also builds Minecraft 1.20.1.
 
