@@ -29,9 +29,10 @@ class CompatibilityMetadataTest {
     @Test void advertisedMineColoniesRangeHasTestedEndpointsAndExcludesFutureBuilds() throws Exception {
         String range = dependency(metadata("addonJar"), "polishedminecolonies", "minecolonies");
         assertTrue(accepts(range, "1.20.1-1.1.1318"));
-        assertTrue(accepts(range, "1.20.1-1.1.1330-snapshot"));
-        assertFalse(accepts(range, "1.20.1-1.1.1301"));
-        assertFalse(accepts(range, "1.20.1-1.1.1331-snapshot"));
+        assertTrue(accepts(range, "1.20.1-1.1.1332"));
+        assertTrue(accepts(range, "1.20.1-1.1.1339-snapshot"));
+        assertFalse(accepts(range, "1.20.1-1.1.1317"));
+        assertFalse(accepts(range, "1.20.1-1.1.1340-snapshot"));
     }
     @Test void upstreamMetadataRejectsMinecraft120DespiteWebsiteTags() throws Exception {
         for (String[] mod : new String[][]{{"minecoloniesJar", "minecolonies"}, {"structurizeJar", "structurize"}}) {

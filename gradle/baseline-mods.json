@@ -1,7 +1,7 @@
 {
   "minecolonies": {
-    "coordinate": "com.ldtteam:minecolonies:1.20.1-1.1.1318",
-    "sha256": "070d6a09973f516f59eb9adbe0f9fff2cd79e62ffc7fa77ab33c5bcc61766c7f"
+    "coordinate": "com.ldtteam:minecolonies:1.20.1-1.1.1332",
+    "sha256": "474d98f0257503afff5b6058e435a9329e5a1ba501d48a07e934ce11ab2ad4fc"
   },
   "blockui": {
     "coordinate": "com.ldtteam:blockui:1.20.1-1.0.190-snapshot",
