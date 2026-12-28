@@ -1,18 +1,15 @@
 package dev.afana.minecoloniesbeauty.client.recipes;
-
 import com.minecolonies.api.crafting.ItemStorage;
-
+import net.neoforged.neoforge.network.PacketDistributor;
 import com.minecolonies.core.client.gui.containers.WindowBrewingstandCrafting;
 import com.minecolonies.core.colony.buildings.moduleviews.CraftingModuleView;
 import com.minecolonies.core.network.messages.server.TransferRecipeCraftingTeachingMessage;
 import com.minecolonies.core.network.messages.server.colony.building.worker.AddRemoveRecipeMessage;
 import dev.afana.minecoloniesbeauty.ClientConfig;
 import net.minecraft.client.Minecraft;
-import net.minecraft.nbt.CompoundTag;
 import net.minecraft.network.chat.Component;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.block.Blocks;
-import net.neoforged.neoforge.common.brewing.BrewingRecipeRegistry;
 import java.util.*;
 
 @net.neoforged.fml.common.EventBusSubscriber(modid = "polishedminecolonies", value = net.neoforged.api.distmarker.Dist.CLIENT)
@@ -25,14 +22,15 @@ public final class BrewingTeaching {
         return (CraftingModuleView) screen.getBuildingView().getModuleView(screen.getMenu().getModuleId());
     }
     public static String key(ItemStack stack) {
+        if (stack.isEmpty()) return "";
         ItemStack one = stack.copy(); one.setCount(1);
-        return one.save(net.minecraft.client.Minecraft.getInstance().level.registryAccess()).toString();
+        return one.save(Minecraft.getInstance().level.registryAccess()).toString();
     }
     public static void preview(WindowBrewingstandCrafting screen, List<Step> steps) {
         Step last = steps.get(steps.size() - 1);
         screen.getMenu().setInput(last.ingredient());
         screen.getMenu().setContainer(last.input());
-        net.neoforged.neoforge.network.PacketDistributor.sendToServer(new TransferRecipeCraftingTeachingMessage(Map.of(0, last.ingredient(), 1, last.input()), false));
+        PacketDistributor.sendToServer(new TransferRecipeCraftingTeachingMessage(Map.of(0, last.ingredient(), 1, last.input()), false));
         drafts.put(screen, new Draft(List.copyOf(steps), false));
     }
     /** Return true only when this draft owns Done; ordinary manually edited recipes stay native. */
@@ -56,19 +54,51 @@ public final class BrewingTeaching {
             message("Enable the existing disabled brewing recipe before teaching this chain."); return true;
         }
         List<Step> missing = draft.steps().stream().filter(step -> !known.contains(key(step.output()))).toList();
-        if (module.getActiveRecipes() + missing.size() > module.getMaxRecipes()) {
-            message("Not enough recipe slots for this brewing chain. Free " + missing.size() + " slots, then press Done again.");
+        var optional = missing.stream().filter(s -> s != last).toList();
+        if (ClientConfig.RECIPE_CHAINS.get() && !optional.isEmpty()) {
+            var rows = optional.stream().map(s -> new TeachingReview.Row(s.output().copyWithCount(3),
+                List.of(s.input().copyWithCount(3), single(s.ingredient())), 0)).toList();
+            mc.pushGuiLayer(new TeachingReview(last.output(), rows, module.getMaxRecipes() - module.getActiveRecipes(),
+                known.contains(key(last.output())), selected -> {
+                    if (mc.screen != screen || drafts.get(screen) != draft || mc.player == null
+                            || mc.player.containerMenu != screen.getMenu() || !ClientConfig.RECIPE_CHAINS.get()
+                            || !ClientConfig.RECIPE_TEACHING.get()) return;
+                    if (!same(screen.getMenu().getSlot(0).getItem(), last.ingredient())) return;
+                    for (int i = 1; i <= 3; i++) if (!same(screen.getMenu().getSlot(i).getItem(), last.input())) return;
+                    var chosen = new ArrayList<Step>();
+                    selected.stream().forEach(i -> chosen.add(optional.get(i)));
+                    if (missing.contains(last)) chosen.add(last);
+                    var now = module(screen);
+                    for (var recipe : now.getRecipes()) {
+                        var output = recipe.getPrimaryOutput();
+                        if (now.isDisabled(recipe) && draft.steps().stream().anyMatch(s -> same(s.output(), output))) {
+                            message("Check disabled brewing recipes before teaching this chain.");
+                            return;
+                        }
+                        chosen.removeIf(s -> same(s.output(), output));
+                    }
+                    if (teach(screen, draft, now, chosen)) TeachingReview.returnToList(screen, now);
+                }));
             return true;
         }
-        for (Step step : missing) if (!same(net.minecraft.client.Minecraft.getInstance().level.potionBrewing().mix(step.ingredient(),step.input()), step.output())) {
-            message("Brewing recipes changed. Drag the requested potion again."); return true;
+        teach(screen, draft, module, missing);
+        return true;
+    }
+
+    private static boolean teach(WindowBrewingstandCrafting screen, Draft draft, CraftingModuleView module, List<Step> missing) {
+        if (module.getActiveRecipes() + missing.size() > module.getMaxRecipes()) {
+            message("Not enough recipe slots. This selection needs " + missing.size() + ".");
+            return false;
+        }
+        for (Step step : missing) if (!same(Minecraft.getInstance().level.potionBrewing().mix(step.ingredient(), step.input()), step.output())) {
+            message("Brewing recipes changed. Drag the requested potion again."); return false;
         }
         // Native messages retain MineColonies permissions, recipe validation and capacity enforcement.
         for (Step step : missing) {
             ItemStack output = step.output().copy(); output.setCount(3);
             var input = List.of(new ItemStorage(single(step.ingredient())), new ItemStorage(single(step.input())),
                 new ItemStorage(single(step.input())), new ItemStorage(single(step.input())));
-            net.neoforged.neoforge.network.PacketDistributor.sendToServer(new AddRemoveRecipeMessage(screen.getBuildingView(), input, 1, output,
+            PacketDistributor.sendToServer(new AddRemoveRecipeMessage(screen.getBuildingView(), input, 1, output,
                 false, Blocks.BREWING_STAND, module.getProducer().getRuntimeID()));
         }
         drafts.put(screen, new Draft(draft.steps(), true));

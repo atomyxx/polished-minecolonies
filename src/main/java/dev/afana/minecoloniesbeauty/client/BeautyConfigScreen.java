@@ -16,19 +16,19 @@ public final class BeautyConfigScreen extends Screen {
     private final ModConfigSpec.BooleanValue[] options = {ClientConfig.CITIZEN_MENU, ClientConfig.RESOURCE_SCROLL,
         ClientConfig.RECIPE_TEACHING, ClientConfig.COMPOSTER_MENU, ClientConfig.CRUSHER_MENU, ClientConfig.RESEARCH_MENU,
         ClientConfig.WAREHOUSE_INVENTORY, ClientConfig.TOWNHALL_OPTIMIZER, ClientConfig.DINING_MENU, ClientConfig.TAVERN_GUESTS, ClientConfig.STUDENTS, ClientConfig.CITIZEN_HISTORY, ClientConfig.DEATH_LOCATIONS, ServerConfig.COLONY_MAP_TELEPORT, ClientConfig.BUILDING_SCROLL,
-        ServerConfig.MINE_GUARD_FIRE_RESISTANCE, ServerConfig.HERDER_GATE_PASSAGE, ClientConfig.MINIMUM_STOCK, ClientConfig.RECIPE_REORDER};
+        ServerConfig.MINE_GUARD_FIRE_RESISTANCE, ServerConfig.HERDER_GATE_PASSAGE, ClientConfig.MINIMUM_STOCK, ClientConfig.RECIPE_REORDER, ClientConfig.RECIPE_CHAINS};
     private final String[] labels = {"Citizen skills and profession tooltips", "Searchable Resource Scroll with side panel",
         "Recipe autofill", "Composter stock controls",
         "Crusher processing and stock controls", "Single-screen research browser",
         "Warehouse SSN inventory", "Town Hall job and housing optimization buttons",
         "Kitchen and Bakery Dining Hall menu controls", "Guest list in Tavern menu", "Student management and skill progress",
         "Citizen history tab", "Grave coordinates in chat and Graveyard", "New item: Colony Map 2", "Building information in Build Tool",
-        "Hot Boots research for mine patrol guards", "Animal herders pass through closed gates", "Edit and reorder minimum stock", "Reorder recipes"};
+        "Hot Boots research for mine patrol guards", "Animal herders pass through closed gates", "Edit and reorder minimum stock", "Reorder recipes", "Choose intermediate recipes"};
     private final boolean[] selected = new boolean[options.length];
     private final List<Checkbox> displayed = new ArrayList<>();
     private static final int PAGE_SIZE = 8;
     // Change presentation order only; selected values retain their original option binding.
-    private final int[] visible = {0, 11, 1, 2, 18, 17, 9, 5, 6, 3, 4, 7, 8, 10, 12, 14, 15, 16, 13};
+    private final int[] visible = {0, 11, 1, 2, 19, 18, 17, 9, 5, 6, 3, 4, 7, 8, 10, 12, 14, 15, 16, 13};
     private int page;
     public BeautyConfigScreen(Screen parent) {
         super(Component.translatable("polishedminecolonies.config.title")); this.parent = parent;
@@ -40,7 +40,7 @@ public final class BeautyConfigScreen extends Screen {
         String description = switch (index) {
             case 0 -> "Shows professions beside citizen names and explains which jobs use each skill. Select skills to find matching professions.";
             case 1 -> "Adds item search and a pinnable side panel to the Resource Scroll. Keep resource counts visible while using chests and other menus.";
-            case 2 -> "Drag an item or potion from JEI to fill its teaching recipe. Press Done to save, including missing brewing steps.";
+            case 2 -> "Drag an item or potion from JEI to fill its teaching recipe. Press Done to teach the recipe.";
             case 3 -> "Set a warehouse reserve for each compostable item. Leave a field blank to use the general reserve.";
             case 4 -> "Choose materials for automatic crushing and set warehouse reserves. Colony orders work as usual.";
             case 5 -> "Browse all research branches as tabs on one fullscreen University screen, with search, zoom and panning.";
@@ -56,6 +56,7 @@ public final class BeautyConfigScreen extends Screen {
             case 15 -> "Extends Hot Boots fire resistance to guards assigned to patrol a mine. Requires completed Hot Boots research in the guard's own colony.";
             case 16 -> "Allows animal herders to pass through closed fence gates inside their own workplace without opening them, keeping animals inside.";
             case 17 -> "Edit stack counts, see total item quantities, and drag entries to reorder the list. Display order does not change supply priorities.";
+            case 19 -> "Choose which missing steps to teach and see how many slots they use. For potions, drag the result from JEI with Recipe autofill enabled.";
             case 18 -> "Drag the handle beside a learned recipe to move it. Hold near the list edge to scroll.";
             default -> throw new IllegalArgumentException("Unknown option: " + index);
         };
