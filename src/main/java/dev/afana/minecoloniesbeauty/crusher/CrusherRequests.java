@@ -4,7 +4,7 @@ import com.minecolonies.api.colony.ICitizenData;
 import com.minecolonies.api.colony.requestsystem.request.RequestState;
 import com.minecolonies.api.colony.requestsystem.requestable.StackList;
 import com.minecolonies.api.crafting.ItemStorage;
-import com.minecolonies.api.util.InventoryUtils;
+import dev.afana.minecoloniesbeauty.InventoryCounts;
 import com.minecolonies.core.colony.buildings.workerbuildings.BuildingCrusher;
 import com.minecolonies.core.colony.buildings.workerbuildings.BuildingWareHouse;
 import dev.afana.minecoloniesbeauty.composter.StockRules;
@@ -19,7 +19,7 @@ public final class CrusherRequests {
         long available = 0;
         for (var other : building.getColony().getServerBuildingManager().getBuildings().values()) {
             if (other instanceof BuildingWareHouse warehouse) {
-                int stored = InventoryUtils.hasBuildingEnoughElseCount(warehouse, input, reserve + 64);
+                int stored = InventoryCounts.inBuilding(warehouse, input, reserve + 64);
                 available += StockRules.surplus(stored, reserve);
             }
         }

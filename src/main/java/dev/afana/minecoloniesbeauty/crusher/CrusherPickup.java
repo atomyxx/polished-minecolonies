@@ -2,7 +2,7 @@ package dev.afana.minecoloniesbeauty.crusher;
 
 import com.minecolonies.api.crafting.IRecipeStorage;
 import com.minecolonies.api.crafting.ItemStorage;
-import com.minecolonies.api.util.InventoryUtils;
+import dev.afana.minecoloniesbeauty.InventoryCounts;
 import com.minecolonies.api.util.constant.TypeConstants;
 import com.minecolonies.core.colony.buildings.workerbuildings.BuildingCrusher;
 import net.minecraft.world.item.ItemStack;
@@ -22,14 +22,14 @@ public final class CrusherPickup {
         return result;
     }
     public static boolean needsDump(IItemHandler inventory,List<ItemStack> outputs) {
-        return outputs.stream().anyMatch(output->aboveThreshold(InventoryUtils.getItemCountInItemHandler(inventory,
+        return outputs.stream().anyMatch(output->aboveThreshold(InventoryCounts.inHandler(inventory,
             s->ItemStack.isSameItemSameComponents(s,output)),output.getMaxStackSize()));
     }
     public static void request(BuildingCrusher building,List<ItemStack> outputs) {
         if(building.getPickUpPriority()<=0 || !building.getOpenRequestsByRequestableType()
             .getOrDefault(TypeConstants.PICKUP,Collections.emptyList()).isEmpty())return;
         for(var output:outputs) {
-            int count=InventoryUtils.hasBuildingEnoughElseCount(building,new ItemStorage(output),2*output.getMaxStackSize()+1);
+            int count=InventoryCounts.inBuilding(building,new ItemStorage(output),2*output.getMaxStackSize()+1);
             if(aboveThreshold(count,output.getMaxStackSize())) {
                 building.createPickupRequest(count,false); return;
             }
