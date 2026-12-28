@@ -11,11 +11,13 @@ The JAR is written to `build/libs/`; its corresponding source archive is in `bui
 
 ## Dependencies
 
-This branch builds against Minecraft 1.21.1, NeoForge 21.1.268 and MineColonies 1.1.1420. Gradle downloads the dependencies listed in `gradle/baseline-mods.json` and verifies their SHA-256 checksums.
+This branch builds against Minecraft 1.21.1, NeoForge 21.1.268 and MineColonies 1.1.1448. Gradle downloads the dependencies listed in `gradle/baseline-mods.json` and verifies their SHA-256 checksums.
+
+Use `-PcheckMinimum` to test MineColonies 1.1.1420. Use `-PcheckBeta` for 1.1.1457-snapshot. Each profile writes to its own directory under `build/`.
 
 ## Checks
 
-Run the same build command with `-PcheckBeta` to test the upper end of the supported MineColonies range. Only MineColonies changes. Its file and checksum are pinned in `gradle/compatibility-beta.json`.
+The compatibility profiles change only MineColonies. File names and checksums are pinned in `gradle/compatibility-minimum.json` and `gradle/compatibility-beta.json`.
 
 `build` runs unit tests, published-bytecode compatibility checks and packaging checks. These do not replace gameplay testing. Tests and development fixtures are excluded from the addon JAR.
 
