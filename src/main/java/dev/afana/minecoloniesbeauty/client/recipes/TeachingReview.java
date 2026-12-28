@@ -120,7 +120,8 @@ final class TeachingReview extends Screen {
         }
         g.hLine(left + 7, left + panelWidth - 8, top + 40 + count * 23, 0x998B7049);
         centered(g, text, top + 52 + count * 23, needed > free ? 0xAA1717 : 0x285321);
-        super.render(g, x, y, tick);
+        // Screen.render would blur the panel again before drawing the controls.
+        for (var widget : renderables) widget.render(g, x, y, tick);
         int offset = y - top - 39;
         if (x >= left + 7 && x < left + panelWidth - 7 && offset >= 0 && offset < count * 23 && offset % 23 < 20)
             renderRecipe(g, rows.get(first + offset / 23), x, y);
