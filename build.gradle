@@ -3,7 +3,7 @@ plugins {
     id 'java'
     id 'net.neoforged.moddev' version '2.0.150'
 }
-version = '0.1.0'
+version = '0.2.0'
 group = 'dev.afana.minecoloniesbeauty'
 base { archivesName = 'polished-minecolonies' }
 java.toolchain.languageVersion = JavaLanguageVersion.of(21)
@@ -17,7 +17,13 @@ repositories {
     mavenCentral()
 }
 def modsLock = new groovy.json.JsonSlurper().parse(file('gradle/baseline-mods.json'))
+if (project.hasProperty('checkMinimum')) {
+    if (project.hasProperty('checkBeta')) throw new GradleException('Choose one compatibility profile')
+    modsLock.putAll(new groovy.json.JsonSlurper().parse(file('gradle/compatibility-minimum.json')))
+    layout.buildDirectory = file('build/compatibility-minimum')
+}
 if (project.hasProperty('checkBeta')) {
+    layout.buildDirectory = file('build/compatibility-beta')
     modsLock.putAll(new groovy.json.JsonSlurper().parse(file('gradle/compatibility-beta.json')))
 }
 def verifyMods = tasks.register('verifyBaselineMods')

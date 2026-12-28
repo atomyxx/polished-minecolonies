@@ -16,6 +16,7 @@ public final class ClientConfig {
     public static final ModConfigSpec.BooleanValue TOWNHALL_OPTIMIZER;
     public static final ModConfigSpec.BooleanValue CITIZEN_MENU;
     public static final ModConfigSpec.BooleanValue RESOURCE_SCROLL;
+    public static final ModConfigSpec.BooleanValue RECIPE_CHAINS;
     public static final ModConfigSpec.BooleanValue RECIPE_TEACHING;
     public static final ModConfigSpec.BooleanValue RECIPE_REORDER;
     public static final ModConfigSpec.BooleanValue COMPOSTER_MENU;
@@ -46,6 +47,7 @@ public final class ClientConfig {
         RECIPE_TEACHING = builder.comment("drag a JEI output into a teaching result slot to fill the recipe.",
                 "Requires JEI. Multiple recipes open a selection; Done still confirms teaching.")
             .define("recipeTeaching", true);
+        RECIPE_CHAINS = builder.comment("Review missing crafting and brewing steps before teaching.").define("recipeChains", true);
         RECIPE_REORDER = builder.comment("Drag learned recipes to change their order. Requires the server addon.")
             .define("recipeReorder", true);
         COMPOSTER_MENU = builder.comment("show per-item composter reserves. Requires the addon on the server.",

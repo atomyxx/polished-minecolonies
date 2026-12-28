@@ -5,7 +5,7 @@ import com.minecolonies.api.colony.requestsystem.requestable.IRequestable;
 import com.minecolonies.api.colony.requestsystem.requestable.StackList;
 import com.minecolonies.api.colony.requestsystem.token.IToken;
 import com.minecolonies.api.crafting.ItemStorage;
-import com.minecolonies.api.util.InventoryUtils;
+import dev.afana.minecoloniesbeauty.InventoryCounts;
 import com.minecolonies.core.colony.buildings.workerbuildings.BuildingComposter;
 import com.minecolonies.core.colony.buildings.workerbuildings.BuildingWareHouse;
 import dev.afana.minecoloniesbeauty.ServerConfig;
@@ -38,7 +38,7 @@ public final class ComposterRequests {
             for (var candidate : citizen.getColony().getServerBuildingManager().getBuildings().values()) {
                 if (!(candidate instanceof BuildingWareHouse warehouse)) continue;
                 int cap = (int) Math.min(Integer.MAX_VALUE, (long) reserve + list.getCount());
-                int stored = InventoryUtils.hasBuildingEnoughElseCount(warehouse, new ItemStorage(item), cap);
+                int stored = InventoryCounts.inBuilding(warehouse, new ItemStorage(item), cap);
                 available = (int) Math.min(Integer.MAX_VALUE, (long) available + StockRules.surplus(stored, reserve));
             }
             if (available > best) { selected = item; best = available; selectedReserve = reserve; }

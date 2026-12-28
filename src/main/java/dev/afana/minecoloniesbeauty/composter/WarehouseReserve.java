@@ -2,7 +2,7 @@ package dev.afana.minecoloniesbeauty.composter;
 
 import com.minecolonies.api.colony.buildings.IBuilding;
 import com.minecolonies.api.crafting.ItemStorage;
-import com.minecolonies.api.util.InventoryUtils;
+import dev.afana.minecoloniesbeauty.InventoryCounts;
 import com.minecolonies.core.colony.buildings.workerbuildings.BuildingWareHouse;
 
 public final class WarehouseReserve {
@@ -12,7 +12,7 @@ public final class WarehouseReserve {
         int stored = 0;
         for (var other : building.getColony().getServerBuildingManager().getBuildings().values()) {
             if (other instanceof BuildingWareHouse warehouse) {
-                int count = InventoryUtils.hasBuildingEnoughElseCount(warehouse, input, reserve - stored);
+                int count = InventoryCounts.inBuilding(warehouse, input, reserve - stored);
                 stored = (int) Math.min(reserve, (long) stored + count);
                 if (StockRules.mayProcessLocal(stored, reserve)) return true;
             }
