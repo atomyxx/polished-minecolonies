@@ -25,6 +25,7 @@ public final class BrewingTeaching {
         return (CraftingModuleView) screen.getBuildingView().getModuleView(screen.getMenu().getModuleId());
     }
     public static String key(ItemStack stack) {
+        if (stack.isEmpty()) return "";
         ItemStack one = stack.copy(); one.setCount(1);
         return one.save(new CompoundTag()).toString();
     }
@@ -56,12 +57,44 @@ public final class BrewingTeaching {
             message("Enable the existing disabled brewing recipe before teaching this chain."); return true;
         }
         List<Step> missing = draft.steps().stream().filter(step -> !known.contains(key(step.output()))).toList();
-        if (module.getActiveRecipes() + missing.size() > module.getMaxRecipes()) {
-            message("Not enough recipe slots for this brewing chain. Free " + missing.size() + " slots, then press Done again.");
+        var optional = missing.stream().filter(s -> s != last).toList();
+        if (ClientConfig.RECIPE_CHAINS.get() && !optional.isEmpty()) {
+            var rows = optional.stream().map(s -> new TeachingReview.Row(s.output().copyWithCount(3),
+                List.of(s.input().copyWithCount(3), single(s.ingredient())), 0)).toList();
+            mc.pushGuiLayer(new TeachingReview(last.output(), rows, module.getMaxRecipes() - module.getActiveRecipes(),
+                known.contains(key(last.output())), selected -> {
+                    if (mc.screen != screen || drafts.get(screen) != draft || mc.player == null
+                            || mc.player.containerMenu != screen.getMenu() || !ClientConfig.RECIPE_CHAINS.get()
+                            || !ClientConfig.RECIPE_TEACHING.get()) return;
+                    if (!same(screen.getMenu().getSlot(0).getItem(), last.ingredient())) return;
+                    for (int i = 1; i <= 3; i++) if (!same(screen.getMenu().getSlot(i).getItem(), last.input())) return;
+                    var chosen = new ArrayList<Step>();
+                    selected.stream().forEach(i -> chosen.add(optional.get(i)));
+                    if (missing.contains(last)) chosen.add(last);
+                    var now = module(screen);
+                    for (var recipe : now.getRecipes()) {
+                        var output = recipe.getPrimaryOutput();
+                        if (now.isDisabled(recipe) && draft.steps().stream().anyMatch(s -> same(s.output(), output))) {
+                            message("Check disabled brewing recipes before teaching this chain.");
+                            return;
+                        }
+                        chosen.removeIf(s -> same(s.output(), output));
+                    }
+                    if (teach(screen, draft, now, chosen)) TeachingReview.returnToList(screen, now);
+                }));
             return true;
         }
+        teach(screen, draft, module, missing);
+        return true;
+    }
+
+    private static boolean teach(WindowBrewingstandCrafting screen, Draft draft, CraftingModuleView module, List<Step> missing) {
+        if (module.getActiveRecipes() + missing.size() > module.getMaxRecipes()) {
+            message("Not enough recipe slots. This selection needs " + missing.size() + ".");
+            return false;
+        }
         for (Step step : missing) if (!same(BrewingRecipeRegistry.getOutput(step.input(), step.ingredient()), step.output())) {
-            message("Brewing recipes changed. Drag the requested potion again."); return true;
+            message("Brewing recipes changed. Drag the requested potion again."); return false;
         }
         // Native messages retain MineColonies permissions, recipe validation and capacity enforcement.
         for (Step step : missing) {

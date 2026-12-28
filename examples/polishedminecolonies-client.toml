@@ -9,6 +9,8 @@ citizenMenu = true
 resourceScroll = true
 # Drag JEI outputs into teaching result slots (requires JEI).
 recipeTeaching = true
+# Review missing steps before teaching a crafting or brewing recipe.
+recipeChains = true
 # Drag learned recipes independently of autofill (requires the server addon).
 recipeReorder = true
 # UI only. Actual composter reserve rules are controlled by the server.

@@ -24,6 +24,7 @@ class ComposterConsumptionContractTest {
         var target = read(System.getProperty("minecoloniesJar"), "com/minecolonies/core/entity/ai/workers/production/agriculture/EntityAIWorkComposter");
         var mixin = read(System.getProperty("addonJar"), "dev/afana/minecoloniesbeauty/mixin/ComposterAiMixin");
         int checked = 0;
+        var groups = new java.util.HashMap<String, Integer>();
         for (var method : mixin.methods) if (method.visibleAnnotations != null) for (var annotation : method.visibleAnnotations) {
             Object atValue = value(annotation, "at");
             if (atValue == null) continue;
@@ -36,10 +37,20 @@ class ComposterConsumptionContractTest {
                 for (var instruction : nativeMethod.instructions) if (instruction instanceof MethodInsnNode call
                     && invoke.equals("L" + call.owner + ";" + call.name + call.desc)) hits++;
             int expected = value(annotation, "require") instanceof Integer required ? required.intValue() : 1;
-            assertEquals(expected, hits, method.name);
+            if (annotation.desc.endsWith("/ModifyArg;")) {
+                String key = method.name.replace("Legacy", "");
+                groups.merge(key, hits, Integer::sum);
+            } else assertEquals(expected, hits, method.name);
             checked++;
         }
-        assertEquals(5, checked);
+        assertEquals(8, checked);
+        assertEquals(java.util.Map.of("beauty$hasAllowed", 1, "beauty$buildingSlot", 1, "beauty$workerSlot", 2), groups);
+        var building = read(System.getProperty("minecoloniesJar"), "com/minecolonies/api/colony/buildings/ICommonBuilding");
+        var utils = read(System.getProperty("minecoloniesJar"), "com/minecolonies/api/util/InventoryUtils");
+        assertTrue(building.methods.stream().anyMatch(m -> m.name.equals("hasEnoughElseCount")
+            && m.desc.equals("(Lcom/minecolonies/api/crafting/ItemStorage;I)I"))
+            || utils.methods.stream().anyMatch(m -> m.name.equals("hasBuildingEnoughElseCount")
+            && m.desc.equals("(Lcom/minecolonies/api/colony/buildings/ICommonBuilding;Lcom/minecolonies/api/crafting/ItemStorage;I)I")));
     }
     @Test void generalAndPerItemReservesBothGateLocalConsumption() {
         assertFalse(StockRules.mayProcessLocal(10, StockRules.effective(-1, 64)));

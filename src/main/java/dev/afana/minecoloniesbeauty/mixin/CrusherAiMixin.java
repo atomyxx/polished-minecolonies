@@ -3,7 +3,7 @@ package dev.afana.minecoloniesbeauty.mixin;
 import com.minecolonies.api.crafting.IRecipeStorage;
 import com.minecolonies.api.entity.ai.statemachine.states.*;
 import com.minecolonies.api.entity.citizen.VisibleCitizenStatus;
-import com.minecolonies.api.util.InventoryUtils;
+import dev.afana.minecoloniesbeauty.InventoryCounts;
 import com.minecolonies.core.Network;
 import com.minecolonies.core.colony.buildings.workerbuildings.BuildingCrusher;
 import com.minecolonies.core.colony.jobs.JobCrusher;
@@ -68,9 +68,9 @@ public abstract class CrusherAiMixin extends AbstractEntityAICrafting<JobCrusher
             for (int i = 0; i < recipes.size(); i++) {
                 int index = Math.floorMod(beauty$cursor + i, recipes.size());
                 var recipe = recipes.get(index); var input = recipe.getCleanedInput().get(0);
-                int held = InventoryUtils.getItemCountInItemHandler(worker.getItemHandlerCitizen(),
+                int held = InventoryCounts.inHandler(worker.getItemHandlerCitizen(),
                     stack -> input.equals(new com.minecolonies.api.crafting.ItemStorage(stack)));
-                boolean local = held + InventoryUtils.hasBuildingEnoughElseCount(building, input, input.getAmount()) >= input.getAmount();
+                boolean local = held + InventoryCounts.inBuilding(building, input, input.getAmount()) >= input.getAmount();
                 int reserve = policy.reserve(CrusherRecipes.key(recipe));
                 boolean permitted;
                 if (pass == 0) {
@@ -93,8 +93,8 @@ public abstract class CrusherAiMixin extends AbstractEntityAICrafting<JobCrusher
         }
         var input = candidate.getCleanedInput().get(0);
         if (!candidate.canFullFillRecipe(1, Map.of(), worker.getItemHandlerCitizen())) {
-            int local = InventoryUtils.getItemCountInItemHandler(worker.getItemHandlerCitizen(), stack -> input.equals(new com.minecolonies.api.crafting.ItemStorage(stack)));
-            if (InventoryUtils.hasBuildingEnoughElseCount(building, input, input.getAmount()) >= input.getAmount() - local) {
+            int local = InventoryCounts.inHandler(worker.getItemHandlerCitizen(), stack -> input.equals(new com.minecolonies.api.crafting.ItemStorage(stack)));
+            if (InventoryCounts.inBuilding(building, input, input.getAmount()) >= input.getAmount() - local) {
                 needsCurrently = new Tuple<>(stack -> input.equals(new com.minecolonies.api.crafting.ItemStorage(stack)), input.getAmount());
                 return AIWorkerState.GATHERING_REQUIRED_MATERIALS;
             }

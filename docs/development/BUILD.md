@@ -11,15 +11,17 @@ The JAR is written to `build/libs/`; its corresponding source archive is in `bui
 
 ## Dependencies
 
-The normal build uses Minecraft 1.20.1, Forge 47.4.0, MineColonies 1.1.1318 and Structurize 1.0.825-snapshot. Exact dependency coordinates and SHA-256 hashes are pinned in `gradle/baseline-mods.json`. A checksum mismatch fails the build.
+The normal build uses Minecraft 1.20.1, Forge 47.4.0, MineColonies 1.1.1332 and Structurize 1.0.825-snapshot. Exact dependency coordinates and SHA-256 hashes are pinned in `gradle/baseline-mods.json`. A checksum mismatch fails the build.
 
-The beta compatibility profile substitutes MineColonies 1.1.1330-snapshot using `gradle/compatibility-beta.json`:
+The beta compatibility profile substitutes MineColonies 1.1.1339-snapshot using `gradle/compatibility-beta.json`:
 
 ```text
 ./gradlew.bat build -PcompatibilityProfile=beta
 ```
 
-Its output is isolated in `build/compatibility-beta`. Normal builds continue using stable dependencies. Both profiles run the same automated tests.
+Its output is isolated in `build/compatibility-beta`. Normal builds continue using stable dependencies. All profiles run the same automated tests.
+
+Use `-PcompatibilityProfile=minimum` to test MineColonies 1.1.1318. The minimum and beta profiles write to separate directories under `build/`.
 
 ## Checks
 
